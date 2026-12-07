@@ -1,162 +1,193 @@
 window.SECTOR_DATA = {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "market": {
-    "limitUpCount": 46,
-    "firstBoardCount": 27,
-    "maxHeight": 3,
-    "articleCoveredLimitUps": 37
+    "limitUpCount": 62,
+    "firstBoardCount": 41,
+    "maxHeight": 4,
+    "articleCoveredLimitUps": 51
   },
   "ladderFunnel": [
     {
       "from": "1板",
       "to": "2板",
-      "base": 73,
-      "promoted": 7,
-      "rate": 9.59
+      "base": 27,
+      "promoted": 5,
+      "rate": 18.52
     },
     {
       "from": "2板",
       "to": "3板",
-      "base": 12,
+      "base": 7,
       "promoted": 3,
-      "rate": 25.0
+      "rate": 42.86
     },
     {
       "from": "3板",
       "to": "4板",
-      "base": 1,
-      "promoted": 0,
-      "rate": 0.0
-    },
-    {
-      "from": "6板",
-      "to": "7板",
-      "base": 1,
-      "promoted": 0,
-      "rate": 0.0
+      "base": 3,
+      "promoted": 2,
+      "rate": 66.67
     }
   ],
   "sectors": [
     {
-      "id": "quantum",
-      "name": "量子科技",
-      "stage": "分歧",
-      "count": 7,
-      "firstBoardCount": 5,
-      "maxHeight": 3,
-      "tone": "mixed",
-      "members": [
-        "华立股份",
-        "浙江东方",
-        "长虹美菱",
-        "兴图新科",
-        "成都华微",
-        "格尔软件",
-        "三未信安"
-      ],
-      "evidence": "量子科技首板华立股份、浙江东方、长虹美菱、兴图新科、成都华微；除长虹美菱外均有炸板爆量；格尔是意义上的身位全部压制中；美股量子表现中规中矩今晚还得看美股脸色；格尔受异动影响可能存在高低切可能，不保证量子能发展成主线因为弹性股太多影响主板接力欲望。",
-      "nextWatch": "观察美股量子和格尔的封单质量情况，做后排去留预期。"
-    },
-    {
-      "id": "compute",
-      "name": "算力",
-      "stage": "发酵",
-      "count": 8,
-      "firstBoardCount": 8,
-      "maxHeight": 1,
-      "tone": "active",
-      "members": [
-        "华胜天成",
-        "中电鑫龙",
-        "高新发展",
-        "捷荣技术",
-        "华孚时尚",
-        "四川长虹",
-        "创意信息",
-        "华升股份"
-      ],
-      "evidence": "华胜涨停刺激发酵；根据发酵华胜得加速得竞价高5表态；华胜盘子大一字板加速不现实，其他小盘主动性高品种可以给一字板预期；量子软件批量一字板华胜借势高开反包发酵后排回流符合预期。",
-      "nextWatch": "观察华胜溢价，做华为算力回流续强预期。"
-    },
-    {
       "id": "robot",
       "name": "机器人",
       "stage": "轮动",
+      "count": 8,
+      "firstBoardCount": 8,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "天元智能",
+        "竞业达",
+        "新疆火炬",
+        "华翔股份",
+        "新坐标",
+        "盛视科技",
+        "恒而达",
+        "夏厦精密"
+      ],
+      "evidence": "华映常山走势低迷，触发九阳派系活跃跷跷板；纯题材跷跷板为主，不带刺激逻辑做拉升基本一日游的多；九阳墨迹，只能看行业宇树大屁股；九阳日内分时跟随消费多一些；持续性不明。",
+      "nextWatch": "观察九阳派系是否高溢价，做九阳回归预期；观察九阳日内分时是否改善。"
+    },
+    {
+      "id": "compute_hardware",
+      "name": "算力硬件",
+      "stage": "分歧",
+      "count": 4,
+      "firstBoardCount": 4,
+      "maxHeight": 1,
+      "tone": "mixed",
+      "members": [
+        "京蓝科技",
+        "共进股份",
+        "远望谷",
+        "法尔胜"
+      ],
+      "evidence": "有辨识度但不多；易中天费劲可信度不高；走势脱离外围才行，选股思路不是国产华为为主；相对于机构风格这些已经很产业链了。",
+      "nextWatch": "观察走势能否脱离外围，以及选股思路是否转向国产华为。"
+    },
+    {
+      "id": "brain_computer",
+      "name": "脑机",
+      "stage": "轮动",
+      "count": 4,
+      "firstBoardCount": 4,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "岩山科技",
+        "创新医疗",
+        "麒盛科技",
+        "澳洋健康"
+      ],
+      "evidence": "量子有续强一字板但不发酵，总得发酵什么于是有了十五五曾经同批脑机；拉升逻辑牛头不对马嘴和接力思维对不上，纯粹资金不想休息霸占热度。",
+      "nextWatch": "观察量子续强一字板是否继续发酵，以及脑机是否只是资金霸占热度。"
+    },
+    {
+      "id": "consumer",
+      "name": "烟+酒+消费",
+      "stage": "轮动",
+      "count": 13,
+      "firstBoardCount": 13,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "华宝股份",
+        "恒丰纸业",
+        "西安饮食",
+        "丸美生物",
+        "昆船智能",
+        "会稽山",
+        "民丰特纸",
+        "中央商场",
+        "若羽臣",
+        "家家悦",
+        "百润股份",
+        "巴比食品",
+        "古越龙山"
+      ],
+      "evidence": "烟+酒Y+J=JY；午后有内需新闻响应不多；午后房地产被证伪无题材可选；持续性角度看九阳，它要是回归消费是它的营业额主属性。",
+      "nextWatch": "观察九阳是否回归，以及消费方向对华为的杀伤力。"
+    },
+    {
+      "id": "compute_leasing",
+      "name": "算力租赁",
+      "stage": "分歧",
       "count": 2,
       "firstBoardCount": 2,
       "maxHeight": 1,
       "tone": "weak",
       "members": [
-        "长华集团",
-        "山东威达"
+        "东易日盛",
+        "晶科科技"
       ],
-      "evidence": "华为分歧+量子分歧+指数跳水触发老周期轮动；九阳年老无力响应不积极影响发酵；持续性不明，什么天创北矿的负反馈多。",
-      "nextWatch": "观察东洋和九阳竞价表现情况，做科技回落跷跷板的轮动预期。"
+      "evidence": "既不是美系硬件也不是华为昇腾，这种环境下会很尴尬；直接跳过也行。",
+      "nextWatch": "观察是否出现美系硬件或华为昇腾属性加持。"
     },
     {
-      "id": "chip",
-      "name": "芯片",
-      "stage": "分歧",
-      "count": 4,
-      "firstBoardCount": 4,
-      "maxHeight": 1,
-      "tone": "weak",
-      "members": [
-        "上海贝岭",
-        "中国长城",
-        "东方嘉盛",
-        "张江高科"
-      ],
-      "evidence": "华为分歧+量子炸板科技新平铺；不太认，均有炸板行为+化工芯片无二板欲望；持续性不明。",
-      "nextWatch": "原文未给出明确观察条件，仅判断持续性不明。"
-    },
-    {
-      "id": "consumer",
-      "name": "消费",
+      "id": "pharma",
+      "name": "医药",
       "stage": "启动",
       "count": 2,
       "firstBoardCount": 2,
       "maxHeight": 1,
       "tone": "mixed",
       "members": [
-        "金徽酒",
-        "合百集团"
+        "绿康生化",
+        "哈三联"
       ],
-      "evidence": "人家背后都有大屁股坐镇中军，你们没有啊！这是严重缺点；持续性参考第一条。",
-      "nextWatch": "原文未给出明确观察条件，持续性参考第一条缺点。"
+      "evidence": "动物疫苗H三连，这个暗示对连板华并不友好。",
+      "nextWatch": "观察动物疫苗H三连对连板华的影响。"
     },
     {
-      "id": "agriculture",
-      "name": "农业",
-      "stage": "轮动",
+      "id": "huawei",
+      "name": "华为",
+      "stage": "发酵",
       "count": 2,
       "firstBoardCount": 2,
       "maxHeight": 1,
-      "tone": "rotation",
+      "tone": "active",
       "members": [
-        "万向德农",
-        "东方海洋"
+        "深圳华强",
+        "世纪鼎利"
       ],
-      "evidence": "九阳平替，九阳不行的情况反而收益还行；除了华为也没东西买这是唯一的逻辑；东方海洋炸板高开面临科技多个一字板属主动性高开。",
-      "nextWatch": "观察东洋和九阳竞价表现情况，做科技回落跷跷板的轮动预期。"
+      "evidence": "华为开始大屁股轮动战术；只要九阳不动华为们趋势大屁股应该都不怕；横盘也要时间磨异动，横盘期间被九阳派系干扰正常，不要拿连板套断板就弱的公式。",
+      "nextWatch": "观察华强溢价表态情况，做华映华立接力预期；观察华为打地鼠怎么解。"
+    },
+    {
+      "id": "building_materials",
+      "name": "建材",
+      "stage": "启动",
+      "count": 3,
+      "firstBoardCount": 3,
+      "maxHeight": 1,
+      "tone": "active",
+      "members": [
+        "伟星新材",
+        "三棵树",
+        "北新建材"
+      ],
+      "evidence": "针对性挖掘，华立建材属性。",
+      "nextWatch": "观察华立股份建材属性是否继续发酵。"
     },
     {
       "id": "single",
       "name": "其余形式独苗",
       "stage": "轮动",
-      "count": 4,
-      "firstBoardCount": 4,
+      "count": 3,
+      "firstBoardCount": 3,
       "maxHeight": 1,
-      "tone": "mixed",
+      "tone": "rotation",
       "members": [
-        "四通股份",
-        "信雅达",
-        "浩欧博",
-        "小熊电器"
+        "闽发铝业",
+        "星光股份",
+        "惠而浦"
       ],
-      "evidence": "四通股份广东家居推广东家居；信雅达金融软件蹭量子密码；浩欧博拉升原因不明逆指数题材；小熊电器九阳派系推长虹也行。",
-      "nextWatch": "独苗多指引，无特殊挖掘。"
+      "evidence": "闽发铝业福建推华映思路作者赞同，觉得是闽股会绿老抱团回归嘲讽华映；星光股份格尔僚机；惠而浦九阳家电分支。",
+      "nextWatch": "独苗无特殊指引，均是指引指示用。"
     }
   ],
-  "capturedAt": "2026-12-05T02:18:56+08:00"
+  "capturedAt": "2026-12-08T07:13:46+08:00"
 };
