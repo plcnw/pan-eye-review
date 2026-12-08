@@ -1,6 +1,6 @@
 window.MARKET_DATA = {
-  "date": "2026-12-07",
-  "capturedAt": "2026-12-08T07:13:57+08:00",
+  "date": "2026-12-08",
+  "capturedAt": "2026-12-09T05:34:24+08:00",
   "source": "东方财富公开行情接口",
   "note": "免费行情快照；主力资金字段未使用，市值单位为亿元。",
   "floatMarketCapRangeYi": [
@@ -10,110 +10,264 @@ window.MARKET_DATA = {
   "indices": [
     {
       "apiName": "上证指数",
-      "price": 3600.62,
-      "previousClose": 3618.69,
-      "changePercent": -0.5,
-      "turnoverRate": 0.94,
-      "totalMarketCapYi": 631374.18,
-      "floatMarketCapYi": 567189.76,
+      "price": 3639.59,
+      "previousClose": 3600.62,
+      "changePercent": 1.08,
+      "turnoverRate": 0.95,
+      "totalMarketCapYi": 638783.04,
+      "floatMarketCapYi": 573110.25,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161427",
+      "quoteTime": "20261208161427",
       "name": "上证指数",
       "code": "000001"
     },
     {
       "apiName": "深证成指",
-      "price": 10599.24,
-      "previousClose": 10701.06,
-      "changePercent": -0.95,
+      "price": 10768.18,
+      "previousClose": 10599.24,
+      "changePercent": 1.59,
       "turnoverRate": 2.35,
-      "totalMarketCapYi": 353445.31,
-      "floatMarketCapYi": 301328.73,
+      "totalMarketCapYi": 361509.78,
+      "floatMarketCapYi": 307921.83,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161400",
+      "quoteTime": "20261208161430",
       "name": "深证成指",
       "code": "399001"
     },
     {
       "apiName": "创业板指",
-      "price": 2301.07,
-      "previousClose": 2354.09,
-      "changePercent": -2.25,
-      "turnoverRate": 2.98,
-      "totalMarketCapYi": 137912.63,
-      "floatMarketCapYi": 109768.93,
+      "price": 2335.84,
+      "previousClose": 2301.07,
+      "changePercent": 1.51,
+      "turnoverRate": 2.92,
+      "totalMarketCapYi": 141641.28,
+      "floatMarketCapYi": 112633.37,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161415",
+      "quoteTime": "20261208161445",
       "name": "创业板指",
       "code": "399006"
     }
   ],
   "stocks": [
     {
-      "name": "三棵树",
-      "code": "603737",
-      "quoteId": "1.603737",
+      "name": "一鸣食品",
+      "code": "605179",
+      "quoteId": "1.605179",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "三棵树",
-          "code": "603737"
+          "name": "一鸣食品",
+          "code": "605179"
         }
       ],
-      "requestedName": "三棵树",
-      "apiName": "三棵树",
-      "price": 23.19,
-      "previousClose": 21.08,
+      "requestedName": "一鸣食品",
+      "apiName": "一鸣食品",
+      "price": 19.68,
+      "previousClose": 17.89,
       "changePercent": 10.01,
-      "turnoverRate": 1.26,
-      "totalMarketCapYi": 205.32,
-      "floatMarketCapYi": 205.32,
+      "turnoverRate": 5.56,
+      "totalMarketCapYi": 78.92,
+      "floatMarketCapYi": 78.92,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161454"
+      "quoteTime": "20261208161457"
     },
     {
-      "name": "世纪鼎利",
-      "code": "300050",
-      "quoteId": "0.300050",
+      "name": "三祥新材",
+      "code": "603663",
+      "quoteId": "1.603663",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "世纪鼎利",
-          "code": "300050"
+          "name": "三祥新材",
+          "code": "603663"
         }
       ],
-      "requestedName": "世纪鼎利",
-      "apiName": "世纪鼎利",
-      "price": 5.83,
-      "previousClose": 4.86,
-      "changePercent": 19.96,
-      "turnoverRate": 10.06,
-      "totalMarketCapYi": 31.76,
-      "floatMarketCapYi": 31.75,
+      "requestedName": "三祥新材",
+      "apiName": "三祥新材",
+      "price": 29.59,
+      "previousClose": 26.9,
+      "changePercent": 10.0,
+      "turnoverRate": 2.72,
+      "totalMarketCapYi": 175.64,
+      "floatMarketCapYi": 175.52,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161442"
     },
     {
-      "name": "东易日盛",
-      "code": "002713",
-      "quoteId": "0.002713",
+      "name": "三联锻造",
+      "code": "001282",
+      "quoteId": "0.001282",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "东易日盛",
-          "code": "002713"
+          "name": "三联锻造",
+          "code": "001282"
         }
       ],
-      "requestedName": "东易日盛",
-      "apiName": "东易日盛",
-      "price": 7.99,
-      "previousClose": 7.26,
-      "changePercent": 10.06,
-      "turnoverRate": 2.38,
-      "totalMarketCapYi": 76.02,
-      "floatMarketCapYi": 41.88,
+      "requestedName": "三联锻造",
+      "apiName": "三联锻造",
+      "price": 15.98,
+      "previousClose": 14.53,
+      "changePercent": 9.98,
+      "turnoverRate": 4.54,
+      "totalMarketCapYi": 35.51,
+      "floatMarketCapYi": 24.41,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "上海九百",
+      "code": "600838",
+      "quoteId": "1.600838",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "上海九百",
+          "code": "600838"
+        }
+      ],
+      "requestedName": "上海九百",
+      "apiName": "上海九百",
+      "price": 9.32,
+      "previousClose": 8.47,
+      "changePercent": 10.04,
+      "turnoverRate": 12.35,
+      "totalMarketCapYi": 37.36,
+      "floatMarketCapYi": 37.36,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161406"
+      "quoteTime": "20261208161455"
+    },
+    {
+      "name": "上海机电",
+      "code": "600835",
+      "quoteId": "1.600835",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "上海机电",
+          "code": "600835"
+        }
+      ],
+      "requestedName": "上海机电",
+      "apiName": "上海机电",
+      "price": 16.84,
+      "previousClose": 15.31,
+      "changePercent": 9.99,
+      "turnoverRate": 1.77,
+      "totalMarketCapYi": 168.78,
+      "floatMarketCapYi": 135.82,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161447"
+    },
+    {
+      "name": "上海艾录",
+      "code": "301062",
+      "quoteId": "0.301062",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "上海艾录",
+          "code": "301062"
+        }
+      ],
+      "requestedName": "上海艾录",
+      "apiName": "上海艾录",
+      "price": 7.03,
+      "previousClose": 5.86,
+      "changePercent": 19.97,
+      "turnoverRate": 8.44,
+      "totalMarketCapYi": 30.46,
+      "floatMarketCapYi": 30.03,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161442"
+    },
+    {
+      "name": "东方中科",
+      "code": "002819",
+      "quoteId": "0.002819",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "东方中科",
+          "code": "002819"
+        }
+      ],
+      "requestedName": "东方中科",
+      "apiName": "东方中科",
+      "price": 21.53,
+      "previousClose": 19.57,
+      "changePercent": 10.02,
+      "turnoverRate": 5.31,
+      "totalMarketCapYi": 64.17,
+      "floatMarketCapYi": 50.85,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161500"
+    },
+    {
+      "name": "东方海洋",
+      "code": "002086",
+      "quoteId": "0.002086",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "东方海洋",
+          "code": "002086"
+        }
+      ],
+      "requestedName": "东方海洋",
+      "apiName": "东方海洋",
+      "price": 5.84,
+      "previousClose": 5.31,
+      "changePercent": 9.98,
+      "turnoverRate": 32.93,
+      "totalMarketCapYi": 114.4,
+      "floatMarketCapYi": 92.33,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "中嘉博创",
+      "code": "000889",
+      "quoteId": "0.000889",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "中嘉博创",
+          "code": "000889"
+        }
+      ],
+      "requestedName": "中嘉博创",
+      "apiName": "中嘉博创",
+      "price": 4.09,
+      "previousClose": 3.72,
+      "changePercent": 9.95,
+      "turnoverRate": 14.65,
+      "totalMarketCapYi": 38.29,
+      "floatMarketCapYi": 35.57,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "中国铀业",
+      "code": "001280",
+      "quoteId": "0.001280",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "中国铀业",
+          "code": "001280"
+        }
+      ],
+      "requestedName": "中国铀业",
+      "apiName": "中国铀业",
+      "price": 51.27,
+      "previousClose": 46.61,
+      "changePercent": 10.0,
+      "turnoverRate": 2.12,
+      "totalMarketCapYi": 1060.36,
+      "floatMarketCapYi": 312.51,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161430"
     },
     {
       "name": "中央商场",
@@ -128,36 +282,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "中央商场",
       "apiName": "中央商场",
-      "price": 3.18,
-      "previousClose": 2.89,
-      "changePercent": 10.03,
-      "turnoverRate": 12.99,
-      "totalMarketCapYi": 35.88,
-      "floatMarketCapYi": 35.88,
+      "price": 3.5,
+      "previousClose": 3.18,
+      "changePercent": 10.06,
+      "turnoverRate": 5.26,
+      "totalMarketCapYi": 39.49,
+      "floatMarketCapYi": 39.49,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161446"
-    },
-    {
-      "name": "丸美生物",
-      "code": "603983",
-      "quoteId": "1.603983",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "丸美生物",
-          "code": "603983"
-        }
-      ],
-      "requestedName": "丸美生物",
-      "apiName": "丸美生物",
-      "price": 30.72,
-      "previousClose": 27.93,
-      "changePercent": 9.99,
-      "turnoverRate": 0.98,
-      "totalMarketCapYi": 123.19,
-      "floatMarketCapYi": 123.19,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161436"
+      "quoteTime": "20261208161451"
     },
     {
       "name": "九阳股份",
@@ -172,14 +304,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "九阳",
       "apiName": "九阳股份",
-      "price": 36.3,
-      "previousClose": 35.6,
-      "changePercent": 1.97,
-      "turnoverRate": 13.43,
-      "totalMarketCapYi": 276.98,
-      "floatMarketCapYi": 276.52,
+      "price": 37.3,
+      "previousClose": 36.3,
+      "changePercent": 2.75,
+      "turnoverRate": 11.36,
+      "totalMarketCapYi": 284.61,
+      "floatMarketCapYi": 284.14,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161436"
     },
     {
       "name": "九阳股份",
@@ -194,36 +326,36 @@ window.MARKET_DATA = {
       ],
       "requestedName": "九阳股份",
       "apiName": "九阳股份",
-      "price": 36.3,
-      "previousClose": 35.6,
-      "changePercent": 1.97,
-      "turnoverRate": 13.43,
-      "totalMarketCapYi": 276.98,
-      "floatMarketCapYi": 276.52,
+      "price": 37.3,
+      "previousClose": 36.3,
+      "changePercent": 2.75,
+      "turnoverRate": 11.36,
+      "totalMarketCapYi": 284.61,
+      "floatMarketCapYi": 284.14,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161436"
     },
     {
-      "name": "京蓝科技",
-      "code": "000711",
-      "quoteId": "0.000711",
+      "name": "二六三",
+      "code": "002467",
+      "quoteId": "0.002467",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "京蓝科技",
-          "code": "000711"
+          "name": "二六三",
+          "code": "002467"
         }
       ],
-      "requestedName": "京蓝科技",
-      "apiName": "京蓝科技",
-      "price": 4.48,
-      "previousClose": 4.07,
-      "changePercent": 10.07,
-      "turnoverRate": 3.04,
-      "totalMarketCapYi": 132.32,
-      "floatMarketCapYi": 105.59,
+      "requestedName": "二六三",
+      "apiName": "二六三",
+      "price": 4.61,
+      "previousClose": 4.19,
+      "changePercent": 10.02,
+      "turnoverRate": 3.97,
+      "totalMarketCapYi": 63.87,
+      "floatMarketCapYi": 63.06,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161436"
+      "quoteTime": "20261208161457"
     },
     {
       "name": "会稽山",
@@ -238,146 +370,190 @@ window.MARKET_DATA = {
       ],
       "requestedName": "会稽山",
       "apiName": "会稽山",
-      "price": 22.02,
-      "previousClose": 20.02,
+      "price": 24.22,
+      "previousClose": 22.02,
       "changePercent": 9.99,
-      "turnoverRate": 3.95,
-      "totalMarketCapYi": 105.58,
-      "floatMarketCapYi": 105.58,
+      "turnoverRate": 10.63,
+      "totalMarketCapYi": 116.13,
+      "floatMarketCapYi": 116.13,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161449"
+      "quoteTime": "20261208161454"
     },
     {
-      "name": "伟星新材",
-      "code": "002372",
-      "quoteId": "0.002372",
+      "name": "兆丰股份",
+      "code": "300695",
+      "quoteId": "0.300695",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "伟星新材",
-          "code": "002372"
+          "name": "兆丰股份",
+          "code": "300695"
         }
       ],
-      "requestedName": "伟星新材",
-      "apiName": "伟星新材",
-      "price": 8.65,
-      "previousClose": 7.86,
-      "changePercent": 10.05,
-      "turnoverRate": 2.2,
-      "totalMarketCapYi": 137.71,
-      "floatMarketCapYi": 127.16,
+      "requestedName": "兆丰股份",
+      "apiName": "兆丰股份",
+      "price": 68.46,
+      "previousClose": 57.05,
+      "changePercent": 20.0,
+      "turnoverRate": 6.19,
+      "totalMarketCapYi": 70.01,
+      "floatMarketCapYi": 70.01,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161445"
     },
     {
-      "name": "共进股份",
-      "code": "603118",
-      "quoteId": "1.603118",
+      "name": "光明地产",
+      "code": "600708",
+      "quoteId": "1.600708",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "共进股份",
-          "code": "603118"
+          "name": "光明地产",
+          "code": "600708"
         }
       ],
-      "requestedName": "共进股份",
-      "apiName": "共进股份",
-      "price": 15.53,
-      "previousClose": 14.12,
+      "requestedName": "光明地产",
+      "apiName": "光明地产",
+      "price": 2.13,
+      "previousClose": 1.94,
+      "changePercent": 9.79,
+      "turnoverRate": 1.75,
+      "totalMarketCapYi": 47.47,
+      "floatMarketCapYi": 47.4,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161449"
+    },
+    {
+      "name": "光洋股份",
+      "code": "002708",
+      "quoteId": "0.002708",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "光洋股份",
+          "code": "002708"
+        }
+      ],
+      "requestedName": "光洋股份",
+      "apiName": "光洋股份",
+      "price": 29.61,
+      "previousClose": 26.92,
       "changePercent": 9.99,
-      "turnoverRate": 5.28,
-      "totalMarketCapYi": 122.26,
-      "floatMarketCapYi": 122.26,
+      "turnoverRate": 12.23,
+      "totalMarketCapYi": 166.44,
+      "floatMarketCapYi": 159.22,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161441"
+      "quoteTime": "20261208161500"
     },
     {
-      "name": "创新医疗",
-      "code": "002173",
-      "quoteId": "0.002173",
+      "name": "克来机电",
+      "code": "603960",
+      "quoteId": "1.603960",
+      "matchType": "prefix",
+      "alternatives": [
+        {
+          "name": "克来机电",
+          "code": "603960"
+        }
+      ],
+      "requestedName": "克来",
+      "apiName": "克来机电",
+      "price": 17.15,
+      "previousClose": 16.52,
+      "changePercent": 3.81,
+      "turnoverRate": 15.85,
+      "totalMarketCapYi": 44.97,
+      "floatMarketCapYi": 44.97,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161443"
+    },
+    {
+      "name": "兰石重装",
+      "code": "603169",
+      "quoteId": "1.603169",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "创新医疗",
-          "code": "002173"
+          "name": "兰石重装",
+          "code": "603169"
         }
       ],
-      "requestedName": "创新医疗",
-      "apiName": "创新医疗",
-      "price": 17.25,
-      "previousClose": 15.68,
-      "changePercent": 10.01,
-      "turnoverRate": 20.8,
-      "totalMarketCapYi": 76.12,
-      "floatMarketCapYi": 72.6,
+      "requestedName": "兰石重装",
+      "apiName": "兰石重装",
+      "price": 6.05,
+      "previousClose": 5.5,
+      "changePercent": 10.0,
+      "turnoverRate": 5.65,
+      "totalMarketCapYi": 79.03,
+      "floatMarketCapYi": 79.03,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161455"
     },
     {
-      "name": "北新建材",
-      "code": "000786",
-      "quoteId": "0.000786",
+      "name": "利欧股份",
+      "code": "002131",
+      "quoteId": "0.002131",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "北新建材",
-          "code": "000786"
+          "name": "利欧股份",
+          "code": "002131"
         }
       ],
-      "requestedName": "北新建材",
-      "apiName": "北新建材",
-      "price": 16.24,
-      "previousClose": 14.76,
-      "changePercent": 10.03,
-      "turnoverRate": 3.24,
-      "totalMarketCapYi": 275.73,
-      "floatMarketCapYi": 274.38,
+      "requestedName": "利欧股份",
+      "apiName": "利欧股份",
+      "price": 4.64,
+      "previousClose": 4.22,
+      "changePercent": 9.95,
+      "turnoverRate": 7.89,
+      "totalMarketCapYi": 314.21,
+      "floatMarketCapYi": 271.66,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161445"
     },
     {
-      "name": "华孚时尚",
-      "code": "002042",
-      "quoteId": "0.002042",
+      "name": "北大医药",
+      "code": "000788",
+      "quoteId": "0.000788",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "华孚时尚",
-          "code": "002042"
+          "name": "北大医药",
+          "code": "000788"
         }
       ],
-      "requestedName": "华孚时尚",
-      "apiName": "华孚时尚",
-      "price": 4.14,
-      "previousClose": 4.3,
-      "changePercent": -3.72,
-      "turnoverRate": 13.9,
-      "totalMarketCapYi": 70.41,
-      "floatMarketCapYi": 70.41,
+      "requestedName": "北大医药",
+      "apiName": "北大医药",
+      "price": 5.69,
+      "previousClose": 5.17,
+      "changePercent": 10.06,
+      "turnoverRate": 8.08,
+      "totalMarketCapYi": 33.91,
+      "floatMarketCapYi": 33.91,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161500"
+      "quoteTime": "20261208161500"
     },
     {
-      "name": "华宝股份",
-      "code": "300741",
-      "quoteId": "0.300741",
+      "name": "北特科技",
+      "code": "603009",
+      "quoteId": "1.603009",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "华宝股份",
-          "code": "300741"
+          "name": "北特科技",
+          "code": "603009"
         }
       ],
-      "requestedName": "华宝股份",
-      "apiName": "华宝股份",
-      "price": 19.55,
-      "previousClose": 16.29,
-      "changePercent": 20.01,
-      "turnoverRate": 2.74,
-      "totalMarketCapYi": 120.4,
-      "floatMarketCapYi": 120.4,
+      "requestedName": "北特科技",
+      "apiName": "北特科技",
+      "price": 67.65,
+      "previousClose": 61.5,
+      "changePercent": 10.0,
+      "turnoverRate": 4.8,
+      "totalMarketCapYi": 234.33,
+      "floatMarketCapYi": 234.33,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161418"
+      "quoteTime": "20261208161500"
     },
     {
       "name": "深圳华强",
@@ -392,14 +568,58 @@ window.MARKET_DATA = {
       ],
       "requestedName": "华强",
       "apiName": "深圳华强",
-      "price": 29.34,
-      "previousClose": 26.67,
-      "changePercent": 10.01,
-      "turnoverRate": 14.62,
-      "totalMarketCapYi": 306.87,
-      "floatMarketCapYi": 306.53,
+      "price": 28.5,
+      "previousClose": 29.34,
+      "changePercent": -2.86,
+      "turnoverRate": 14.56,
+      "totalMarketCapYi": 298.08,
+      "floatMarketCapYi": 297.76,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "华微电子",
+      "code": "600360",
+      "quoteId": "1.600360",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "华微电子",
+          "code": "600360"
+        }
+      ],
+      "requestedName": "华微电子",
+      "apiName": "华微电子",
+      "price": 9.58,
+      "previousClose": 8.71,
+      "changePercent": 9.99,
+      "turnoverRate": 10.31,
+      "totalMarketCapYi": 92.0,
+      "floatMarketCapYi": 92.0,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161457"
+    },
+    {
+      "name": "华映科技",
+      "code": "000536",
+      "quoteId": "0.000536",
+      "matchType": "prefix",
+      "alternatives": [
+        {
+          "name": "华映科技",
+          "code": "000536"
+        }
+      ],
+      "requestedName": "华映",
+      "apiName": "华映科技",
+      "price": 4.49,
+      "previousClose": 4.37,
+      "changePercent": 2.75,
+      "turnoverRate": 21.47,
+      "totalMarketCapYi": 124.19,
+      "floatMarketCapYi": 124.07,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
     },
     {
       "name": "华映科技",
@@ -414,14 +634,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "华映科技",
       "apiName": "华映科技",
-      "price": 4.37,
-      "previousClose": 3.97,
-      "changePercent": 10.08,
-      "turnoverRate": 11.75,
-      "totalMarketCapYi": 120.88,
-      "floatMarketCapYi": 120.75,
+      "price": 4.49,
+      "previousClose": 4.37,
+      "changePercent": 2.75,
+      "turnoverRate": 21.47,
+      "totalMarketCapYi": 124.19,
+      "floatMarketCapYi": 124.07,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161430"
     },
     {
       "name": "华立股份",
@@ -436,14 +656,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "华立股份",
       "apiName": "华立股份",
-      "price": 14.37,
-      "previousClose": 13.06,
-      "changePercent": 10.03,
-      "turnoverRate": 1.4,
-      "totalMarketCapYi": 38.61,
-      "floatMarketCapYi": 38.61,
+      "price": 15.81,
+      "previousClose": 14.37,
+      "changePercent": 10.02,
+      "turnoverRate": 14.3,
+      "totalMarketCapYi": 42.48,
+      "floatMarketCapYi": 42.48,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161447"
+      "quoteTime": "20261208161452"
     },
     {
       "name": "华翔股份",
@@ -458,58 +678,80 @@ window.MARKET_DATA = {
       ],
       "requestedName": "华翔股份",
       "apiName": "华翔股份",
-      "price": 17.44,
-      "previousClose": 15.85,
-      "changePercent": 10.03,
-      "turnoverRate": 6.44,
-      "totalMarketCapYi": 94.17,
-      "floatMarketCapYi": 93.24,
+      "price": 19.18,
+      "previousClose": 17.44,
+      "changePercent": 9.98,
+      "turnoverRate": 7.34,
+      "totalMarketCapYi": 103.56,
+      "floatMarketCapYi": 102.54,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161459"
+      "quoteTime": "20261208161440"
     },
     {
-      "name": "华胜天成",
-      "code": "600410",
-      "quoteId": "1.600410",
-      "matchType": "prefix",
-      "alternatives": [
-        {
-          "name": "华胜天成",
-          "code": "600410"
-        }
-      ],
-      "requestedName": "华胜",
-      "apiName": "华胜天成",
-      "price": 28.49,
-      "previousClose": 27.5,
-      "changePercent": 3.6,
-      "turnoverRate": 41.36,
-      "totalMarketCapYi": 312.39,
-      "floatMarketCapYi": 312.39,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161439"
-    },
-    {
-      "name": "华胜天成",
-      "code": "600410",
-      "quoteId": "1.600410",
+      "name": "华辰装备",
+      "code": "300809",
+      "quoteId": "0.300809",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "华胜天成",
-          "code": "600410"
+          "name": "华辰装备",
+          "code": "300809"
         }
       ],
-      "requestedName": "华胜天成",
-      "apiName": "华胜天成",
-      "price": 28.49,
-      "previousClose": 27.5,
-      "changePercent": 3.6,
-      "turnoverRate": 41.36,
-      "totalMarketCapYi": 312.39,
-      "floatMarketCapYi": 312.39,
+      "requestedName": "华辰装备",
+      "apiName": "华辰装备",
+      "price": 21.35,
+      "previousClose": 17.79,
+      "changePercent": 20.01,
+      "turnoverRate": 10.27,
+      "totalMarketCapYi": 54.13,
+      "floatMarketCapYi": 32.15,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161457"
+    },
+    {
+      "name": "南宁百货",
+      "code": "600712",
+      "quoteId": "1.600712",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "南宁百货",
+          "code": "600712"
+        }
+      ],
+      "requestedName": "南宁百货",
+      "apiName": "南宁百货",
+      "price": 4.54,
+      "previousClose": 4.13,
+      "changePercent": 9.93,
+      "turnoverRate": 5.35,
+      "totalMarketCapYi": 24.73,
+      "floatMarketCapYi": 24.45,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161439"
+      "quoteTime": "20261208161458"
+    },
+    {
+      "name": "博云新材",
+      "code": "002297",
+      "quoteId": "0.002297",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "博云新材",
+          "code": "002297"
+        }
+      ],
+      "requestedName": "博云新材",
+      "apiName": "博云新材",
+      "price": 13.42,
+      "previousClose": 12.2,
+      "changePercent": 10.0,
+      "turnoverRate": 4.87,
+      "totalMarketCapYi": 76.91,
+      "floatMarketCapYi": 76.91,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
     },
     {
       "name": "博菲电气",
@@ -524,102 +766,278 @@ window.MARKET_DATA = {
       ],
       "requestedName": "博菲电气",
       "apiName": "博菲电气",
-      "price": 28.06,
-      "previousClose": 25.51,
-      "changePercent": 10.0,
-      "turnoverRate": 14.03,
-      "totalMarketCapYi": 24.41,
-      "floatMarketCapYi": 21.67,
+      "price": 27.9,
+      "previousClose": 28.06,
+      "changePercent": -0.57,
+      "turnoverRate": 17.88,
+      "totalMarketCapYi": 24.28,
+      "floatMarketCapYi": 21.54,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161500"
+      "quoteTime": "20261208161500"
     },
     {
-      "name": "古越龙山",
-      "code": "600059",
-      "quoteId": "1.600059",
+      "name": "博通集成",
+      "code": "603068",
+      "quoteId": "1.603068",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "古越龙山",
-          "code": "600059"
+          "name": "博通集成",
+          "code": "603068"
         }
       ],
-      "requestedName": "古越龙山",
-      "apiName": "古越龙山",
-      "price": 8.64,
-      "previousClose": 7.85,
-      "changePercent": 10.06,
-      "turnoverRate": 8.97,
-      "totalMarketCapYi": 78.76,
-      "floatMarketCapYi": 78.76,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161457"
-    },
-    {
-      "name": "合百集团",
-      "code": "000417",
-      "quoteId": "0.000417",
-      "matchType": "prefix",
-      "alternatives": [
-        {
-          "name": "合百集团",
-          "code": "000417"
-        }
-      ],
-      "requestedName": "合百",
-      "apiName": "合百集团",
-      "price": 6.35,
-      "previousClose": 6.18,
-      "changePercent": 2.75,
-      "turnoverRate": 21.59,
-      "totalMarketCapYi": 49.52,
-      "floatMarketCapYi": 49.47,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161436"
-    },
-    {
-      "name": "哈三联",
-      "code": "002900",
-      "quoteId": "0.002900",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "哈三联",
-          "code": "002900"
-        }
-      ],
-      "requestedName": "哈三联",
-      "apiName": "哈三联",
-      "price": 11.76,
-      "previousClose": 10.69,
+      "requestedName": "博通集成",
+      "apiName": "博通集成",
+      "price": 32.52,
+      "previousClose": 29.56,
       "changePercent": 10.01,
-      "turnoverRate": 21.86,
-      "totalMarketCapYi": 37.2,
-      "floatMarketCapYi": 23.28,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161415"
+      "turnoverRate": 4.31,
+      "totalMarketCapYi": 49.36,
+      "floatMarketCapYi": 49.36,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161455"
     },
     {
-      "name": "四通股份",
-      "code": "603838",
-      "quoteId": "1.603838",
+      "name": "卧龙新能",
+      "code": "600173",
+      "quoteId": "1.600173",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "四通股份",
-          "code": "603838"
+          "name": "卧龙新能",
+          "code": "600173"
         }
       ],
-      "requestedName": "四通股份",
-      "apiName": "四通股份",
-      "price": 14.15,
-      "previousClose": 12.86,
-      "changePercent": 10.03,
-      "turnoverRate": 0.11,
-      "totalMarketCapYi": 45.28,
-      "floatMarketCapYi": 45.28,
+      "requestedName": "卧龙新能",
+      "apiName": "卧龙新能",
+      "price": 4.86,
+      "previousClose": 4.42,
+      "changePercent": 9.95,
+      "turnoverRate": 2.96,
+      "totalMarketCapYi": 34.04,
+      "floatMarketCapYi": 34.04,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161438"
+      "quoteTime": "20261208161456"
+    },
+    {
+      "name": "合肥城建",
+      "code": "002208",
+      "quoteId": "0.002208",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "合肥城建",
+          "code": "002208"
+        }
+      ],
+      "requestedName": "合肥城建",
+      "apiName": "合肥城建",
+      "price": 7.67,
+      "previousClose": 6.97,
+      "changePercent": 10.04,
+      "turnoverRate": 5.98,
+      "totalMarketCapYi": 61.61,
+      "floatMarketCapYi": 61.59,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "合锻智能",
+      "code": "603011",
+      "quoteId": "1.603011",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "合锻智能",
+          "code": "603011"
+        }
+      ],
+      "requestedName": "合锻智能",
+      "apiName": "合锻智能",
+      "price": 18.34,
+      "previousClose": 16.67,
+      "changePercent": 10.02,
+      "turnoverRate": 8.03,
+      "totalMarketCapYi": 90.68,
+      "floatMarketCapYi": 90.68,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161455"
+    },
+    {
+      "name": "哈药股份",
+      "code": "600664",
+      "quoteId": "1.600664",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "哈药股份",
+          "code": "600664"
+        }
+      ],
+      "requestedName": "哈药股份",
+      "apiName": "哈药股份",
+      "price": 5.14,
+      "previousClose": 4.67,
+      "changePercent": 10.06,
+      "turnoverRate": 14.61,
+      "totalMarketCapYi": 129.45,
+      "floatMarketCapYi": 129.45,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161458"
+    },
+    {
+      "name": "四创电子",
+      "code": "600990",
+      "quoteId": "1.600990",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "四创电子",
+          "code": "600990"
+        }
+      ],
+      "requestedName": "四创电子",
+      "apiName": "四创电子",
+      "price": 15.94,
+      "previousClose": 14.49,
+      "changePercent": 10.01,
+      "turnoverRate": 3.14,
+      "totalMarketCapYi": 42.88,
+      "floatMarketCapYi": 42.88,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161457"
+    },
+    {
+      "name": "四川黄金",
+      "code": "001337",
+      "quoteId": "0.001337",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "四川黄金",
+          "code": "001337"
+        }
+      ],
+      "requestedName": "四川黄金",
+      "apiName": "四川黄金",
+      "price": 37.37,
+      "previousClose": 33.97,
+      "changePercent": 10.01,
+      "turnoverRate": 3.66,
+      "totalMarketCapYi": 156.95,
+      "floatMarketCapYi": 156.95,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "四方新材",
+      "code": "605122",
+      "quoteId": "1.605122",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "四方新材",
+          "code": "605122"
+        }
+      ],
+      "requestedName": "四方新材",
+      "apiName": "四方新材",
+      "price": 11.44,
+      "previousClose": 10.4,
+      "changePercent": 10.0,
+      "turnoverRate": 5.1,
+      "totalMarketCapYi": 19.72,
+      "floatMarketCapYi": 19.72,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161438"
+    },
+    {
+      "name": "国光电器",
+      "code": "002045",
+      "quoteId": "0.002045",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "国光电器",
+          "code": "002045"
+        }
+      ],
+      "requestedName": "国光电器",
+      "apiName": "国光电器",
+      "price": 9.19,
+      "previousClose": 8.35,
+      "changePercent": 10.06,
+      "turnoverRate": 6.05,
+      "totalMarketCapYi": 51.69,
+      "floatMarketCapYi": 51.63,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161454"
+    },
+    {
+      "name": "圣龙股份",
+      "code": "603178",
+      "quoteId": "1.603178",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "圣龙股份",
+          "code": "603178"
+        }
+      ],
+      "requestedName": "圣龙股份",
+      "apiName": "圣龙股份",
+      "price": 14.16,
+      "previousClose": 12.87,
+      "changePercent": 10.02,
+      "turnoverRate": 4.21,
+      "totalMarketCapYi": 33.48,
+      "floatMarketCapYi": 33.48,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161458"
+    },
+    {
+      "name": "均瑶健康",
+      "code": "605388",
+      "quoteId": "1.605388",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "均瑶健康",
+          "code": "605388"
+        }
+      ],
+      "requestedName": "均瑶健康",
+      "apiName": "均瑶健康",
+      "price": 5.65,
+      "previousClose": 5.14,
+      "changePercent": 9.92,
+      "turnoverRate": 1.4,
+      "totalMarketCapYi": 33.93,
+      "floatMarketCapYi": 33.93,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161456"
+    },
+    {
+      "name": "士兰微",
+      "code": "600460",
+      "quoteId": "1.600460",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "士兰微",
+          "code": "600460"
+        }
+      ],
+      "requestedName": "士兰微",
+      "apiName": "士兰微",
+      "price": 24.49,
+      "previousClose": 22.26,
+      "changePercent": 10.02,
+      "turnoverRate": 2.58,
+      "totalMarketCapYi": 407.53,
+      "floatMarketCapYi": 407.53,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161454"
     },
     {
       "name": "夏厦精密",
@@ -634,14 +1052,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "夏厦精密",
       "apiName": "夏厦精密",
-      "price": 57.34,
-      "previousClose": 52.13,
+      "price": 63.07,
+      "previousClose": 57.34,
       "changePercent": 9.99,
-      "turnoverRate": 2.6,
-      "totalMarketCapYi": 36.06,
-      "floatMarketCapYi": 35.73,
+      "turnoverRate": 5.88,
+      "totalMarketCapYi": 39.66,
+      "floatMarketCapYi": 39.3,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161454"
+      "quoteTime": "20261208161445"
     },
     {
       "name": "天元智能",
@@ -656,168 +1074,256 @@ window.MARKET_DATA = {
       ],
       "requestedName": "天元智能",
       "apiName": "天元智能",
-      "price": 13.21,
-      "previousClose": 12.01,
+      "price": 14.53,
+      "previousClose": 13.21,
       "changePercent": 9.99,
-      "turnoverRate": 0.86,
-      "totalMarketCapYi": 28.46,
-      "floatMarketCapYi": 28.31,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161438"
-    },
-    {
-      "name": "家家悦",
-      "code": "603708",
-      "quoteId": "1.603708",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "家家悦",
-          "code": "603708"
-        }
-      ],
-      "requestedName": "家家悦",
-      "apiName": "家家悦",
-      "price": 11.06,
-      "previousClose": 10.05,
-      "changePercent": 10.05,
-      "turnoverRate": 7.14,
-      "totalMarketCapYi": 68.47,
-      "floatMarketCapYi": 68.47,
+      "turnoverRate": 2.96,
+      "totalMarketCapYi": 31.3,
+      "floatMarketCapYi": 31.14,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161436"
+      "quoteTime": "20261208161445"
     },
     {
-      "name": "岩山科技",
-      "code": "002195",
-      "quoteId": "0.002195",
+      "name": "天顺风能",
+      "code": "002531",
+      "quoteId": "0.002531",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "岩山科技",
-          "code": "002195"
+          "name": "天顺风能",
+          "code": "002531"
         }
       ],
-      "requestedName": "岩山科技",
-      "apiName": "岩山科技",
-      "price": 5.7,
-      "previousClose": 5.18,
+      "requestedName": "天顺风能",
+      "apiName": "天顺风能",
+      "price": 5.6,
+      "previousClose": 5.09,
+      "changePercent": 10.02,
+      "turnoverRate": 5.96,
+      "totalMarketCapYi": 100.63,
+      "floatMarketCapYi": 100.06,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "奥康国际",
+      "code": "603001",
+      "quoteId": "1.603001",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "奥康国际",
+          "code": "603001"
+        }
+      ],
+      "requestedName": "奥康国际",
+      "apiName": "奥康国际",
+      "price": 9.34,
+      "previousClose": 8.49,
+      "changePercent": 10.01,
+      "turnoverRate": 4.28,
+      "totalMarketCapYi": 37.45,
+      "floatMarketCapYi": 37.45,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161438"
+    },
+    {
+      "name": "奥普光电",
+      "code": "002338",
+      "quoteId": "0.002338",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "奥普光电",
+          "code": "002338"
+        }
+      ],
+      "requestedName": "奥普光电",
+      "apiName": "奥普光电",
+      "price": 40.77,
+      "previousClose": 37.06,
+      "changePercent": 10.01,
+      "turnoverRate": 3.45,
+      "totalMarketCapYi": 97.85,
+      "floatMarketCapYi": 97.85,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "好当家",
+      "code": "600467",
+      "quoteId": "1.600467",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "好当家",
+          "code": "600467"
+        }
+      ],
+      "requestedName": "好当家",
+      "apiName": "好当家",
+      "price": 3.28,
+      "previousClose": 2.98,
+      "changePercent": 10.07,
+      "turnoverRate": 20.8,
+      "totalMarketCapYi": 47.92,
+      "floatMarketCapYi": 47.92,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161454"
+    },
+    {
+      "name": "如通股份",
+      "code": "603036",
+      "quoteId": "1.603036",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "如通股份",
+          "code": "603036"
+        }
+      ],
+      "requestedName": "如通股份",
+      "apiName": "如通股份",
+      "price": 15.07,
+      "previousClose": 13.7,
+      "changePercent": 10.0,
+      "turnoverRate": 4.54,
+      "totalMarketCapYi": 31.05,
+      "floatMarketCapYi": 31.05,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161446"
+    },
+    {
+      "name": "威星智能",
+      "code": "002849",
+      "quoteId": "0.002849",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "威星智能",
+          "code": "002849"
+        }
+      ],
+      "requestedName": "威星智能",
+      "apiName": "威星智能",
+      "price": 14.36,
+      "previousClose": 13.05,
       "changePercent": 10.04,
-      "turnoverRate": 2.05,
-      "totalMarketCapYi": 322.99,
-      "floatMarketCapYi": 320.1,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161457"
-    },
-    {
-      "name": "巴比食品",
-      "code": "605338",
-      "quoteId": "1.605338",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "巴比食品",
-          "code": "605338"
-        }
-      ],
-      "requestedName": "巴比食品",
-      "apiName": "巴比食品",
-      "price": 22.79,
-      "previousClose": 20.72,
-      "changePercent": 9.99,
-      "turnoverRate": 4.61,
-      "totalMarketCapYi": 54.6,
-      "floatMarketCapYi": 54.6,
+      "turnoverRate": 3.46,
+      "totalMarketCapYi": 31.68,
+      "floatMarketCapYi": 31.4,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161438"
+      "quoteTime": "20261208161451"
     },
     {
-      "name": "常山北明",
-      "code": "000158",
-      "quoteId": "0.000158",
-      "matchType": "prefix",
-      "alternatives": [
-        {
-          "name": "常山北明",
-          "code": "000158"
-        }
-      ],
-      "requestedName": "常山",
-      "apiName": "常山北明",
-      "price": 23.72,
-      "previousClose": 24.19,
-      "changePercent": -1.94,
-      "turnoverRate": 20.59,
-      "totalMarketCapYi": 379.19,
-      "floatMarketCapYi": 377.3,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161427"
-    },
-    {
-      "name": "恒丰纸业",
-      "code": "600356",
-      "quoteId": "1.600356",
+      "name": "学大教育",
+      "code": "000526",
+      "quoteId": "0.000526",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "恒丰纸业",
-          "code": "600356"
+          "name": "学大教育",
+          "code": "000526"
         }
       ],
-      "requestedName": "恒丰纸业",
-      "apiName": "恒丰纸业",
-      "price": 10.58,
-      "previousClose": 9.62,
+      "requestedName": "学大教育",
+      "apiName": "学大教育",
+      "price": 32.33,
+      "previousClose": 29.39,
+      "changePercent": 10.0,
+      "turnoverRate": 5.44,
+      "totalMarketCapYi": 39.31,
+      "floatMarketCapYi": 39.24,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "宁波东力",
+      "code": "002164",
+      "quoteId": "0.002164",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "宁波东力",
+          "code": "002164"
+        }
+      ],
+      "requestedName": "宁波东力",
+      "apiName": "宁波东力",
+      "price": 25.08,
+      "previousClose": 22.8,
+      "changePercent": 10.0,
+      "turnoverRate": 17.66,
+      "totalMarketCapYi": 133.47,
+      "floatMarketCapYi": 120.33,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161451"
+    },
+    {
+      "name": "川润股份",
+      "code": "002272",
+      "quoteId": "0.002272",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "川润股份",
+          "code": "002272"
+        }
+      ],
+      "requestedName": "川润股份",
+      "apiName": "川润股份",
+      "price": 14.33,
+      "previousClose": 13.03,
       "changePercent": 9.98,
-      "turnoverRate": 4.47,
-      "totalMarketCapYi": 34.86,
-      "floatMarketCapYi": 31.61,
+      "turnoverRate": 18.6,
+      "totalMarketCapYi": 69.48,
+      "floatMarketCapYi": 60.03,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161450"
+      "quoteTime": "20261208161448"
     },
     {
-      "name": "恒而达",
-      "code": "300946",
-      "quoteId": "0.300946",
+      "name": "意华股份",
+      "code": "002897",
+      "quoteId": "0.002897",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "恒而达",
-          "code": "300946"
+          "name": "意华股份",
+          "code": "002897"
         }
       ],
-      "requestedName": "恒而达",
-      "apiName": "恒而达",
-      "price": 38.87,
-      "previousClose": 32.39,
-      "changePercent": 20.01,
-      "turnoverRate": 9.11,
-      "totalMarketCapYi": 60.64,
-      "floatMarketCapYi": 29.46,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161448"
+      "requestedName": "意华股份",
+      "apiName": "意华股份",
+      "price": 52.59,
+      "previousClose": 47.81,
+      "changePercent": 10.0,
+      "turnoverRate": 10.66,
+      "totalMarketCapYi": 101.95,
+      "floatMarketCapYi": 96.95,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
     },
     {
-      "name": "惠而浦",
-      "code": "600983",
-      "quoteId": "1.600983",
+      "name": "招金黄金",
+      "code": "000506",
+      "quoteId": "0.000506",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "惠而浦",
-          "code": "600983"
+          "name": "招金黄金",
+          "code": "000506"
         }
       ],
-      "requestedName": "惠而浦",
-      "apiName": "惠而浦",
-      "price": 9.14,
-      "previousClose": 8.31,
+      "requestedName": "招金黄金",
+      "apiName": "招金黄金",
+      "price": 14.64,
+      "previousClose": 13.31,
       "changePercent": 9.99,
-      "turnoverRate": 1.82,
-      "totalMarketCapYi": 70.05,
-      "floatMarketCapYi": 70.05,
+      "turnoverRate": 9.25,
+      "totalMarketCapYi": 136.01,
+      "floatMarketCapYi": 135.96,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161500"
+      "quoteTime": "20261208161445"
     },
     {
       "name": "捷荣技术",
@@ -832,14 +1338,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "捷荣技术",
       "apiName": "捷荣技术",
-      "price": 13.11,
-      "previousClose": 11.92,
-      "changePercent": 9.98,
-      "turnoverRate": 2.53,
-      "totalMarketCapYi": 32.31,
-      "floatMarketCapYi": 32.28,
+      "price": 14.42,
+      "previousClose": 13.11,
+      "changePercent": 9.99,
+      "turnoverRate": 14.52,
+      "totalMarketCapYi": 35.53,
+      "floatMarketCapYi": 35.51,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161500"
+      "quoteTime": "20261208161445"
     },
     {
       "name": "新坐标",
@@ -854,14 +1360,14 @@ window.MARKET_DATA = {
       ],
       "requestedName": "新坐标",
       "apiName": "新坐标",
-      "price": 39.82,
-      "previousClose": 36.2,
-      "changePercent": 10.0,
-      "turnoverRate": 2.65,
-      "totalMarketCapYi": 78.58,
-      "floatMarketCapYi": 78.58,
+      "price": 43.8,
+      "previousClose": 39.82,
+      "changePercent": 9.99,
+      "turnoverRate": 5.89,
+      "totalMarketCapYi": 86.44,
+      "floatMarketCapYi": 86.44,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161453"
+      "quoteTime": "20261208161458"
     },
     {
       "name": "新疆火炬",
@@ -876,36 +1382,36 @@ window.MARKET_DATA = {
       ],
       "requestedName": "新疆火炬",
       "apiName": "新疆火炬",
-      "price": 21.71,
-      "previousClose": 19.74,
-      "changePercent": 9.98,
-      "turnoverRate": 4.36,
-      "totalMarketCapYi": 30.72,
-      "floatMarketCapYi": 30.72,
+      "price": 23.88,
+      "previousClose": 21.71,
+      "changePercent": 10.0,
+      "turnoverRate": 11.39,
+      "totalMarketCapYi": 33.79,
+      "floatMarketCapYi": 33.79,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161448"
+      "quoteTime": "20261208161458"
     },
     {
-      "name": "昆船智能",
-      "code": "301311",
-      "quoteId": "0.301311",
-      "matchType": "exact",
+      "name": "星光股份",
+      "code": "002076",
+      "quoteId": "0.002076",
+      "matchType": "prefix",
       "alternatives": [
         {
-          "name": "昆船智能",
-          "code": "301311"
+          "name": "星光股份",
+          "code": "002076"
         }
       ],
-      "requestedName": "昆船智能",
-      "apiName": "昆船智能",
-      "price": 20.2,
-      "previousClose": 16.83,
-      "changePercent": 20.02,
-      "turnoverRate": 9.25,
-      "totalMarketCapYi": 48.48,
-      "floatMarketCapYi": 48.48,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161424"
+      "requestedName": "星光",
+      "apiName": "星光股份",
+      "price": 2.24,
+      "previousClose": 2.34,
+      "changePercent": -4.27,
+      "turnoverRate": 25.85,
+      "totalMarketCapYi": 24.84,
+      "floatMarketCapYi": 23.36,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161500"
     },
     {
       "name": "星光股份",
@@ -920,36 +1426,36 @@ window.MARKET_DATA = {
       ],
       "requestedName": "星光股份",
       "apiName": "星光股份",
-      "price": 2.34,
-      "previousClose": 2.13,
-      "changePercent": 9.86,
-      "turnoverRate": 18.1,
-      "totalMarketCapYi": 25.95,
-      "floatMarketCapYi": 24.4,
+      "price": 2.24,
+      "previousClose": 2.34,
+      "changePercent": -4.27,
+      "turnoverRate": 25.85,
+      "totalMarketCapYi": 24.84,
+      "floatMarketCapYi": 23.36,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161500"
+      "quoteTime": "20261208161500"
     },
     {
-      "name": "晶科科技",
-      "code": "601778",
-      "quoteId": "1.601778",
-      "matchType": "exact",
+      "name": "格尔软件",
+      "code": "603232",
+      "quoteId": "1.603232",
+      "matchType": "prefix",
       "alternatives": [
         {
-          "name": "晶科科技",
-          "code": "601778"
+          "name": "格尔软件",
+          "code": "603232"
         }
       ],
-      "requestedName": "晶科科技",
-      "apiName": "晶科科技",
-      "price": 2.96,
-      "previousClose": 2.69,
-      "changePercent": 10.04,
-      "turnoverRate": 5.27,
-      "totalMarketCapYi": 110.2,
-      "floatMarketCapYi": 110.2,
+      "requestedName": "格尔",
+      "apiName": "格尔软件",
+      "price": 21.86,
+      "previousClose": 21.31,
+      "changePercent": 2.58,
+      "turnoverRate": 37.2,
+      "totalMarketCapYi": 50.83,
+      "floatMarketCapYi": 50.56,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161457"
+      "quoteTime": "20261208161500"
     },
     {
       "name": "格尔软件",
@@ -964,58 +1470,168 @@ window.MARKET_DATA = {
       ],
       "requestedName": "格尔软件",
       "apiName": "格尔软件",
-      "price": 21.31,
-      "previousClose": 19.37,
-      "changePercent": 10.02,
-      "turnoverRate": 2.3,
-      "totalMarketCapYi": 49.56,
-      "floatMarketCapYi": 49.29,
+      "price": 21.86,
+      "previousClose": 21.31,
+      "changePercent": 2.58,
+      "turnoverRate": 37.2,
+      "totalMarketCapYi": 50.83,
+      "floatMarketCapYi": 50.56,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161455"
+      "quoteTime": "20261208161500"
     },
     {
-      "name": "民丰特纸",
-      "code": "600235",
-      "quoteId": "1.600235",
+      "name": "梦网科技",
+      "code": "002123",
+      "quoteId": "0.002123",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "民丰特纸",
-          "code": "600235"
+          "name": "梦网科技",
+          "code": "002123"
         }
       ],
-      "requestedName": "民丰特纸",
-      "apiName": "民丰特纸",
-      "price": 5.67,
-      "previousClose": 5.15,
+      "requestedName": "梦网科技",
+      "apiName": "梦网科技",
+      "price": 7.61,
+      "previousClose": 6.92,
+      "changePercent": 9.97,
+      "turnoverRate": 4.81,
+      "totalMarketCapYi": 61.29,
+      "floatMarketCapYi": 54.83,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "森特股份",
+      "code": "603098",
+      "quoteId": "1.603098",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "森特股份",
+          "code": "603098"
+        }
+      ],
+      "requestedName": "森特股份",
+      "apiName": "森特股份",
+      "price": 10.14,
+      "previousClose": 9.22,
+      "changePercent": 9.98,
+      "turnoverRate": 0.64,
+      "totalMarketCapYi": 54.71,
+      "floatMarketCapYi": 54.63,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161454"
+    },
+    {
+      "name": "欧克科技",
+      "code": "001223",
+      "quoteId": "0.001223",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "欧克科技",
+          "code": "001223"
+        }
+      ],
+      "requestedName": "欧克科技",
+      "apiName": "欧克科技",
+      "price": 35.55,
+      "previousClose": 32.32,
+      "changePercent": 9.99,
+      "turnoverRate": 3.4,
+      "totalMarketCapYi": 46.46,
+      "floatMarketCapYi": 24.83,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "欧菲光",
+      "code": "002456",
+      "quoteId": "0.002456",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "欧菲光",
+          "code": "002456"
+        }
+      ],
+      "requestedName": "欧菲光",
+      "apiName": "欧菲光",
+      "price": 5.78,
+      "previousClose": 5.25,
       "changePercent": 10.1,
-      "turnoverRate": 9.7,
-      "totalMarketCapYi": 19.92,
-      "floatMarketCapYi": 19.92,
-      "inFloatCapRange": false,
-      "quoteTime": "20261207161448"
+      "turnoverRate": 4.16,
+      "totalMarketCapYi": 201.34,
+      "floatMarketCapYi": 191.72,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
     },
     {
-      "name": "法尔胜",
-      "code": "000890",
-      "quoteId": "0.000890",
+      "name": "江淮汽车",
+      "code": "600418",
+      "quoteId": "1.600418",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "法尔胜",
-          "code": "000890"
+          "name": "江淮汽车",
+          "code": "600418"
         }
       ],
-      "requestedName": "法尔胜",
-      "apiName": "法尔胜",
-      "price": 5.39,
-      "previousClose": 4.9,
+      "requestedName": "江淮汽车",
+      "apiName": "江淮汽车",
+      "price": 19.14,
+      "previousClose": 17.4,
       "changePercent": 10.0,
-      "turnoverRate": 2.91,
-      "totalMarketCapYi": 22.61,
-      "floatMarketCapYi": 22.61,
+      "turnoverRate": 4.99,
+      "totalMarketCapYi": 431.45,
+      "floatMarketCapYi": 431.45,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161448"
+      "quoteTime": "20261208161453"
+    },
+    {
+      "name": "泰嘉股份",
+      "code": "002843",
+      "quoteId": "0.002843",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "泰嘉股份",
+          "code": "002843"
+        }
+      ],
+      "requestedName": "泰嘉股份",
+      "apiName": "泰嘉股份",
+      "price": 16.94,
+      "previousClose": 15.4,
+      "changePercent": 10.0,
+      "turnoverRate": 5.75,
+      "totalMarketCapYi": 43.33,
+      "floatMarketCapYi": 42.42,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161415"
+    },
+    {
+      "name": "深中华A",
+      "code": "000017",
+      "quoteId": "0.000017",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "深中华A",
+          "code": "000017"
+        }
+      ],
+      "requestedName": "深中华A",
+      "apiName": "深中华A",
+      "price": 5.69,
+      "previousClose": 5.17,
+      "changePercent": 10.06,
+      "turnoverRate": 6.32,
+      "totalMarketCapYi": 39.21,
+      "floatMarketCapYi": 25.08,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161436"
     },
     {
       "name": "深圳华强",
@@ -1030,36 +1646,168 @@ window.MARKET_DATA = {
       ],
       "requestedName": "深圳华强",
       "apiName": "深圳华强",
-      "price": 29.34,
-      "previousClose": 26.67,
-      "changePercent": 10.01,
-      "turnoverRate": 14.62,
-      "totalMarketCapYi": 306.87,
-      "floatMarketCapYi": 306.53,
+      "price": 28.5,
+      "previousClose": 29.34,
+      "changePercent": -2.86,
+      "turnoverRate": 14.56,
+      "totalMarketCapYi": 298.08,
+      "floatMarketCapYi": 297.76,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161430"
+      "quoteTime": "20261208161430"
     },
     {
-      "name": "澳洋健康",
-      "code": "002172",
-      "quoteId": "0.002172",
+      "name": "深圳新星",
+      "code": "603978",
+      "quoteId": "1.603978",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "澳洋健康",
-          "code": "002172"
+          "name": "深圳新星",
+          "code": "603978"
         }
       ],
-      "requestedName": "澳洋健康",
-      "apiName": "澳洋健康",
-      "price": 4.81,
-      "previousClose": 4.37,
-      "changePercent": 10.07,
-      "turnoverRate": 13.24,
-      "totalMarketCapYi": 36.83,
-      "floatMarketCapYi": 36.8,
+      "requestedName": "深圳新星",
+      "apiName": "深圳新星",
+      "price": 19.49,
+      "previousClose": 17.72,
+      "changePercent": 9.99,
+      "turnoverRate": 2.96,
+      "totalMarketCapYi": 41.14,
+      "floatMarketCapYi": 41.14,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161454"
+      "quoteTime": "20261208161459"
+    },
+    {
+      "name": "爱乐达",
+      "code": "300696",
+      "quoteId": "0.300696",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "爱乐达",
+          "code": "300696"
+        }
+      ],
+      "requestedName": "爱乐达",
+      "apiName": "爱乐达",
+      "price": 15.72,
+      "previousClose": 13.1,
+      "changePercent": 20.0,
+      "turnoverRate": 6.21,
+      "totalMarketCapYi": 46.26,
+      "floatMarketCapYi": 43.06,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161406"
+    },
+    {
+      "name": "獐子岛",
+      "code": "002069",
+      "quoteId": "0.002069",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "獐子岛",
+          "code": "002069"
+        }
+      ],
+      "requestedName": "獐子岛",
+      "apiName": "獐子岛",
+      "price": 4.26,
+      "previousClose": 3.87,
+      "changePercent": 10.08,
+      "turnoverRate": 11.0,
+      "totalMarketCapYi": 30.29,
+      "floatMarketCapYi": 30.26,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "王子新材",
+      "code": "002735",
+      "quoteId": "0.002735",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "王子新材",
+          "code": "002735"
+        }
+      ],
+      "requestedName": "王子新材",
+      "apiName": "王子新材",
+      "price": 10.15,
+      "previousClose": 9.23,
+      "changePercent": 9.97,
+      "turnoverRate": 15.81,
+      "totalMarketCapYi": 38.09,
+      "floatMarketCapYi": 28.93,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161403"
+    },
+    {
+      "name": "瑞斯康达",
+      "code": "603803",
+      "quoteId": "1.603803",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "瑞斯康达",
+          "code": "603803"
+        }
+      ],
+      "requestedName": "瑞斯康达",
+      "apiName": "瑞斯康达",
+      "price": 9.01,
+      "previousClose": 8.19,
+      "changePercent": 10.01,
+      "turnoverRate": 4.61,
+      "totalMarketCapYi": 38.28,
+      "floatMarketCapYi": 38.28,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "瑞芯微",
+      "code": "603893",
+      "quoteId": "1.603893",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "瑞芯微",
+          "code": "603893"
+        }
+      ],
+      "requestedName": "瑞芯微",
+      "apiName": "瑞芯微",
+      "price": 243.06,
+      "previousClose": 220.96,
+      "changePercent": 10.0,
+      "turnoverRate": 4.06,
+      "totalMarketCapYi": 1029.11,
+      "floatMarketCapYi": 1028.99,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161500"
+    },
+    {
+      "name": "瑞鹄模具",
+      "code": "002997",
+      "quoteId": "0.002997",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "瑞鹄模具",
+          "code": "002997"
+        }
+      ],
+      "requestedName": "瑞鹄模具",
+      "apiName": "瑞鹄模具",
+      "price": 23.09,
+      "previousClose": 20.99,
+      "changePercent": 10.0,
+      "turnoverRate": 3.05,
+      "totalMarketCapYi": 48.33,
+      "floatMarketCapYi": 48.33,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161448"
     },
     {
       "name": "电科网安",
@@ -1074,102 +1822,146 @@ window.MARKET_DATA = {
       ],
       "requestedName": "电科网安",
       "apiName": "电科网安",
-      "price": 18.6,
-      "previousClose": 16.91,
-      "changePercent": 9.99,
-      "turnoverRate": 19.27,
-      "totalMarketCapYi": 157.29,
-      "floatMarketCapYi": 157.19,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161430"
-    },
-    {
-      "name": "百润股份",
-      "code": "002568",
-      "quoteId": "0.002568",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "百润股份",
-          "code": "002568"
-        }
-      ],
-      "requestedName": "百润股份",
-      "apiName": "百润股份",
-      "price": 18.92,
-      "previousClose": 17.2,
+      "price": 20.46,
+      "previousClose": 18.6,
       "changePercent": 10.0,
-      "turnoverRate": 3.82,
-      "totalMarketCapYi": 196.92,
-      "floatMarketCapYi": 143.62,
+      "turnoverRate": 19.26,
+      "totalMarketCapYi": 173.02,
+      "floatMarketCapYi": 172.91,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161430"
     },
     {
-      "name": "盛视科技",
-      "code": "002990",
-      "quoteId": "0.002990",
+      "name": "百傲化学",
+      "code": "603360",
+      "quoteId": "1.603360",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "盛视科技",
-          "code": "002990"
+          "name": "百傲化学",
+          "code": "603360"
         }
       ],
-      "requestedName": "盛视科技",
-      "apiName": "盛视科技",
-      "price": 36.66,
-      "previousClose": 33.33,
-      "changePercent": 9.99,
-      "turnoverRate": 10.07,
-      "totalMarketCapYi": 95.97,
-      "floatMarketCapYi": 50.68,
+      "requestedName": "百傲化学",
+      "apiName": "百傲化学",
+      "price": 10.32,
+      "previousClose": 9.38,
+      "changePercent": 10.02,
+      "turnoverRate": 4.23,
+      "totalMarketCapYi": 72.88,
+      "floatMarketCapYi": 72.88,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161448"
+      "quoteTime": "20261208161444"
     },
     {
-      "name": "神州信息",
-      "code": "000555",
-      "quoteId": "0.000555",
+      "name": "百洋股份",
+      "code": "002696",
+      "quoteId": "0.002696",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "神州信息",
-          "code": "000555"
+          "name": "百洋股份",
+          "code": "002696"
         }
       ],
-      "requestedName": "神州信息",
-      "apiName": "神州信息",
-      "price": 12.98,
-      "previousClose": 11.8,
-      "changePercent": 10.0,
-      "turnoverRate": 5.39,
-      "totalMarketCapYi": 126.66,
-      "floatMarketCapYi": 126.54,
-      "inFloatCapRange": true,
-      "quoteTime": "20261207161430"
-    },
-    {
-      "name": "竞业达",
-      "code": "003005",
-      "quoteId": "0.003005",
-      "matchType": "exact",
-      "alternatives": [
-        {
-          "name": "竞业达",
-          "code": "003005"
-        }
-      ],
-      "requestedName": "竞业达",
-      "apiName": "竞业达",
-      "price": 13.2,
-      "previousClose": 12.0,
-      "changePercent": 10.0,
-      "turnoverRate": 3.27,
-      "totalMarketCapYi": 30.54,
-      "floatMarketCapYi": 17.71,
+      "requestedName": "百洋股份",
+      "apiName": "百洋股份",
+      "price": 6.91,
+      "previousClose": 6.28,
+      "changePercent": 10.03,
+      "turnoverRate": 16.35,
+      "totalMarketCapYi": 23.89,
+      "floatMarketCapYi": 23.1,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161415"
+      "quoteTime": "20261208161448"
+    },
+    {
+      "name": "皖通科技",
+      "code": "002331",
+      "quoteId": "0.002331",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "皖通科技",
+          "code": "002331"
+        }
+      ],
+      "requestedName": "皖通科技",
+      "apiName": "皖通科技",
+      "price": 7.73,
+      "previousClose": 7.03,
+      "changePercent": 9.96,
+      "turnoverRate": 5.85,
+      "totalMarketCapYi": 38.95,
+      "floatMarketCapYi": 31.2,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161415"
+    },
+    {
+      "name": "祥明智能",
+      "code": "301226",
+      "quoteId": "0.301226",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "祥明智能",
+          "code": "301226"
+        }
+      ],
+      "requestedName": "祥明智能",
+      "apiName": "祥明智能",
+      "price": 30.8,
+      "previousClose": 25.67,
+      "changePercent": 19.98,
+      "turnoverRate": 4.85,
+      "totalMarketCapYi": 33.51,
+      "floatMarketCapYi": 33.51,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161415"
+    },
+    {
+      "name": "粤宏远A",
+      "code": "000573",
+      "quoteId": "0.000573",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "粤宏远A",
+          "code": "000573"
+        }
+      ],
+      "requestedName": "粤宏远A",
+      "apiName": "粤宏远Ａ",
+      "price": 4.14,
+      "previousClose": 3.76,
+      "changePercent": 10.11,
+      "turnoverRate": 5.7,
+      "totalMarketCapYi": 26.42,
+      "floatMarketCapYi": 26.19,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161439"
+    },
+    {
+      "name": "红太阳",
+      "code": "000525",
+      "quoteId": "0.000525",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "红太阳",
+          "code": "000525"
+        }
+      ],
+      "requestedName": "红太阳",
+      "apiName": "红太阳",
+      "price": 5.67,
+      "previousClose": 5.15,
+      "changePercent": 10.1,
+      "turnoverRate": 12.36,
+      "totalMarketCapYi": 73.88,
+      "floatMarketCapYi": 63.04,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161427"
     },
     {
       "name": "绿康生化",
@@ -1184,36 +1976,168 @@ window.MARKET_DATA = {
       ],
       "requestedName": "绿康生化",
       "apiName": "绿康生化",
-      "price": 18.14,
-      "previousClose": 16.49,
-      "changePercent": 10.01,
-      "turnoverRate": 4.69,
-      "totalMarketCapYi": 28.19,
-      "floatMarketCapYi": 19.49,
+      "price": 19.95,
+      "previousClose": 18.14,
+      "changePercent": 9.98,
+      "turnoverRate": 1.3,
+      "totalMarketCapYi": 31.01,
+      "floatMarketCapYi": 21.43,
       "inFloatCapRange": false,
-      "quoteTime": "20261207161406"
+      "quoteTime": "20261208161433"
     },
     {
-      "name": "若羽臣",
-      "code": "003010",
-      "quoteId": "0.003010",
+      "name": "航发科技",
+      "code": "600391",
+      "quoteId": "1.600391",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "若羽臣",
-          "code": "003010"
+          "name": "航发科技",
+          "code": "600391"
         }
       ],
-      "requestedName": "若羽臣",
-      "apiName": "若羽臣",
-      "price": 29.32,
-      "previousClose": 26.65,
-      "changePercent": 10.02,
-      "turnoverRate": 4.44,
-      "totalMarketCapYi": 91.2,
-      "floatMarketCapYi": 66.3,
+      "requestedName": "航发科技",
+      "apiName": "航发科技",
+      "price": 34.69,
+      "previousClose": 31.54,
+      "changePercent": 9.99,
+      "turnoverRate": 3.51,
+      "totalMarketCapYi": 114.52,
+      "floatMarketCapYi": 114.52,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161433"
+      "quoteTime": "20261208161444"
+    },
+    {
+      "name": "航天动力",
+      "code": "600343",
+      "quoteId": "1.600343",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "航天动力",
+          "code": "600343"
+        }
+      ],
+      "requestedName": "航天动力",
+      "apiName": "航天动力",
+      "price": 15.76,
+      "previousClose": 14.33,
+      "changePercent": 9.98,
+      "turnoverRate": 5.67,
+      "totalMarketCapYi": 100.58,
+      "floatMarketCapYi": 100.58,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161456"
+    },
+    {
+      "name": "航天发展",
+      "code": "000547",
+      "quoteId": "0.000547",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "航天发展",
+          "code": "000547"
+        }
+      ],
+      "requestedName": "航天发展",
+      "apiName": "航天发展",
+      "price": 11.33,
+      "previousClose": 10.3,
+      "changePercent": 10.0,
+      "turnoverRate": 7.57,
+      "totalMarketCapYi": 181.11,
+      "floatMarketCapYi": 180.05,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "航天电子",
+      "code": "600879",
+      "quoteId": "1.600879",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "航天电子",
+          "code": "600879"
+        }
+      ],
+      "requestedName": "航天电子",
+      "apiName": "航天电子",
+      "price": 12.19,
+      "previousClose": 11.08,
+      "changePercent": 10.02,
+      "turnoverRate": 4.02,
+      "totalMarketCapYi": 402.18,
+      "floatMarketCapYi": 402.18,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161459"
+    },
+    {
+      "name": "英派斯",
+      "code": "002899",
+      "quoteId": "0.002899",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "英派斯",
+          "code": "002899"
+        }
+      ],
+      "requestedName": "英派斯",
+      "apiName": "英派斯",
+      "price": 17.83,
+      "previousClose": 16.21,
+      "changePercent": 9.99,
+      "turnoverRate": 4.77,
+      "totalMarketCapYi": 26.13,
+      "floatMarketCapYi": 26.13,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161421"
+    },
+    {
+      "name": "荣丰控股",
+      "code": "000668",
+      "quoteId": "0.000668",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "荣丰控股",
+          "code": "000668"
+        }
+      ],
+      "requestedName": "荣丰控股",
+      "apiName": "荣丰控股",
+      "price": 13.31,
+      "previousClose": 12.1,
+      "changePercent": 10.0,
+      "turnoverRate": 2.88,
+      "totalMarketCapYi": 20.0,
+      "floatMarketCapYi": 19.54,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161500"
+    },
+    {
+      "name": "襄阳轴承",
+      "code": "000678",
+      "quoteId": "0.000678",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "襄阳轴承",
+          "code": "000678"
+        }
+      ],
+      "requestedName": "襄阳轴承",
+      "apiName": "襄阳轴承",
+      "price": 17.47,
+      "previousClose": 15.88,
+      "changePercent": 10.01,
+      "turnoverRate": 16.33,
+      "totalMarketCapYi": 80.29,
+      "floatMarketCapYi": 80.29,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
     },
     {
       "name": "西安饮食",
@@ -1228,58 +2152,256 @@ window.MARKET_DATA = {
       ],
       "requestedName": "西安饮食",
       "apiName": "西安饮食",
-      "price": 6.24,
-      "previousClose": 5.67,
+      "price": 6.86,
+      "previousClose": 6.24,
+      "changePercent": 9.94,
+      "turnoverRate": 1.7,
+      "totalMarketCapYi": 39.37,
+      "floatMarketCapYi": 35.15,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "西昌电力",
+      "code": "600505",
+      "quoteId": "1.600505",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "西昌电力",
+          "code": "600505"
+        }
+      ],
+      "requestedName": "西昌电力",
+      "apiName": "西昌电力",
+      "price": 11.06,
+      "previousClose": 10.05,
       "changePercent": 10.05,
-      "turnoverRate": 6.25,
-      "totalMarketCapYi": 35.81,
-      "floatMarketCapYi": 31.97,
+      "turnoverRate": 13.86,
+      "totalMarketCapYi": 40.32,
+      "floatMarketCapYi": 40.32,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161438"
     },
     {
-      "name": "远望谷",
-      "code": "002161",
-      "quoteId": "0.002161",
+      "name": "西部材料",
+      "code": "002149",
+      "quoteId": "0.002149",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "远望谷",
-          "code": "002161"
+          "name": "西部材料",
+          "code": "002149"
         }
       ],
-      "requestedName": "远望谷",
-      "apiName": "远 望 谷",
-      "price": 5.06,
-      "previousClose": 4.6,
+      "requestedName": "西部材料",
+      "apiName": "西部材料",
+      "price": 30.8,
+      "previousClose": 28.0,
       "changePercent": 10.0,
-      "turnoverRate": 2.72,
-      "totalMarketCapYi": 37.43,
-      "floatMarketCapYi": 37.42,
+      "turnoverRate": 8.2,
+      "totalMarketCapYi": 150.37,
+      "floatMarketCapYi": 150.35,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161445"
+      "quoteTime": "20261208161457"
     },
     {
-      "name": "金徽酒",
-      "code": "603919",
-      "quoteId": "1.603919",
+      "name": "证通电子",
+      "code": "002197",
+      "quoteId": "0.002197",
+      "matchType": "prefix",
+      "alternatives": [
+        {
+          "name": "证通电子",
+          "code": "002197"
+        }
+      ],
+      "requestedName": "证通",
+      "apiName": "证通电子",
+      "price": 11.36,
+      "previousClose": 10.89,
+      "changePercent": 4.32,
+      "turnoverRate": 41.77,
+      "totalMarketCapYi": 69.79,
+      "floatMarketCapYi": 60.66,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "诚邦股份",
+      "code": "603316",
+      "quoteId": "1.603316",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "金徽酒",
-          "code": "603919"
+          "name": "诚邦股份",
+          "code": "603316"
         }
       ],
-      "requestedName": "金徽酒",
-      "apiName": "金徽酒",
-      "price": 18.92,
-      "previousClose": 17.2,
-      "changePercent": 10.0,
-      "turnoverRate": 6.9,
-      "totalMarketCapYi": 95.97,
-      "floatMarketCapYi": 95.97,
+      "requestedName": "诚邦股份",
+      "apiName": "诚邦股份",
+      "price": 10.3,
+      "previousClose": 9.36,
+      "changePercent": 10.04,
+      "turnoverRate": 1.53,
+      "totalMarketCapYi": 28.64,
+      "floatMarketCapYi": 27.22,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161459"
+    },
+    {
+      "name": "远程股份",
+      "code": "002692",
+      "quoteId": "0.002692",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "远程股份",
+          "code": "002692"
+        }
+      ],
+      "requestedName": "远程股份",
+      "apiName": "远程股份",
+      "price": 3.69,
+      "previousClose": 3.35,
+      "changePercent": 10.15,
+      "turnoverRate": 1.0,
+      "totalMarketCapYi": 26.5,
+      "floatMarketCapYi": 26.49,
+      "inFloatCapRange": false,
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "郑中设计",
+      "code": "002811",
+      "quoteId": "0.002811",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "郑中设计",
+          "code": "002811"
+        }
+      ],
+      "requestedName": "郑中设计",
+      "apiName": "郑中设计",
+      "price": 13.38,
+      "previousClose": 12.16,
+      "changePercent": 10.03,
+      "turnoverRate": 7.28,
+      "totalMarketCapYi": 41.21,
+      "floatMarketCapYi": 37.87,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161450"
+      "quoteTime": "20261208161445"
+    },
+    {
+      "name": "金帝股份",
+      "code": "603270",
+      "quoteId": "1.603270",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "金帝股份",
+          "code": "603270"
+        }
+      ],
+      "requestedName": "金帝股份",
+      "apiName": "金帝股份",
+      "price": 29.32,
+      "previousClose": 26.65,
+      "changePercent": 10.02,
+      "turnoverRate": 9.78,
+      "totalMarketCapYi": 64.24,
+      "floatMarketCapYi": 30.41,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161444"
+    },
+    {
+      "name": "金辰股份",
+      "code": "603396",
+      "quoteId": "1.603396",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "金辰股份",
+          "code": "603396"
+        }
+      ],
+      "requestedName": "金辰股份",
+      "apiName": "金辰股份",
+      "price": 26.13,
+      "previousClose": 23.75,
+      "changePercent": 10.02,
+      "turnoverRate": 5.76,
+      "totalMarketCapYi": 36.2,
+      "floatMarketCapYi": 36.2,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161454"
+    },
+    {
+      "name": "鑫科材料",
+      "code": "600255",
+      "quoteId": "1.600255",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "鑫科材料",
+          "code": "600255"
+        }
+      ],
+      "requestedName": "鑫科材料",
+      "apiName": "鑫科材料",
+      "price": 2.84,
+      "previousClose": 2.58,
+      "changePercent": 10.08,
+      "turnoverRate": 2.08,
+      "totalMarketCapYi": 51.29,
+      "floatMarketCapYi": 51.29,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161456"
+    },
+    {
+      "name": "银宝山新",
+      "code": "002786",
+      "quoteId": "0.002786",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "银宝山新",
+          "code": "002786"
+        }
+      ],
+      "requestedName": "银宝山新",
+      "apiName": "银宝山新",
+      "price": 6.4,
+      "previousClose": 5.82,
+      "changePercent": 9.97,
+      "turnoverRate": 1.11,
+      "totalMarketCapYi": 31.72,
+      "floatMarketCapYi": 31.48,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161436"
+    },
+    {
+      "name": "长城科技",
+      "code": "603897",
+      "quoteId": "1.603897",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "长城科技",
+          "code": "603897"
+        }
+      ],
+      "requestedName": "长城科技",
+      "apiName": "长城科技",
+      "price": 25.19,
+      "previousClose": 22.9,
+      "changePercent": 10.0,
+      "turnoverRate": 4.34,
+      "totalMarketCapYi": 52.0,
+      "floatMarketCapYi": 52.0,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161454"
     },
     {
       "name": "长虹美菱",
@@ -1294,62 +2416,198 @@ window.MARKET_DATA = {
       ],
       "requestedName": "长虹美菱",
       "apiName": "长虹美菱",
-      "price": 5.52,
-      "previousClose": 5.02,
+      "price": 6.07,
+      "previousClose": 5.52,
       "changePercent": 9.96,
-      "turnoverRate": 12.96,
-      "totalMarketCapYi": 56.85,
-      "floatMarketCapYi": 48.32,
+      "turnoverRate": 9.16,
+      "totalMarketCapYi": 62.52,
+      "floatMarketCapYi": 53.13,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161448"
+      "quoteTime": "20261208161430"
     },
     {
-      "name": "闽发铝业",
-      "code": "002578",
-      "quoteId": "0.002578",
+      "name": "风语筑",
+      "code": "603466",
+      "quoteId": "1.603466",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "闽发铝业",
-          "code": "002578"
+          "name": "风语筑",
+          "code": "603466"
         }
       ],
-      "requestedName": "闽发铝业",
-      "apiName": "闽发铝业",
-      "price": 4.54,
-      "previousClose": 4.13,
-      "changePercent": 9.93,
-      "turnoverRate": 15.11,
-      "totalMarketCapYi": 42.61,
-      "floatMarketCapYi": 39.1,
+      "requestedName": "风语筑",
+      "apiName": "风语筑",
+      "price": 15.95,
+      "previousClose": 14.5,
+      "changePercent": 10.0,
+      "turnoverRate": 15.64,
+      "totalMarketCapYi": 94.88,
+      "floatMarketCapYi": 94.88,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161454"
+      "quoteTime": "20261208161458"
     },
     {
-      "name": "麒盛科技",
-      "code": "603610",
-      "quoteId": "1.603610",
+      "name": "香江控股",
+      "code": "600162",
+      "quoteId": "1.600162",
       "matchType": "exact",
       "alternatives": [
         {
-          "name": "麒盛科技",
-          "code": "603610"
+          "name": "香江控股",
+          "code": "600162"
         }
       ],
-      "requestedName": "麒盛科技",
-      "apiName": "麒盛科技",
-      "price": 9.91,
-      "previousClose": 9.01,
-      "changePercent": 9.99,
-      "turnoverRate": 2.13,
-      "totalMarketCapYi": 34.98,
-      "floatMarketCapYi": 34.98,
+      "requestedName": "香江控股",
+      "apiName": "香江控股",
+      "price": 3.56,
+      "previousClose": 3.24,
+      "changePercent": 9.88,
+      "turnoverRate": 3.91,
+      "totalMarketCapYi": 116.36,
+      "floatMarketCapYi": 116.36,
       "inFloatCapRange": true,
-      "quoteTime": "20261207161446"
+      "quoteTime": "20261208161456"
+    },
+    {
+      "name": "鸿合科技",
+      "code": "002955",
+      "quoteId": "0.002955",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "鸿合科技",
+          "code": "002955"
+        }
+      ],
+      "requestedName": "鸿合科技",
+      "apiName": "鸿合科技",
+      "price": 30.55,
+      "previousClose": 27.77,
+      "changePercent": 10.01,
+      "turnoverRate": 4.68,
+      "totalMarketCapYi": 72.29,
+      "floatMarketCapYi": 62.83,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "鹿山新材",
+      "code": "603051",
+      "quoteId": "1.603051",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "鹿山新材",
+          "code": "603051"
+        }
+      ],
+      "requestedName": "鹿山新材",
+      "apiName": "鹿山新材",
+      "price": 26.82,
+      "previousClose": 24.38,
+      "changePercent": 10.01,
+      "turnoverRate": 7.97,
+      "totalMarketCapYi": 43.75,
+      "floatMarketCapYi": 43.35,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161449"
+    },
+    {
+      "name": "麦迪科技",
+      "code": "603990",
+      "quoteId": "1.603990",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "麦迪科技",
+          "code": "603990"
+        }
+      ],
+      "requestedName": "麦迪科技",
+      "apiName": "麦迪科技",
+      "price": 19.84,
+      "previousClose": 18.04,
+      "changePercent": 9.98,
+      "turnoverRate": 5.92,
+      "totalMarketCapYi": 60.56,
+      "floatMarketCapYi": 60.56,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161500"
+    },
+    {
+      "name": "黑牡丹",
+      "code": "600510",
+      "quoteId": "1.600510",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "黑牡丹",
+          "code": "600510"
+        }
+      ],
+      "requestedName": "黑牡丹",
+      "apiName": "黑牡丹",
+      "price": 8.21,
+      "previousClose": 7.46,
+      "changePercent": 10.05,
+      "turnoverRate": 1.68,
+      "totalMarketCapYi": 84.73,
+      "floatMarketCapYi": 84.73,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161453"
+    },
+    {
+      "name": "黑芝麻",
+      "code": "000716",
+      "quoteId": "0.000716",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "黑芝麻",
+          "code": "000716"
+        }
+      ],
+      "requestedName": "黑芝麻",
+      "apiName": "黑芝麻",
+      "price": 6.03,
+      "previousClose": 5.48,
+      "changePercent": 10.04,
+      "turnoverRate": 10.19,
+      "totalMarketCapYi": 45.2,
+      "floatMarketCapYi": 44.54,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161430"
+    },
+    {
+      "name": "龙溪股份",
+      "code": "600592",
+      "quoteId": "1.600592",
+      "matchType": "exact",
+      "alternatives": [
+        {
+          "name": "龙溪股份",
+          "code": "600592"
+        }
+      ],
+      "requestedName": "龙溪股份",
+      "apiName": "龙溪股份",
+      "price": 14.5,
+      "previousClose": 13.18,
+      "changePercent": 10.02,
+      "turnoverRate": 3.11,
+      "totalMarketCapYi": 57.94,
+      "floatMarketCapYi": 57.94,
+      "inFloatCapRange": true,
+      "quoteTime": "20261208161447"
     }
   ],
   "unmatched": [
-    "东洋",
-    "宇树"
+    "创意通",
+    "联芸科技",
+    "聚石化学",
+    "海天瑞声",
+    "奥精医疗",
+    "东洋"
   ]
 };
