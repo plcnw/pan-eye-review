@@ -1,173 +1,173 @@
 window.SECTOR_DATA = {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "market": {
-    "limitUpCount": 42,
-    "firstBoardCount": 27,
-    "maxHeight": 3,
-    "articleCoveredLimitUps": 32
+    "limitUpCount": 55,
+    "firstBoardCount": 39,
+    "maxHeight": 4,
+    "articleCoveredLimitUps": 47
   },
   "ladderFunnel": [
     {
       "from": "1板",
       "to": "2板",
-      "base": 95,
-      "promoted": 0,
-      "rate": 0.0
+      "base": 27,
+      "promoted": 6,
+      "rate": 22.22
     },
     {
       "from": "2板",
       "to": "3板",
-      "base": 9,
-      "promoted": 0,
-      "rate": 0.0
+      "base": 4,
+      "promoted": 1,
+      "rate": 25.0
     },
     {
       "from": "3板",
       "to": "4板",
-      "base": 3,
-      "promoted": 0,
-      "rate": 0.0
-    },
-    {
-      "from": "4板",
-      "to": "5板",
       "base": 1,
-      "promoted": 0,
-      "rate": 0.0
+      "promoted": 1,
+      "rate": 100.0
     }
   ],
   "sectors": [
     {
-      "id": "physical_ai_robot",
-      "name": "物理Ai+机器人",
+      "id": "robot_physical_ai",
+      "name": "机器人+物理Ai",
       "stage": "发酵",
-      "count": 11,
-      "firstBoardCount": 11,
-      "maxHeight": 3,
-      "tone": "active",
+      "count": 15,
+      "firstBoardCount": 12,
+      "maxHeight": 2,
+      "tone": "mixed",
       "members": [
+        "秦安股份",
+        "天龙股份",
+        "北特科技",
+        "粤宏远A",
+        "嘉美包装",
+        "茂硕电源",
+        "鹿山新材",
+        "襄阳轴承",
+        "新大正",
+        "金杨精密",
+        "魅视科技",
+        "华之杰",
         "千里科技",
-        "维宏股份",
         "鸣志电器",
-        "双环传动",
-        "睿能科技",
-        "思特奇",
-        "龙溪股份",
-        "天奇股份",
-        "雷赛智能",
-        "卡莱特",
-        "新坐标"
+        "思特奇"
       ],
-      "evidence": "首开一字板+宇树异动发酵；首开+千里一字板，机器人跟随发酵，符合逻辑；算力硬件拉不动，依旧只靠机器人。",
-      "nextWatch": "观察首开溢价表态情况，发酵数量日内第一，理论上还是得加速，注意封单质量；观察首板供应是否出现超预期品种。"
+      "evidence": "1第一板是重庆股，基本认可千里一字板发酵。2襄阳老辨识度还在，怕吸金，新面孔有争不过的风险，得加速证明。3物理ai发酵的多，就不要选单纯的汽配股。4宇树跌的，有证伪风险。5有割草机器人，有证伪风险。6持续性不明，先当首开气氛组，首开有莫名其妙开板行为+宇树下跌，理论上是可以取而代之的。",
+      "nextWatch": "观察一字板助攻方向；观察二板晋级pk情况，因为首板供应被完全压制中，有身位拿身位；注意宇树下跌的证伪风险。"
     },
     {
-      "id": "guangdong_edge",
-      "name": "广东端侧",
-      "stage": "启动",
-      "count": 2,
-      "firstBoardCount": 2,
-      "maxHeight": 1,
-      "tone": "mixed",
-      "members": [
-        "国光电器",
-        "智度股份"
-      ],
-      "evidence": "拉升原因不明，只知道是广东股为主；端侧角度国光多次出来一日游指引；竞价国光抢筹高开过顶。",
-      "nextWatch": "回测国光一日游指引意义，观察国光抢筹高开过顶后的持续性。"
-    },
-    {
-      "id": "compute_rental",
-      "name": "算力租赁",
-      "stage": "启动",
-      "count": 2,
-      "firstBoardCount": 2,
-      "maxHeight": 1,
-      "tone": "weak",
-      "members": [
-        "远程股份",
-        "航锦科技"
-      ],
-      "evidence": "拉升原因不明，无法给与分析。",
-      "nextWatch": "原文未给持续性参考，仅记录拉升原因不明。"
-    },
-    {
-      "id": "infrastructure",
-      "name": "基建",
-      "stage": "启动",
-      "count": 3,
-      "firstBoardCount": 3,
-      "maxHeight": 1,
-      "tone": "mixed",
-      "members": [
-        "华控赛格",
-        "公元股份",
-        "森特股份"
-      ],
-      "evidence": "不排除首开发酵基建属性；偏基建，非房地产，或许不是首开发酵。",
-      "nextWatch": "观察首开发酵基建属性是否成立，以及发酵基建属性是量能外溢还是信心不足自保用。"
-    },
-    {
-      "id": "lithium",
-      "name": "锂电",
-      "stage": "启动",
-      "count": 3,
-      "firstBoardCount": 3,
-      "maxHeight": 1,
-      "tone": "weak",
-      "members": [
-        "璞源材料",
-        "金圆股份",
-        "永杉锂业"
-      ],
-      "evidence": "有JY股，但是这个逻辑有减分项可能；紫竹高科喂饭不吃，说明不是真的走锂电，只是为了个别的锂电股暗示陪跑为主。",
-      "nextWatch": "观察锂电逻辑减分项是否被验证，以及金圆和京运通意图。"
-    },
-    {
-      "id": "cybersecurity",
-      "name": "网络安全",
+      "id": "edge_device",
+      "name": "端侧",
       "stage": "分歧",
-      "count": 2,
-      "firstBoardCount": 2,
-      "maxHeight": 1,
+      "count": 5,
+      "firstBoardCount": 4,
+      "maxHeight": 2,
       "tone": "mixed",
       "members": [
-        "天融信",
-        "二六三"
+        "惠威科技",
+        "美格智能",
+        "三星新材",
+        "广和通",
+        "国光电器"
       ],
-      "evidence": "常山挂壁，得救；格尔想救，不认可量子，因为常山华胜没量子；不拉华为，基本救不了信不了；持续性角度看，只能独立抱团用。",
-      "nextWatch": "观察263能否反包、能否救常山华胜，以及东洋脱离九阳的意义。"
+      "evidence": "1国光秒板发酵。2十点前就停止发酵，认可度不好说。3作文没看到，不知道题材预期如何，我不乱讲了。4选股基本上都是广东地域配合，响应是小众化。",
+      "nextWatch": "观察国光电器二板后是否修复炸板，端侧十点前停止发酵的认可度能否改善。"
     },
     {
-      "id": "compute_hardware",
-      "name": "算力硬件",
-      "stage": "退潮",
-      "count": 2,
-      "firstBoardCount": 2,
-      "maxHeight": 1,
-      "tone": "risk",
+      "id": "nuclear",
+      "name": "核电",
+      "stage": "启动",
+      "count": 10,
+      "firstBoardCount": 9,
+      "maxHeight": 2,
+      "tone": "mixed",
       "members": [
-        "青山纸业",
+        "华菱线缆",
+        "电科数字",
+        "超研股份",
+        "新亚电缆",
+        "百利电气",
+        "兰石重装",
+        "国机通用",
+        "海洋王",
+        "中广核技",
         "汇源通信"
       ],
-      "evidence": "午前拉升多，午后不清楚什么新闻刺激到了，各种炸板回落；持续性不敢有什么大的想法；算力硬件拉不动。",
-      "nextWatch": "能不能反包看机构主力自己运作，持续性不敢有什么大的想法。"
+      "evidence": "1电缆拉升靠前，有汇源发酵可能。2海洋=HY=？？所以还是有这方面的线索暗示。3持续性不明，日内拉升可能没有明显的板块异动效应，但是收盘一看数量还是挺可观的。4持续性不明，先当核电=避险属性，结合连板和指数，华为抱团瓦解等等做总体预期，而且前避险属性大连热电不能太拉胯。",
+      "nextWatch": "观察汇源通信能否蹭上核电并加速；观察大连热电是否太拉胯；结合连板和指数、华为抱团瓦解做总体预期。"
+    },
+    {
+      "id": "cyber_quantum",
+      "name": "网络安全+量子",
+      "stage": "分歧",
+      "count": 10,
+      "firstBoardCount": 8,
+      "maxHeight": 3,
+      "tone": "mixed",
+      "members": [
+        "安妮股份",
+        "中安科",
+        "东方通信",
+        "海能达",
+        "天奥电子",
+        "电科网安",
+        "太极股份",
+        "证通电子",
+        "二六三",
+        "电科芯片"
+      ],
+      "evidence": "1二六三发酵。2常山华胜有网安属性，救不动，逻辑有证伪风险。3发酵虽然叠加量子，但是量子持续性一言难尽。4总体上就是抱团为主，不能指望弄成连板玩法。5持续性角度看263，263怕异动，自然有新品种站出来，但是网安一定是想救常山和华胜用的，对于7板为目标的你，适当看开点。",
+      "nextWatch": "观察二六三能否独立做下去；观察电科芯片一字板后发酵情况；观察网安能否救常山华胜。"
+    },
+    {
+      "id": "consumption",
+      "name": "消费",
+      "stage": "轮动",
+      "count": 3,
+      "firstBoardCount": 3,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "新华百货",
+        "青海春天",
+        "祖名股份"
+      ],
+      "evidence": "1有地域选股风格，西北或者西部大开发。2龙之子，有补涨节点可能性。3不一定是消费出补涨，因为西安饮食拉升，无人响应，哪怕曲江文旅都没人要。",
+      "nextWatch": "观察西安饮食拉升是否出现响应，判断消费是否出补涨。"
+    },
+    {
+      "id": "sheep",
+      "name": "羊",
+      "stage": "轮动",
+      "count": 3,
+      "firstBoardCount": 3,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "生物股份",
+        "海洋王",
+        "三羊马"
+      ],
+      "evidence": "1和上面消费一样，内蒙古+重庆，是西部大开发。2海洋王加入核电，所以和九阳东洋无关。",
+      "nextWatch": "观察西部大开发地域选股风格是否延续；海洋王已加入核电，与九阳东洋无关。"
     },
     {
       "id": "single",
       "name": "其余形式独苗",
-      "stage": "轮动",
-      "count": 2,
-      "firstBoardCount": 2,
+      "stage": "启动",
+      "count": 1,
+      "firstBoardCount": 1,
       "maxHeight": 1,
-      "tone": "rotation",
+      "tone": "weak",
       "members": [
-        "京运通",
-        "宜宾纸业"
+        "迪生力"
       ],
-      "evidence": "独苗指引为主，无特殊挖掘；京运通Jy股和金园差不多都有金属材料属性，那么就是推为主；宜宾纸业首开去年主升带纸业拉升，有模型制作概率。",
-      "nextWatch": "观察独苗指引意义，以及九阳正主不拉天天玩字母暗示的情况。"
+      "evidence": "广东D汽配+重组芯片，拉升原因不明。",
+      "nextWatch": "独苗几乎无，全是板块形式表现，观察是否有个股独立发酵。"
     }
   ],
-  "capturedAt": "2026-12-17T03:38:33+08:00"
+  "capturedAt": "2026-12-18T00:01:48+08:00"
 };
