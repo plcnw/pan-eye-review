@@ -1,173 +1,241 @@
 window.SECTOR_DATA = {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "market": {
-    "limitUpCount": 69,
-    "firstBoardCount": 40,
-    "maxHeight": 3,
-    "articleCoveredLimitUps": 50
+    "limitUpCount": 119,
+    "firstBoardCount": 76,
+    "maxHeight": 4,
+    "articleCoveredLimitUps": 85
   },
   "ladderFunnel": [
     {
       "from": "1板",
       "to": "2板",
-      "base": 39,
-      "promoted": 8,
-      "rate": 20.51
+      "base": 40,
+      "promoted": 2,
+      "rate": 5.0
     },
     {
       "from": "2板",
       "to": "3板",
-      "base": 6,
-      "promoted": 2,
-      "rate": 33.33
+      "base": 8,
+      "promoted": 5,
+      "rate": 62.5
     },
     {
       "from": "3板",
       "to": "4板",
-      "base": 1,
-      "promoted": 0,
-      "rate": 0.0
-    },
-    {
-      "from": "4板",
-      "to": "5板",
-      "base": 1,
-      "promoted": 0,
-      "rate": 0.0
+      "base": 2,
+      "promoted": 1,
+      "rate": 50.0
     }
   ],
   "sectors": [
     {
-      "id": "hainan",
-      "name": "海南",
-      "stage": "启动",
-      "count": 9,
-      "firstBoardCount": 9,
-      "maxHeight": 1,
-      "tone": "active",
-      "members": [
-        "凯撒旅业",
-        "海汽集团",
-        "海南发展",
-        "海峡股份",
-        "康芝药业",
-        "海南海药",
-        "海马汽车",
-        "双成药业",
-        "欣龙控股"
-      ],
-      "evidence": "新闻刺激发酵；可以自己主升但没有一字板硬度做认可；可以给海峡两岸题材当量能；带领者凯撒海汽偏消费属性；持续性角度看哪怕一字板溢价也会有人蹭这份量能。",
-      "nextWatch": "观察一字板溢价及量能外溢方向，判断是消费还是福建上海承接。"
-    },
-    {
-      "id": "chip",
-      "name": "芯片",
-      "stage": "启动",
-      "count": 8,
-      "firstBoardCount": 8,
-      "maxHeight": 1,
-      "tone": "mixed",
-      "members": [
-        "露笑科技",
-        "圣晖集成",
-        "华东数控",
-        "百傲化学",
-        "康强电子",
-        "诚邦股份",
-        "至纯科技",
-        "新讯达"
-      ],
-      "evidence": "好像是国产自强自立的选股风格；预期差一般因为华为算力刚炒过；预期差还好因为自主题材很难证伪；持续性角度看是矛盾逻辑的题材，思想不顺畅就不会大开大合。",
-      "nextWatch": "观察华为算力是否复活及自主芯片能否形成持续发酵。"
-    },
-    {
-      "id": "ai_application",
-      "name": "ai应用",
+      "id": "cyber_security_quantum",
+      "name": "网络安全+量子",
       "stage": "发酵",
-      "count": 5,
-      "firstBoardCount": 5,
-      "maxHeight": 1,
-      "tone": "active",
+      "count": 24,
+      "firstBoardCount": 24,
+      "maxHeight": 3,
+      "tone": "strong",
       "members": [
-        "思创智联",
-        "捷顺科技",
-        "东信和平",
-        "荣联科技",
-        "电子城"
+        "吉大正元",
+        "三六零",
+        "三未信安",
+        "安恒信息",
+        "格尔软件",
+        "信雅达",
+        "宇信科技",
+        "中新赛克",
+        "天威视讯",
+        "中国软件",
+        "浙大网新",
+        "亚信集团",
+        "启明星辰",
+        "星光股份",
+        "声迅股份",
+        "神州信息",
+        "天融信",
+        "拓尔思",
+        "京北方",
+        "中国长城",
+        "恒宝股份",
+        "金证股份",
+        "高伟达",
+        "南凌科技"
       ],
-      "evidence": "二六三是游资席位抱团股维护中，自然有源源不断的小弟发酵做反复预期；要信早信不能接力打板时才信，抱团玩法不需要小弟争辨识度经常用完就扔。",
-      "nextWatch": "观察二六三维护情况及小弟反复发酵节奏，注意用完就扔的抱团特征。"
-    },
-    {
-      "id": "consumption_agriculture",
-      "name": "消费+农业",
-      "stage": "轮动",
-      "count": 5,
-      "firstBoardCount": 5,
-      "maxHeight": 1,
-      "tone": "weak",
-      "members": [
-        "峨眉山",
-        "国光连锁",
-        "西安饮食",
-        "天马科技",
-        "百洋股份"
-      ],
-      "evidence": "理论上是蹭海南题材所以发酵力度差，只有个别抱团股被认可；新华身位炸板无人要，题材连贯性无法给与评价。",
-      "nextWatch": "观察海南量能是否外溢至消费，以及西安饮食反馈能否延续。"
+      "evidence": "网络安全发酵，甚至量能外溢中；海能达一字板超预期但网络安全发酵比纯量子要好很多；太极秒板各种软件安全股发酵超预期。",
+      "nextWatch": "观察网络安全一字板数量是否符合预期，理论上得三个以上；观察海能达是否让位最大单，从而选择细分套利；观察网络安全不及预期时的主动品种。"
     },
     {
       "id": "robot",
       "name": "机器人",
-      "stage": "退潮",
+      "stage": "轮动",
+      "count": 16,
+      "firstBoardCount": 16,
+      "maxHeight": 3,
+      "tone": "mixed",
+      "members": [
+        "力鼎光电",
+        "鹿山新材",
+        "慈星股份",
+        "联域股份",
+        "灵动股份",
+        "新疆火炬",
+        "润达医疗",
+        "德尔股份",
+        "天永智能",
+        "宇环数控",
+        "福莱新材",
+        "中捷资源",
+        "铁流股份",
+        "拓邦股份",
+        "多利科技",
+        "中重科技"
+      ],
+      "evidence": "都是名不经传的角色无法给与评价；新疆火炬涨幅逆天考虑滚珠丝杠里出反复拉升；力鼎光电=国光晋级；持续性角度看永远的伴飞属性或许九阳还在需要这份量能。",
+      "nextWatch": "观察粤宏远A是否按机器人发酵做加速预期，新疆火炬滚珠丝杠反复拉升情况。"
+    },
+    {
+      "id": "medicine",
+      "name": "医药",
+      "stage": "启动",
+      "count": 8,
+      "firstBoardCount": 8,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "海翔药业",
+        "义翘神州",
+        "宁科生物",
+        "健麾信息",
+        "皓元医药",
+        "近岸蛋白",
+        "众生药业",
+        "百普赛斯"
+      ],
+      "evidence": "避险属性，拿明日软件分歧时的先手；不排除个别药箱作用；医药避险出现，防止过热一日游。",
+      "nextWatch": "观察明日软件分歧时医药是否继续避险，个别药箱作用是否发酵。"
+    },
+    {
+      "id": "ai_application",
+      "name": "Ai应用",
+      "stage": "轮动",
+      "count": 8,
+      "firstBoardCount": 8,
+      "maxHeight": 1,
+      "tone": "weak",
+      "members": [
+        "税友股份",
+        "新剧网络",
+        "上海电影",
+        "龙版传媒",
+        "泛微网络",
+        "利欧股份",
+        "九安医疗",
+        "金财互联"
+      ],
+      "evidence": "是网络安全的软件股属性属于量能外溢；既然是量能外溢品种涨跌也影响不了谁直接跳过也行。",
+      "nextWatch": "作为网络安全量能外溢品种，观察是否有预期差可跟踪。"
+    },
+    {
+      "id": "real_estate_infra",
+      "name": "房地产+基建",
+      "stage": "启动",
+      "count": 4,
+      "firstBoardCount": 4,
+      "maxHeight": 1,
+      "tone": "mixed",
+      "members": [
+        "广田集团",
+        "科新发展",
+        "爱丽家居",
+        "中交地产"
+      ],
+      "evidence": "要么退市前最后一舞要么转型重组；拉升原因不明无法给与评价。",
+      "nextWatch": "拉升原因不明，观察是否有转型重组或退市前最后一舞的进一步发酵。"
+    },
+    {
+      "id": "computing_power",
+      "name": "算力相关",
+      "stage": "启动",
+      "count": 4,
+      "firstBoardCount": 4,
+      "maxHeight": 1,
+      "tone": "weak",
+      "members": [
+        "通鼎互联",
+        "罗曼股份",
+        "威派格",
+        "贵广网络"
+      ],
+      "evidence": "个别应用股不安分想踏空另起山头多赚点发展算力租赁这块；持续性不明。",
+      "nextWatch": "持续性不明，观察算力租赁方向是否有进一步发酵。"
+    },
+    {
+      "id": "ride_hailing_autonomous",
+      "name": "网约车+无人驾驶",
+      "stage": "分歧",
+      "count": 3,
+      "firstBoardCount": 3,
+      "maxHeight": 1,
+      "tone": "risk",
+      "members": [
+        "大众交通",
+        "锦江在线",
+        "埃泰克"
+      ],
+      "evidence": "可能有逻辑但是发酵被打断龙州恶心炸板；持续性不明背后没有大资金做抱团基本赢不了。",
+      "nextWatch": "持续性不明，观察是否有大资金抱团介入。"
+    },
+    {
+      "id": "ice_snow",
+      "name": "冰雪",
+      "stage": "启动",
+      "count": 2,
+      "firstBoardCount": 2,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "元隆雅图",
+        "元创股份"
+      ],
+      "evidence": "峨眉山带领发酵；都是元不排除吉大正元的元；持续性角度看有概率工具人推趋势主升。",
+      "nextWatch": "观察峨眉山A加速后冰雪方向是否跟随发酵。"
+    },
+    {
+      "id": "military",
+      "name": "军工",
+      "stage": "启动",
       "count": 2,
       "firstBoardCount": 2,
       "maxHeight": 1,
       "tone": "weak",
       "members": [
-        "巨轮智能",
-        "神驰机电"
+        "七一二",
+        "航发科技"
       ],
-      "evidence": "宇树+首开+千里不及预期，发酵熄火；持续性不明。",
-      "nextWatch": "观察宇树、首开、千里是否修复，否则机器人方向持续性不明。"
-    },
-    {
-      "id": "power",
-      "name": "电力",
-      "stage": "轮动",
-      "count": 4,
-      "firstBoardCount": 4,
-      "maxHeight": 1,
-      "tone": "rotation",
-      "members": [
-        "梅雁吉祥",
-        "华电辽能",
-        "大连热电",
-        "英力特"
-      ],
-      "evidence": "祥=羊九阳破板节点；大连反包结构盘面有避险需求；持续性不明，题材需要有抗压能力个股带领才行。",
-      "nextWatch": "观察是否有抗压能力个股带领，以及避险需求是否延续。"
+      "evidence": "不排除海能达发酵军工属性；持续性不明。",
+      "nextWatch": "持续性不明，观察海能达军工属性是否发酵。"
     },
     {
       "id": "single",
       "name": "其余形式独苗",
       "stage": "轮动",
-      "count": 7,
-      "firstBoardCount": 7,
+      "count": 5,
+      "firstBoardCount": 5,
       "maxHeight": 1,
       "tone": "rotation",
       "members": [
-        "海陆重工",
-        "龙洲股份",
-        "扬州新泉",
-        "利尔化学",
-        "顺灏股份",
-        "中创环保",
-        "德豪润达"
+        "协鑫集成",
+        "来伊份",
+        "红太阳",
+        "世盟股份",
+        "深赛格"
       ],
-      "evidence": "独苗暗示有新东西，但是抱团指引也不少；海陆重工核电跟随中核；龙洲股份福建跟随海南异动；扬州新泉江苏外贸运作有一段时间了；利尔化学农业输消费；顺灏股份量子航天福建上海；中创环保福建环保算力租赁；德豪润达安徽家电。",
-      "nextWatch": "观察独苗是否发酵成新方向，以及抱团指引的延续性。"
+      "evidence": "独苗无特殊挖掘，均指引指示用。",
+      "nextWatch": "独苗均指引指示用，观察深赛格是否推广东股、世盟股份是否推网约车。"
     }
   ],
-  "capturedAt": "2026-12-18T23:56:37+08:00"
+  "capturedAt": "2026-12-22T03:25:12+08:00"
 };
