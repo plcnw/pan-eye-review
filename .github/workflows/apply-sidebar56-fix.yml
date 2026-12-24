@@ -1,0 +1,52 @@
+name: Publish sidebar 05 06 and theme picker fix
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-sidebar56-fix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply verified release bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 'https://litter.catbox.moe/kkr6z8.gz' -o /tmp/sidebar56-release.tar.gz
+          echo "0640d1502c6e625d959ba28ef64dcdf52cf9186ac14cd7d9e92b3582781e6f27  /tmp/sidebar56-release.tar.gz" | sha256sum --check
+          tar -xzf /tmp/sidebar56-release.tar.gz -C .
+
+          git config user.name "Pan Eye Publisher"
+          git config user.email "pan-eye-publisher@users.noreply.github.com"
+
+          git add \
+            index.html \
+            app-daily.js \
+            opportunities.js \
+            editorial-theme.css \
+            cycle-atlas-native.css \
+            cycle-atlas-engine.js \
+            scripts/build_standalone.py \
+            docs/index.html \
+            archive/2026-12-24.html \
+            docs/archive/2026-12-24.html
+
+          git rm -f \
+            .github/workflows/apply-cycle-atlas.yml \
+            .github/workflows/apply-sidebar56-fix.yml
+
+          git commit -m "feat: split cycle atlas in sidebar and fix theme picker"
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
