@@ -31,6 +31,8 @@ calendar_data = (
 html = (root / "index.html").read_text(encoding="utf-8")
 css = (root / "styles.css").read_text(encoding="utf-8")
 opportunities_css = (root / "opportunities.css").read_text(encoding="utf-8")
+editorial_theme_css = (root / "editorial-theme.css").read_text(encoding="utf-8")
+cycle_atlas_native_css = (root / "cycle-atlas-native.css").read_text(encoding="utf-8")
 review_data = (root / "review-data.js").read_text(encoding="utf-8")
 market_data = (root / "market-data.js").read_text(encoding="utf-8")
 history_data = (root / "history-data.js").read_text(encoding="utf-8")
@@ -40,6 +42,7 @@ calendar_data_js = (root / "calendar-data.js").read_text(encoding="utf-8")
 refresh_config_js = (root / "refresh-config.js").read_text(encoding="utf-8")
 daily_js = (root / "app-daily.js").read_text(encoding="utf-8")
 opportunities_js = (root / "opportunities.js").read_text(encoding="utf-8")
+cycle_atlas_engine_js = (root / "cycle-atlas-engine.js").read_text(encoding="utf-8")
 
 html = html.replace(
     '  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n',
@@ -51,8 +54,10 @@ html = html.replace(
 )
 html = html.replace(
     '  <link rel="stylesheet" href="styles.css">\n'
-    '  <link rel="stylesheet" href="opportunities.css">\n',
-    f"  <style>\n{css}\n{opportunities_css}\n  </style>\n",
+    '  <link rel="stylesheet" href="opportunities.css">\n'
+    '  <link rel="stylesheet" href="editorial-theme.css">\n'
+    '  <link rel="stylesheet" href="cycle-atlas-native.css">\n',
+    f"  <style>\n{css}\n{opportunities_css}\n{editorial_theme_css}\n{cycle_atlas_native_css}\n  </style>\n",
 )
 html = html.replace(
     '  <script src="review-data.js"></script>\n'
@@ -63,7 +68,8 @@ html = html.replace(
     '  <script src="calendar-data.js"></script>\n'
     '  <script src="refresh-config.js"></script>\n'
     '  <script src="app-daily.js"></script>\n'
-    '  <script src="opportunities.js"></script>\n',
+    '  <script src="opportunities.js"></script>\n'
+    '  <script src="cycle-atlas-engine.js"></script>\n',
     f"  <script>\n{review_data}\n  </script>\n"
     f"  <script>\n{market_data}\n  </script>\n"
     f"  <script>\n{history_data}\n  </script>\n"
@@ -72,7 +78,8 @@ html = html.replace(
     f"  <script>\n{calendar_data_js}\n  </script>\n"
     f"  <script>\n{refresh_config_js}\n  </script>\n"
     f"  <script>\n{daily_js}\n  </script>\n"
-    f"  <script>\n{opportunities_js}\n  </script>\n",
+    f"  <script>\n{opportunities_js}\n  </script>\n"
+    f"  <script>\n{cycle_atlas_engine_js}\n  </script>\n",
 )
 
 output.write_text(html, encoding="utf-8")

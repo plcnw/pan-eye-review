@@ -420,7 +420,23 @@ $("#metricStrip").innerHTML = review.metrics.map((metric) => `
 const viewButtons = $$("[data-view]");
 const views = $$(".view");
 const tabs = $$(".view-tab");
-const viewOrder = ["today", "screen", "sector", "opportunities", "article", "questions"];
+const viewOrder = ["today", "screen", "sector", "opportunities", "atlas", "article", "questions"];
+let lastAtlasState = null;
+
+function applyAtlasHeader(state = lastAtlasState) {
+  const mode = state?.mode === "daily" ? "daily" : "history";
+  const title = "周期图谱";
+  const summary = mode === "daily"
+    ? "导入当日涨停名单，按地区、题材与股票档案重新组织当日盘面。"
+    : "以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。";
+  setText("#pageTitle", title);
+  setText("#headerDate", mode === "daily" ? "当日地域复盘 · 手动导入" : "历史周期档案 · 2023.12—2027");
+  setText("#publishedAt", mode === "daily" ? "名单仅保存在本机" : "连续样本持续更新");
+  setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "周期图谱已载入");
+  setText("#sidebarPublishedAt", mode === "daily" ? "地区 · 题材 · 个股档案" : "连板 · 二波 · 情绪周期");
+  setText("#reviewSummary", summary);
+  document.title = `${title} · 盘眼`;
+}
 
 function switchView(viewName) {
   if (!viewOrder.includes(viewName)) return;
@@ -446,14 +462,25 @@ function switchView(viewName) {
   });
 
   const activeView = $(`#view-${viewName}`);
-  if (activeView) activeView.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (activeView) {
+    activeView.scrollIntoView({
+      block: "start",
+      behavior: ["screen", "sector", "opportunities", "atlas"].includes(viewName)
+        ? "auto"
+        : "smooth"
+    });
+  }
 
   document.body.classList.toggle(
     "is-module-view",
-    ["screen", "sector", "opportunities"].includes(viewName)
+    ["screen", "sector", "opportunities", "atlas"].includes(viewName)
   );
+  document.body.classList.toggle("is-atlas-view", viewName === "atlas");
   updateIndexCoverage(viewName);
-  if (viewName === "screen" && screenSnapshot) {
+  if (viewName === "atlas") {
+    applyAtlasHeader();
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");
     setText("#headerDate", `${review.meta.date.replaceAll("-", ".")} · 全市场`);
     setText(
@@ -504,6 +531,13 @@ function switchView(viewName) {
 
 viewButtons.forEach((button) => {
   button.addEventListener("click", () => switchView(button.dataset.view));
+});
+
+window.addEventListener("pan-eye-atlas-mode", (event) => {
+  const mode = event.detail?.mode === "daily" ? "daily" : "history";
+  lastAtlasState = { mode };
+  const atlasView = $("#view-atlas");
+  if (atlasView && !atlasView.hidden) applyAtlasHeader(lastAtlasState);
 });
 
 tabs.forEach((tab, index) => {

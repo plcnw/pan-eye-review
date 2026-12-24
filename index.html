@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b100e">
+  <meta name="theme-color" content="#f2ede3">
   <meta name="description" content="盘眼短线复盘工作台，以原文保留、场景复原和次日验证为核心。">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>盘眼 · 短线复盘工作台</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="opportunities.css">
+  <link rel="stylesheet" href="editorial-theme.css">
+  <link rel="stylesheet" href="cycle-atlas-native.css">
 </head>
 <body>
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -43,6 +45,10 @@
         <button class="nav-item" type="button" data-view="opportunities">
           <span class="nav-index">04</span>
           <span>机会推演</span>
+        </button>
+        <button class="nav-item" type="button" data-view="atlas">
+          <span class="nav-index">05</span>
+          <span>周期图谱</span>
         </button>
       </nav>
 
@@ -419,6 +425,375 @@
         </div>
       </section>
 
+      <section class="view atlas-view" id="view-atlas" role="tabpanel" aria-label="连板周期图谱" hidden>
+        <div id="atlasEngineLabels" hidden aria-hidden="true">
+          <span id="review-eyebrow"></span>
+          <span id="review-title"></span>
+          <span id="review-subtitle"></span>
+          <span id="total-count"></span>
+          <span id="count-unit"></span>
+        </div>
+
+        <div class="view-heading atlas-heading">
+          <div>
+            <span class="eyebrow">CYCLE ATLAS · 2023.12—2027</span>
+            <h2 id="atlasViewTitle">连板周期档案</h2>
+          </div>
+          <p id="atlasViewSummary">以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。</p>
+        </div>
+
+        <div class="atlas-mode-tabs" role="tablist" aria-label="周期图谱模式">
+          <button class="atlas-mode-btn active" type="button" data-review-mode="history"
+            aria-pressed="true" onclick="setReviewMode('history')">
+            <span class="atlas-mode-index">01</span>
+            <span class="atlas-mode-copy">
+              <strong>历史周期</strong>
+              <small>连板高度 · 二波结构 · 标签与周期关联</small>
+            </span>
+          </button>
+          <button class="atlas-mode-btn" type="button" data-review-mode="daily"
+            aria-pressed="false" onclick="setReviewMode('daily')">
+            <span class="atlas-mode-index">02</span>
+            <span class="atlas-mode-copy">
+              <strong>当日地域</strong>
+              <small>导入涨停名单 · 地区分布 · 股票与题材</small>
+            </span>
+          </button>
+        </div>
+
+        <section class="atlas-metrics" aria-label="周期图谱摘要">
+          <div class="atlas-metric">
+            <span id="atlasMetricOneLabel">当前样本</span>
+            <strong id="atlasMetricOneValue">—</strong>
+            <small id="atlasMetricOneDetail">加载中</small>
+          </div>
+          <div class="atlas-metric">
+            <span id="atlasMetricTwoLabel">二波结构</span>
+            <strong id="atlasMetricTwoValue">—</strong>
+            <small id="atlasMetricTwoDetail">4+板 → 整理 → 3+板破前高</small>
+          </div>
+          <div class="atlas-metric">
+            <span id="atlasMetricThreeLabel">最高连板</span>
+            <strong id="atlasMetricThreeValue">—</strong>
+            <small id="atlasMetricThreeDetail">按当前筛选统计</small>
+          </div>
+          <div class="atlas-metric is-accent">
+            <span id="atlasMetricFourLabel">当前区间</span>
+            <strong id="atlasMetricFourValue">—</strong>
+            <small id="atlasMetricFourDetail">交易日口径 · 已剔除休市</small>
+          </div>
+        </section>
+
+        <div class="atlas-history history-only">
+          <section class="review-panel atlas-control-panel">
+            <header class="panel-heading">
+              <div>
+                <span class="panel-index">01</span>
+                <h3>图谱筛选</h3>
+              </div>
+              <span class="panel-count" id="scope-summary">2026 · 加载中</span>
+            </header>
+
+            <div class="atlas-control-body atlas-quick-filters">
+              <div class="atlas-control-row">
+                <div class="atlas-control-group">
+                  <span class="control-label">STRUCTURE</span>
+                  <div class="atlas-pill-group" aria-label="行情结构筛选">
+                    <button class="controls-btn active" type="button" data-filter="all" onclick="setFilter('all')">全部</button>
+                    <button class="controls-btn" type="button" data-filter="seven" onclick="setFilter('seven')">7板+</button>
+                    <button class="controls-btn" type="button" data-filter="second" onclick="setFilter('second')">二波</button>
+                    <button class="controls-btn" type="button" data-filter="high" onclick="setFilter('high')">≥10次</button>
+                    <button class="controls-btn" type="button" data-filter="super" onclick="setFilter('super')">≥13次</button>
+                  </div>
+                </div>
+                <label class="atlas-search-wrap">
+                  <span class="sr-only">搜索股票</span>
+                  <input class="stock-search" id="stock-search" type="search" autocomplete="off"
+                    placeholder="搜索股票名、代码或题材" oninput="setSearch(this.value)">
+                </label>
+                <div class="atlas-control-actions">
+                  <button class="atlas-action-btn" id="entry-toggle" type="button" onclick="toggleEntryPanel()">＋ 录入个股区间</button>
+                  <button class="atlas-action-btn" id="daily-region-toggle" type="button" onclick="toggleDailyRegionPanel()">＋ 当日地区涨停</button>
+                </div>
+              </div>
+
+              <details class="atlas-advanced-filters">
+                <summary>
+                  <span>
+                    <strong>更多筛选与显示方式</strong>
+                    <small>年份与季度 · 标签 · 时间窗口 · 排序与口径</small>
+                  </span>
+                  <b>展开</b>
+                </summary>
+                <div class="atlas-control-body is-advanced">
+              <div class="atlas-control-row">
+                <div class="atlas-control-group">
+                  <span class="control-label">YEAR</span>
+                  <div class="atlas-pill-group" aria-label="选择年份">
+                    <button class="controls-btn" type="button" data-year="all" onclick="setYear('all')">全部</button>
+                    <button class="controls-btn" type="button" data-year="2023" onclick="setYear('2023')">2023</button>
+                    <button class="controls-btn" type="button" data-year="2024" onclick="setYear('2024')">2024</button>
+                    <button class="controls-btn" type="button" data-year="2025" onclick="setYear('2025')">2025</button>
+                    <button class="controls-btn active" type="button" data-year="2026" onclick="setYear('2026')">2026</button>
+                    <button class="controls-btn" type="button" data-year="2027" onclick="setYear('2027')">2027</button>
+                  </div>
+                </div>
+                <div class="atlas-control-group" id="quarter-row">
+                  <span class="control-label">QUARTER</span>
+                  <div class="atlas-pill-group" id="quarter-buttons"></div>
+                </div>
+                <span class="quarter-hint">先选年份，再下钻季度；横轴会自动收紧</span>
+              </div>
+
+              <div class="atlas-control-row">
+                <div class="atlas-control-group">
+                  <span class="control-label">TAGS</span>
+                  <div class="atlas-select-group">
+                    <select class="taxonomy-select" id="region-filter" onchange="setRegionFilter(this.value)" aria-label="地域">
+                      <option value="all">全部地域</option>
+                    </select>
+                    <select class="taxonomy-select" id="theme-filter" onchange="setThemeFilter(this.value)" aria-label="题材">
+                      <option value="all">全部题材</option>
+                    </select>
+                    <select class="taxonomy-select" id="cycle-filter" onchange="setCycleFilter(this.value)" aria-label="情绪周期">
+                      <option value="all">全部情绪周期</option>
+                    </select>
+                  </div>
+                </div>
+                <span class="quarter-hint">标签描述股票；周期关联描述同一轮行情中的龙头</span>
+              </div>
+
+              <div class="atlas-control-row">
+                <div class="atlas-control-group">
+                  <span class="control-label">WINDOW</span>
+                  <input class="time-date" id="time-window-start" type="date" min="2023-12-20" max="2027-12-31" aria-label="区间开始日期">
+                  <span class="quarter-hint">→</span>
+                  <input class="time-date" id="time-window-end" type="date" min="2023-12-20" max="2027-12-31" aria-label="区间结束日期">
+                  <button class="controls-btn" type="button" onclick="applyTimeWindow()">聚焦区间</button>
+                  <button class="controls-btn" type="button" onclick="clearTimeWindow()">清除区间</button>
+                  <span class="quarter-hint" id="time-window-status"></span>
+                </div>
+                <div class="atlas-control-group">
+                  <span class="control-label">ZOOM</span>
+                  <input class="zoom-range" id="timeline-zoom" type="range" min="1" max="4" step="0.25" value="1" oninput="setTimelineZoom(this.value)" aria-label="时间轴缩放">
+                  <span class="zoom-value" id="timeline-zoom-value">1×</span>
+                  <label class="atlas-check">
+                    <input id="relation-lines-toggle" type="checkbox" checked onchange="toggleRelationLines(this.checked)">
+                    显示同周期关联线
+                  </label>
+                </div>
+              </div>
+
+              <div class="atlas-control-row">
+                <div class="atlas-control-group">
+                  <span class="control-label">SAMPLE</span>
+                  <div class="atlas-pill-group">
+                    <button class="controls-btn" type="button" data-new-sample="new" onclick="toggleNewSample()">仅新增样本</button>
+                    <button class="controls-btn" type="button" data-renamed="true" onclick="toggleRenamedOnly()">仅看摘帽 / 更名</button>
+                    <button class="controls-btn active" type="button" data-sort="time" onclick="setSort('time')">按时间</button>
+                    <button class="controls-btn" type="button" data-sort="boards" onclick="setSort('boards')">按涨停次数</button>
+                    <button class="controls-btn" type="button" data-sort="duration" onclick="setSort('duration')">按交易日跨度</button>
+                    <button class="controls-btn" type="button" onclick="resetView()">重置</button>
+                  </div>
+                </div>
+                <div class="atlas-control-group">
+                  <span class="control-label">SCALE</span>
+                  <div class="atlas-pill-group">
+                    <button class="controls-btn active" type="button" data-scale="trading" onclick="setScale('trading')">交易日轴</button>
+                    <button class="controls-btn" type="button" data-scale="calendar" onclick="setScale('calendar')">自然日轴</button>
+                  </div>
+                </div>
+              </div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="entry-panel atlas-entry-panel" id="stock-entry-panel" hidden aria-label="录入个股观察区间">
+            <div class="entry-heading">
+              <div>
+                <span class="eyebrow">CUSTOM WINDOW</span>
+                <h2 class="entry-title">录入个股观察区间</h2>
+              </div>
+              <span class="entry-tip">仅需股票名称与起止日期，自动按市场交易日落图</span>
+            </div>
+            <form class="entry-form" id="stock-entry-form" onsubmit="addCustomStock(event)">
+              <div class="entry-field">
+                <label for="custom-stock-name">股票名称</label>
+                <input id="custom-stock-name" name="name" type="text" maxlength="24" required placeholder="例如：杭齿前进">
+              </div>
+              <div class="entry-field">
+                <label for="custom-stock-start">开始日期</label>
+                <input id="custom-stock-start" name="start" type="date" min="2023-12-20" max="2027-12-31" required>
+              </div>
+              <div class="entry-field">
+                <label for="custom-stock-end">结束日期</label>
+                <input id="custom-stock-end" name="end" type="date" min="2023-12-20" max="2027-12-31" required>
+              </div>
+              <button class="controls-btn" id="custom-cancel" type="button" hidden onclick="cancelCustomEdit()">取消修改</button>
+              <button class="atlas-action-btn is-primary" id="custom-submit" type="submit">加入时间轴</button>
+            </form>
+            <div class="entry-message" id="entry-message" role="status"></div>
+            <div class="custom-list" id="custom-list"></div>
+          </section>
+
+          <section class="review-panel atlas-chart-panel">
+            <header class="panel-heading">
+              <div>
+                <span class="panel-index">02</span>
+                <h3>周期时间轴</h3>
+              </div>
+              <span class="panel-count">颜色表示涨停次数 · 点击股票名称查看档案</span>
+            </header>
+            <div class="legend-strip atlas-legend">
+              <span><i class="legend-dot" style="background:var(--chart-1)"></i>7次</span>
+              <span><i class="legend-dot" style="background:var(--chart-2)"></i>8–9次</span>
+              <span><i class="legend-dot" style="background:var(--chart-3)"></i>10–12次</span>
+              <span><i class="legend-dot" style="background:var(--chart-5)"></i>13–16次</span>
+              <span><i class="legend-dot" style="background:var(--error)"></i>≥17次</span>
+              <span class="density-legend"><b>↗</b> 二波：4+板 → 整理 → 3+板破前高</span>
+              <span class="density-legend"><i class="density-swatch"></i> 浅色留白 = 区间内未涨停交易日</span>
+            </div>
+            <div id="timeline-container" class="atlas-timeline-scroll">
+              <canvas id="timeline-canvas"></canvas>
+              <div class="timeline-empty" id="timeline-empty" hidden></div>
+            </div>
+          </section>
+
+          <section class="review-panel atlas-table-panel">
+            <details>
+              <summary>
+                <span><b>03</b><strong>样本明细</strong></span>
+                <small>展开 / 收起完整数据表</small>
+              </summary>
+              <div class="atlas-table-scroll">
+                <table id="data-table">
+                  <thead>
+                    <tr>
+                      <th>股票名</th>
+                      <th>起始日</th>
+                      <th>结束日</th>
+                      <th>涨停次数</th>
+                      <th>市场交易日</th>
+                      <th>自然日</th>
+                      <th>涨停密度</th>
+                      <th>标签 / 周期 / 备注</th>
+                    </tr>
+                  </thead>
+                  <tbody id="table-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="atlas-daily-content" id="daily-region-panel" hidden aria-label="当日涨停地域分类">
+          <section class="review-panel atlas-daily-import-panel">
+            <header class="panel-heading">
+              <div>
+                <span class="panel-index">01</span>
+                <h3>导入当日涨停</h3>
+              </div>
+              <span class="atlas-daily-head-actions">
+                <small class="entry-tip">粘贴同花顺列表，或导入 CSV / TSV；按股票名称或代码自动匹配地域与题材</small>
+                <button class="controls-btn" id="daily-reimport-btn" type="button" onclick="toggleDailyImportEditor()" hidden>重新导入</button>
+              </span>
+            </header>
+
+            <div class="daily-import-grid">
+              <textarea class="daily-textarea" id="daily-region-input"
+                placeholder="可直接粘贴同花顺复制的涨停列表。&#10;支持：股票名称每行一只；或代码、名称、地区、题材等列。"></textarea>
+              <div class="daily-side">
+                <select class="taxonomy-select" id="daily-input-mode" aria-label="导入格式">
+                  <option value="auto">格式自动识别</option>
+                  <option value="ths">同花顺导出表格</option>
+                  <option value="code">纯股票代码</option>
+                  <option value="name">纯股票名称</option>
+                </select>
+                <select class="taxonomy-select" id="daily-region-default" aria-label="本次导入默认地区">
+                  <option value="">地区自动匹配</option>
+                </select>
+                <label class="daily-file-label">
+                  选择 CSV / TSV / TXT 文件
+                  <input id="daily-region-file" type="file" accept=".csv,.tsv,.txt,.xls" onchange="importDailyRegionFile(this)">
+                </label>
+                <div class="daily-actions">
+                  <button class="controls-btn" type="button" onclick="readDailyRegionClipboard()">读取剪贴板</button>
+                  <button class="atlas-action-btn is-primary" type="button" onclick="applyDailyRegionImport()">匹配并生成</button>
+                  <button class="controls-btn" type="button" onclick="clearDailyRegionImport()">清空当日</button>
+                </div>
+              </div>
+            </div>
+            <div class="daily-status" id="daily-region-status" role="status"></div>
+          </section>
+
+          <div class="atlas-daily-results" id="atlasDailyResults" hidden>
+            <section class="review-panel atlas-daily-regions-panel">
+              <header class="panel-heading">
+                <div>
+                  <span class="panel-index">02</span>
+                  <h3>地域热度</h3>
+                </div>
+                <span class="panel-count">点击地区切换右侧股票</span>
+              </header>
+              <div class="daily-region-grid" id="daily-region-grid"></div>
+            </section>
+
+            <section class="review-panel atlas-daily-stocks-panel daily-stock-section" id="daily-stock-section" hidden>
+              <header class="panel-heading">
+                <div>
+                  <span class="panel-index">03</span>
+                  <h3 class="daily-stock-heading" id="daily-stock-heading"></h3>
+                </div>
+                <span class="panel-count">点击股票查看档案 · 题材可调整</span>
+              </header>
+              <div class="daily-stock-table-wrap">
+                <table class="daily-stock-table">
+                  <thead>
+                    <tr>
+                      <th>股票名称</th>
+                      <th>题材</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="daily-stock-grid"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <datalist id="daily-theme-catalog"></datalist>
+        </div>
+
+        <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
+        <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
+
+        <aside class="atlas-tag-results" id="tag-results-view" hidden aria-label="标签股票汇总">
+          <header class="atlas-tag-topbar">
+            <button class="quiet-button" type="button" onclick="closeTagResults()">← 返回图谱</button>
+            <span>TAG STOCK COLLECTION · 2023—2027</span>
+          </header>
+          <div class="atlas-tag-page">
+            <span class="eyebrow">TAG STOCK COLLECTION</span>
+            <h2 class="atlas-tag-title" id="tag-results-title"></h2>
+            <p class="atlas-tag-summary" id="tag-results-summary"></p>
+            <section class="atlas-tag-section">
+              <header>
+                <h3>当日复盘股票</h3>
+                <span id="tag-results-daily-count">0 只</span>
+              </header>
+              <div class="atlas-tag-grid" id="tag-results-daily-grid"></div>
+            </section>
+            <section class="atlas-tag-section">
+              <header>
+                <h3>历史复盘股票</h3>
+                <span id="tag-results-history-count">0 只</span>
+              </header>
+              <div class="atlas-tag-grid" id="tag-results-history-grid"></div>
+            </section>
+          </div>
+        </aside>
+      </section>
+
       <section class="view" id="view-article" role="tabpanel" aria-labelledby="tab-article" hidden>
         <div class="article-layout">
           <aside class="article-index">
@@ -548,5 +923,6 @@
   <script src="refresh-config.js"></script>
   <script src="app-daily.js"></script>
   <script src="opportunities.js"></script>
+  <script src="cycle-atlas-engine.js"></script>
 </body>
 </html>

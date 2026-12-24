@@ -1247,9 +1247,9 @@
   const requestedView =
     new URLSearchParams(window.location.search).get("view") ||
     window.location.hash.replace(/^#/, "");
-  if (requestedView === "opportunities") {
+  if (["opportunities", "screen", "sector", "atlas"].includes(requestedView)) {
     requestAnimationFrame(() => {
-      document.querySelector('[data-view="opportunities"]')?.click();
+      document.querySelector(`[data-view="${requestedView}"]`)?.click();
     });
   }
 })();
