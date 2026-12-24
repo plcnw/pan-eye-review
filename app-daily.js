@@ -420,19 +420,28 @@ $("#metricStrip").innerHTML = review.metrics.map((metric) => `
 const viewButtons = $$("[data-view]");
 const views = $$(".view");
 const tabs = $$(".view-tab");
-const viewOrder = ["today", "screen", "sector", "opportunities", "atlas", "article", "questions"];
+const viewOrder = [
+  "today",
+  "screen",
+  "sector",
+  "opportunities",
+  "atlas-history",
+  "atlas-daily",
+  "article",
+  "questions"
+];
 let lastAtlasState = null;
 
 function applyAtlasHeader(state = lastAtlasState) {
   const mode = state?.mode === "daily" ? "daily" : "history";
-  const title = "周期图谱";
+  const title = mode === "daily" ? "当日地域" : "历史周期";
   const summary = mode === "daily"
     ? "导入当日涨停名单，按地区、题材与股票档案重新组织当日盘面。"
     : "以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。";
   setText("#pageTitle", title);
   setText("#headerDate", mode === "daily" ? "当日地域复盘 · 手动导入" : "历史周期档案 · 2023.12—2027");
   setText("#publishedAt", mode === "daily" ? "名单仅保存在本机" : "连续样本持续更新");
-  setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "周期图谱已载入");
+  setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "历史周期已载入");
   setText("#sidebarPublishedAt", mode === "daily" ? "地区 · 题材 · 个股档案" : "连板 · 二波 · 情绪周期");
   setText("#reviewSummary", summary);
   document.title = `${title} · 盘眼`;
@@ -440,9 +449,15 @@ function applyAtlasHeader(state = lastAtlasState) {
 
 function switchView(viewName) {
   if (!viewOrder.includes(viewName)) return;
+  const atlasMode = viewName === "atlas-history"
+    ? "history"
+    : viewName === "atlas-daily"
+      ? "daily"
+      : null;
+  const targetViewName = atlasMode ? "atlas" : viewName;
 
   views.forEach((view) => {
-    const active = view.id === `view-${viewName}`;
+    const active = view.id === `view-${targetViewName}`;
     view.hidden = !active;
     view.classList.toggle("is-active", active);
   });
@@ -461,11 +476,11 @@ function switchView(viewName) {
     item.classList.toggle("is-active", item.dataset.view === parentView);
   });
 
-  const activeView = $(`#view-${viewName}`);
+  const activeView = $(`#view-${targetViewName}`);
   if (activeView) {
     activeView.scrollIntoView({
       block: "start",
-      behavior: ["screen", "sector", "opportunities", "atlas"].includes(viewName)
+      behavior: ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
         ? "auto"
         : "smooth"
     });
@@ -473,12 +488,14 @@ function switchView(viewName) {
 
   document.body.classList.toggle(
     "is-module-view",
-    ["screen", "sector", "opportunities", "atlas"].includes(viewName)
+    ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
   );
-  document.body.classList.toggle("is-atlas-view", viewName === "atlas");
+  document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
   updateIndexCoverage(viewName);
-  if (viewName === "atlas") {
-    applyAtlasHeader();
+  if (atlasMode) {
+    lastAtlasState = { mode: atlasMode };
+    if (typeof window.setReviewMode === "function") window.setReviewMode(atlasMode);
+    applyAtlasHeader(lastAtlasState);
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");

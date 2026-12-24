@@ -1244,10 +1244,11 @@
     `${poolDate || "今日"} 涨停池 · 已抓取 ${limitUpPool.length} 只`;
   renderAll();
 
-  const requestedView =
+  const requestedViewRaw =
     new URLSearchParams(window.location.search).get("view") ||
     window.location.hash.replace(/^#/, "");
-  if (["opportunities", "screen", "sector", "atlas"].includes(requestedView)) {
+  const requestedView = requestedViewRaw === "atlas" ? "atlas-history" : requestedViewRaw;
+  if (["opportunities", "screen", "sector", "atlas-history", "atlas-daily"].includes(requestedView)) {
     requestAnimationFrame(() => {
       document.querySelector(`[data-view="${requestedView}"]`)?.click();
     });

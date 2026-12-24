@@ -46,9 +46,13 @@
           <span class="nav-index">04</span>
           <span>机会推演</span>
         </button>
-        <button class="nav-item" type="button" data-view="atlas">
+        <button class="nav-item" type="button" data-view="atlas-history">
           <span class="nav-index">05</span>
-          <span>周期图谱</span>
+          <span>历史周期</span>
+        </button>
+        <button class="nav-item" type="button" data-view="atlas-daily">
+          <span class="nav-index">06</span>
+          <span>当日地域</span>
         </button>
       </nav>
 
@@ -442,25 +446,6 @@
           <p id="atlasViewSummary">以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。</p>
         </div>
 
-        <div class="atlas-mode-tabs" role="tablist" aria-label="周期图谱模式">
-          <button class="atlas-mode-btn active" type="button" data-review-mode="history"
-            aria-pressed="true" onclick="setReviewMode('history')">
-            <span class="atlas-mode-index">01</span>
-            <span class="atlas-mode-copy">
-              <strong>历史周期</strong>
-              <small>连板高度 · 二波结构 · 标签与周期关联</small>
-            </span>
-          </button>
-          <button class="atlas-mode-btn" type="button" data-review-mode="daily"
-            aria-pressed="false" onclick="setReviewMode('daily')">
-            <span class="atlas-mode-index">02</span>
-            <span class="atlas-mode-copy">
-              <strong>当日地域</strong>
-              <small>导入涨停名单 · 地区分布 · 股票与题材</small>
-            </span>
-          </button>
-        </div>
-
         <section class="atlas-metrics" aria-label="周期图谱摘要">
           <div class="atlas-metric">
             <span id="atlasMetricOneLabel">当前样本</span>
@@ -764,9 +749,6 @@
           <datalist id="daily-theme-catalog"></datalist>
         </div>
 
-        <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
-        <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
-
         <aside class="atlas-tag-results" id="tag-results-view" hidden aria-label="标签股票汇总">
           <header class="atlas-tag-topbar">
             <button class="quiet-button" type="button" onclick="closeTagResults()">← 返回图谱</button>
@@ -913,6 +895,8 @@
     </section>
   </aside>
   <div class="teaching-scrim" id="teachingScrim" hidden></div>
+  <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
+  <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
 
   <script src="review-data.js"></script>
   <script src="market-data.js"></script>

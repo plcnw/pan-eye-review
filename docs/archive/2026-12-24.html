@@ -8823,33 +8823,76 @@ body.daily-review .atlas-history {
   z-index: 170;
   width: 270px;
   max-height: 290px;
-  padding: 9px;
-  overflow: auto;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid rgba(82, 65, 46, 0.22);
   border-radius: 12px;
   background: rgba(255, 253, 248, 0.98);
   box-shadow: 0 18px 46px rgba(61, 45, 28, 0.2);
+  transform-origin: top center;
+  animation: atlasThemePickerIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.daily-theme-picker[hidden] {
+  display: none;
+}
+
+.daily-theme-picker.closing {
+  pointer-events: none;
+  animation: atlasThemePickerOut 160ms ease-in both;
+}
+
+@keyframes atlasThemePickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes atlasThemePickerOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.97);
+  }
 }
 
 .daily-theme-search {
   width: 100%;
-  padding: 0 9px;
-  margin-bottom: 7px;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: #fffdf8;
 }
 
 .daily-theme-options {
   display: grid;
-  gap: 3px;
+  gap: 0;
+  max-height: 245px;
+  padding: 4px 0;
+  overflow-y: auto;
 }
 
 .daily-theme-option {
+  width: 100%;
   min-height: 31px;
-  padding: 0 8px;
+  padding: 7px 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 0;
   background: transparent;
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
 }
@@ -9177,9 +9220,13 @@ body.daily-review .atlas-history {
           <span class="nav-index">04</span>
           <span>机会推演</span>
         </button>
-        <button class="nav-item" type="button" data-view="atlas">
+        <button class="nav-item" type="button" data-view="atlas-history">
           <span class="nav-index">05</span>
-          <span>周期图谱</span>
+          <span>历史周期</span>
+        </button>
+        <button class="nav-item" type="button" data-view="atlas-daily">
+          <span class="nav-index">06</span>
+          <span>当日地域</span>
         </button>
       </nav>
 
@@ -9573,25 +9620,6 @@ body.daily-review .atlas-history {
           <p id="atlasViewSummary">以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。</p>
         </div>
 
-        <div class="atlas-mode-tabs" role="tablist" aria-label="周期图谱模式">
-          <button class="atlas-mode-btn active" type="button" data-review-mode="history"
-            aria-pressed="true" onclick="setReviewMode('history')">
-            <span class="atlas-mode-index">01</span>
-            <span class="atlas-mode-copy">
-              <strong>历史周期</strong>
-              <small>连板高度 · 二波结构 · 标签与周期关联</small>
-            </span>
-          </button>
-          <button class="atlas-mode-btn" type="button" data-review-mode="daily"
-            aria-pressed="false" onclick="setReviewMode('daily')">
-            <span class="atlas-mode-index">02</span>
-            <span class="atlas-mode-copy">
-              <strong>当日地域</strong>
-              <small>导入涨停名单 · 地区分布 · 股票与题材</small>
-            </span>
-          </button>
-        </div>
-
         <section class="atlas-metrics" aria-label="周期图谱摘要">
           <div class="atlas-metric">
             <span id="atlasMetricOneLabel">当前样本</span>
@@ -9895,9 +9923,6 @@ body.daily-review .atlas-history {
           <datalist id="daily-theme-catalog"></datalist>
         </div>
 
-        <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
-        <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
-
         <aside class="atlas-tag-results" id="tag-results-view" hidden aria-label="标签股票汇总">
           <header class="atlas-tag-topbar">
             <button class="quiet-button" type="button" onclick="closeTagResults()">← 返回图谱</button>
@@ -10044,6 +10069,8 @@ body.daily-review .atlas-history {
     </section>
   </aside>
   <div class="teaching-scrim" id="teachingScrim" hidden></div>
+  <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
+  <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
 
   <script>
 window.REVIEW_DATA = {
@@ -320663,19 +320690,28 @@ $("#metricStrip").innerHTML = review.metrics.map((metric) => `
 const viewButtons = $$("[data-view]");
 const views = $$(".view");
 const tabs = $$(".view-tab");
-const viewOrder = ["today", "screen", "sector", "opportunities", "atlas", "article", "questions"];
+const viewOrder = [
+  "today",
+  "screen",
+  "sector",
+  "opportunities",
+  "atlas-history",
+  "atlas-daily",
+  "article",
+  "questions"
+];
 let lastAtlasState = null;
 
 function applyAtlasHeader(state = lastAtlasState) {
   const mode = state?.mode === "daily" ? "daily" : "history";
-  const title = "周期图谱";
+  const title = mode === "daily" ? "当日地域" : "历史周期";
   const summary = mode === "daily"
     ? "导入当日涨停名单，按地区、题材与股票档案重新组织当日盘面。"
     : "以真实交易日丈量涨停周期，串联连板高度、二波结构、题材标签与同周期龙头。";
   setText("#pageTitle", title);
   setText("#headerDate", mode === "daily" ? "当日地域复盘 · 手动导入" : "历史周期档案 · 2023.12—2027");
   setText("#publishedAt", mode === "daily" ? "名单仅保存在本机" : "连续样本持续更新");
-  setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "周期图谱已载入");
+  setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "历史周期已载入");
   setText("#sidebarPublishedAt", mode === "daily" ? "地区 · 题材 · 个股档案" : "连板 · 二波 · 情绪周期");
   setText("#reviewSummary", summary);
   document.title = `${title} · 盘眼`;
@@ -320683,9 +320719,15 @@ function applyAtlasHeader(state = lastAtlasState) {
 
 function switchView(viewName) {
   if (!viewOrder.includes(viewName)) return;
+  const atlasMode = viewName === "atlas-history"
+    ? "history"
+    : viewName === "atlas-daily"
+      ? "daily"
+      : null;
+  const targetViewName = atlasMode ? "atlas" : viewName;
 
   views.forEach((view) => {
-    const active = view.id === `view-${viewName}`;
+    const active = view.id === `view-${targetViewName}`;
     view.hidden = !active;
     view.classList.toggle("is-active", active);
   });
@@ -320704,11 +320746,11 @@ function switchView(viewName) {
     item.classList.toggle("is-active", item.dataset.view === parentView);
   });
 
-  const activeView = $(`#view-${viewName}`);
+  const activeView = $(`#view-${targetViewName}`);
   if (activeView) {
     activeView.scrollIntoView({
       block: "start",
-      behavior: ["screen", "sector", "opportunities", "atlas"].includes(viewName)
+      behavior: ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
         ? "auto"
         : "smooth"
     });
@@ -320716,12 +320758,14 @@ function switchView(viewName) {
 
   document.body.classList.toggle(
     "is-module-view",
-    ["screen", "sector", "opportunities", "atlas"].includes(viewName)
+    ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
   );
-  document.body.classList.toggle("is-atlas-view", viewName === "atlas");
+  document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
   updateIndexCoverage(viewName);
-  if (viewName === "atlas") {
-    applyAtlasHeader();
+  if (atlasMode) {
+    lastAtlasState = { mode: atlasMode };
+    if (typeof window.setReviewMode === "function") window.setReviewMode(atlasMode);
+    applyAtlasHeader(lastAtlasState);
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");
@@ -322851,10 +322895,11 @@ $("#saveAnswers").addEventListener("click", () => {
     `${poolDate || "今日"} 涨停池 · 已抓取 ${limitUpPool.length} 只`;
   renderAll();
 
-  const requestedView =
+  const requestedViewRaw =
     new URLSearchParams(window.location.search).get("view") ||
     window.location.hash.replace(/^#/, "");
-  if (["opportunities", "screen", "sector", "atlas"].includes(requestedView)) {
+  const requestedView = requestedViewRaw === "atlas" ? "atlas-history" : requestedViewRaw;
+  if (["opportunities", "screen", "sector", "atlas-history", "atlas-daily"].includes(requestedView)) {
     requestAnimationFrame(() => {
       document.querySelector(`[data-view="${requestedView}"]`)?.click();
     });
