@@ -64,7 +64,6 @@ class EntityResolutionTests(unittest.TestCase):
                     "apiName": "青岛食品",
                     "matchType": "prefix",
                     "changePercent": 10.0,
-                    "inFloatCapRange": True,
                     "alternatives": [
                         {"name": "青岛食品", "code": "001219"},
                         {"name": "青岛啤酒", "code": "600600"},

@@ -78,6 +78,22 @@ def main() -> None:
         run(scripts / "fetch_market.py", "--date", args.date, "--root", str(root))
         run(scripts / "fetch_history.py", "--date", args.date, "--root", str(root))
         run(scripts / "screen_market.py", "--date", args.date, "--root", str(root))
+        try:
+            subprocess.run(
+                [
+                    "node",
+                    str(scripts / "fetch_strong_weak.mjs"),
+                    "--date",
+                    args.date,
+                    "--sessions",
+                    "13",
+                    "--rolling",
+                    "5",
+                ],
+                check=True,
+            )
+        except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+            print(f"强弱势数据刷新失败，将沿用上一份数据：{exc}", flush=True)
 
     required = [
         root / "data" / "raw" / f"{args.date}.json",

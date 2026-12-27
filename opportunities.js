@@ -1248,7 +1248,7 @@
     new URLSearchParams(window.location.search).get("view") ||
     window.location.hash.replace(/^#/, "");
   const requestedView = requestedViewRaw === "atlas" ? "atlas-history" : requestedViewRaw;
-  if (["opportunities", "screen", "sector", "atlas-history", "atlas-daily"].includes(requestedView)) {
+  if (["opportunities", "screen", "sector", "atlas-history", "atlas-daily", "pools"].includes(requestedView)) {
     requestAnimationFrame(() => {
       document.querySelector(`[data-view="${requestedView}"]`)?.click();
     });

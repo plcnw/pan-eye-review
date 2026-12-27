@@ -84,7 +84,6 @@ def fetch_history(stock: dict, end_date: str) -> dict:
         previous_close = close_price
 
     threshold = limit_threshold(stock["code"], stock.get("apiName") or stock["name"])
-    events = find_a_kill_events(bars, threshold)
     return {
         "name": stock["name"],
         "requestedName": stock.get("requestedName") or stock["name"],
@@ -93,66 +92,12 @@ def fetch_history(stock: dict, end_date: str) -> dict:
         "quoteId": stock["quoteId"],
         "lookbackDays": len(bars),
         "limitThreshold": threshold,
-        "events": events,
-        "hasSuspectedAKill": bool(events),
         "bars": bars,
     }
 
 
-def find_a_kill_events(bars: list[dict], threshold: float) -> list[dict]:
-    events: list[dict] = []
-    index = 0
-    while index < len(bars):
-        if bars[index]["changePercent"] < threshold:
-            index += 1
-            continue
-
-        start = index
-        while index < len(bars) and bars[index]["changePercent"] >= threshold:
-            index += 1
-        run_length = index - start
-        if run_length < 2 or index >= len(bars):
-            continue
-
-        run_end = index - 1
-        next_bar = bars[index]
-        previous_close = bars[run_end]["close"]
-        gap = (next_bar["open"] / previous_close - 1) * 100
-        open_to_close = (next_bar["close"] / next_bar["open"] - 1) * 100
-        next_two = bars[index : index + 2]
-        two_day_drop = (
-            (next_two[-1]["close"] / previous_close - 1) * 100
-            if next_two
-            else next_bar["changePercent"]
-        )
-        high_open_dump = gap >= 2 and open_to_close <= -5
-        sudden_drop = next_bar["changePercent"] <= -5
-        continuation = len(next_two) == 2 and two_day_drop <= -8
-
-        if high_open_dump or sudden_drop or continuation:
-            evidence = []
-            if high_open_dump:
-                evidence.append(f"断板日高开 {gap:.2f}% 后盘中回落 {open_to_close:.2f}%")
-            if sudden_drop:
-                evidence.append(f"断板当日下跌 {next_bar['changePercent']:.2f}%")
-            if continuation:
-                evidence.append(f"断板后两日累计下跌 {two_day_drop:.2f}%")
-            events.append(
-                {
-                    "runStart": bars[start]["date"],
-                    "runEnd": bars[run_end]["date"],
-                    "runLength": run_length,
-                    "breakDate": next_bar["date"],
-                    "evidence": evidence,
-                    "confidence": "high" if continuation or high_open_dump else "medium",
-                }
-            )
-
-    return events[-3:]
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="识别连续涨停后的疑似 A 杀行为")
+    parser = argparse.ArgumentParser(description="抓取复盘股票的历史日线")
     parser.add_argument("--date", required=True, help="复盘日期，格式 YYYY-MM-DD")
     parser.add_argument(
         "--root",
@@ -186,7 +131,7 @@ def main() -> None:
         "date": args.date,
         "capturedAt": datetime.now(TIMEZONE).isoformat(timespec="seconds"),
         "source": "腾讯历史日线（前复权）",
-        "method": "连续至少两个涨停后，断板日下跌超过5%、高开后盘中回落超过5%，或断板后两日累计下跌超过8%。结果仅作为疑似证据。",
+        "method": "仅保存历史日线，用于 K 线和连板高度计算。",
         "stocks": results,
         "failures": failures,
     }
@@ -203,10 +148,7 @@ def main() -> None:
         encoding="utf-8",
     )
     print(root / "history-data.js")
-    print(
-        f"matched={len(results)} suspected={sum(item['hasSuspectedAKill'] for item in results)} "
-        f"failed={len(failures)}"
-    )
+    print(f"matched={len(results)} failed={len(failures)}")
 
 
 if __name__ == "__main__":

@@ -438,6 +438,13 @@ function stockDetailUrl(stock) {
 }
 
 function openPanEyeAtlasStock(stock) {
+  if (window.PanEyeStockHub?.open) {
+    window.PanEyeStockHub.open(stock, {
+      source: stock?.dailyContext ? 'atlas-daily' : 'atlas-history',
+      rawStock: stock
+    });
+    return;
+  }
   const drawer = document.getElementById('stockDrawer');
   const content = document.getElementById('drawerContent');
   const scrim = document.getElementById('drawerScrim');
@@ -1464,6 +1471,19 @@ function normalizeImportedRegion(region) {
   return value || '未分类';
 }
 
+function lookupStockRegion(code, name) {
+  const normalizedCode = String(code || '').trim();
+  const packed = normalizedCode ? ALL_A_SHARE_DIRECTORY[normalizedCode] : '';
+  if (packed) {
+    const region = packed.split('|')[1];
+    if (region) return normalizeImportedRegion(region);
+  }
+  const staticEntry = normalizedCode ? STATIC_CODE_DIRECTORY[normalizedCode] : null;
+  if (staticEntry?.[1]) return normalizeImportedRegion(staticEntry[1]);
+  if (name && REGION_BY_NAME[name]) return normalizeImportedRegion(REGION_BY_NAME[name]);
+  return '未分类';
+}
+
 function buildStockDirectory() {
   const directory = new Map();
   const add = (item) => {
@@ -1761,6 +1781,39 @@ function applyDailyRegionImport() {
   if (currentReviewMode === 'daily') renderStats();
 }
 
+function syncScreenStocksToDaily() {
+  const status = document.getElementById('daily-region-status');
+  const candidates = window.SCREEN_DATA?.candidates || [];
+  if (!candidates.length) {
+    status.classList.add('error');
+    status.textContent = '全市场初筛暂无股票数据。';
+    return;
+  }
+  const rows = candidates.map(stock => ({
+    name: stock.name || '',
+    code: stock.code || '',
+    importedRegion: '未分类',
+    importedThemes: []
+  }));
+  const { stocks, matchedCount } = resolveDailyRegionRows(rows);
+  if (!stocks.length) {
+    status.classList.add('error');
+    status.textContent = '全市场初筛股票未能解析。';
+    return;
+  }
+  dailyRegionStocks = stocks;
+  selectedDailyRegion = null;
+  editingDailyThemeId = null;
+  persistDailyRegion();
+  const textarea = document.getElementById('daily-region-input');
+  if (textarea) textarea.value = '';
+  setDailyImportEditor(false);
+  status.classList.remove('error');
+  status.textContent = `已从全市场初筛同步 ${stocks.length} 只，识别地域 ${matchedCount} 只。点击地区查看对应股票。`;
+  renderDailyRegionPanel();
+  if (currentReviewMode === 'daily') renderStats();
+}
+
 function importDailyRegionFile(input) {
   const file = input.files?.[0];
   if (!file) return;
@@ -1872,6 +1925,7 @@ function persistDailyThemeState(stock, message) {
   }
   persistDailyRegion();
   renderDailyRegionPanel();
+  window.PanEyeStockHub?.refresh?.();
   const status = document.getElementById('daily-region-status');
   status.classList.remove('error');
   status.textContent = message;
@@ -2866,6 +2920,7 @@ document.getElementById('dossier-review-note')?.addEventListener('input', saveDo
     editCustomStock, removeCustomStock, toggleDailyRegionPanel,
     toggleDailyImportEditor, importDailyRegionFile, readDailyRegionClipboard,
     applyDailyRegionImport, clearDailyRegionImport, selectDailyRegion,
+    syncScreenStocksToDaily,
     removeDailyStock, toggleDailyThemePicker, filterDailyThemePicker,
     addDailyTheme, addNewDailyTheme, removeDailyThemeWithConfirm,
     onDailyThemeDragStart, onDailyThemeDragOver, onDailyThemeDrop,
@@ -2874,4 +2929,62 @@ document.getElementById('dossier-review-note')?.addEventListener('input', saveDo
     openDailyStockDetail, openStockDetail, closeStockDetail,
     openRelatedStockFromDetails, applyDetailFilter
   });
+  window.PAN_EYE_LOOKUP_REGION = lookupStockRegion;
+  window.PAN_EYE_ATLAS_QUERY = {
+    lookup(query = {}) {
+      const source = query && typeof query === 'object' ? query : { name: String(query || '') };
+      const names = [source.name, source.displayName, source.currentName]
+        .filter(Boolean)
+        .map(name => normalizeStockKey(name));
+      const sourceCode = normalizeStockKey(source.code || '');
+      const dailyStock = dailyRegionStocks.find(stock =>
+        (sourceCode && normalizeStockKey(stock.code || '') === sourceCode) ||
+        names.includes(normalizeStockKey(stock.name))
+      ) || null;
+      const code = normalizeStockKey(source.code || dailyStock?.code || '');
+      const records = data
+        .filter(item => {
+          if (item.custom) return false;
+          if (code && normalizeStockKey(item.code || '') === code) return true;
+          return names.includes(normalizeStockKey(item.name)) ||
+            names.includes(normalizeStockKey(item.displayName || ''));
+        })
+        .sort((a, b) => b.endDate - a.endDate);
+      const allRecords = data.filter(item => !item.custom);
+      const learned = [sourceCode, code, ...names.map(key => normalizeStockKey(key))]
+        .filter(Boolean)
+        .map(key => learnedStockTags[key])
+        .find(Boolean) || null;
+      const directory = buildStockDirectory();
+      const directoryEntry = [sourceCode, code, ...names]
+        .filter(Boolean)
+        .map(key => directory.get(normalizeStockKey(key)))
+        .find(Boolean) || null;
+      const currentThemes = dailyStock?.themes?.length
+        ? dailyStock.themes
+        : learned?.themes?.length
+          ? learned.themes
+          : directoryEntry?.themes?.length
+            ? directoryEntry.themes
+            : [];
+      const currentRegion = dailyStock?.region ||
+        learned?.region ||
+        lookupStockRegion(source.code || dailyStock?.code || '', source.name || dailyStock?.name || '');
+      return {
+        dailyStock,
+        records,
+        allRecords,
+        learned,
+        directoryEntry,
+        currentRegion,
+        currentThemes,
+        currentThemesSource: dailyStock?.themes?.length
+          ? '当日地域'
+          : learned?.themes?.length
+            ? '本地题材校准'
+            : '基础股票词典'
+      };
+    }
+  };
+  window.refreshScreenRegions?.();
 })();

@@ -1,21 +1,57 @@
 window.SCREEN_DATA = {
   "date": "2026-12-25",
-  "capturedAt": "2026-12-26T00:51:19+08:00",
+  "capturedAt": "2026-12-28T01:51:58+08:00",
   "source": "新浪 A 股行情与腾讯历史日线",
   "marketCount": 5584,
   "limitUpCount": 35,
-  "capPassCount": 21,
-  "hardExcludedCount": 12,
-  "candidateCount": 9,
-  "exceptionCount": 6,
+  "stExcludedCount": 9,
+  "stExcluded": [
+    {
+      "code": "600265",
+      "name": "*ST景谷"
+    },
+    {
+      "code": "600340",
+      "name": "*ST华幸"
+    },
+    {
+      "code": "000078",
+      "name": "ST海王"
+    },
+    {
+      "code": "000909",
+      "name": "*ST数源"
+    },
+    {
+      "code": "002193",
+      "name": "ST如意"
+    },
+    {
+      "code": "002514",
+      "name": "*ST宝馨"
+    },
+    {
+      "code": "002789",
+      "name": "*ST建艺"
+    },
+    {
+      "code": "300338",
+      "name": "*ST开元"
+    },
+    {
+      "code": "301030",
+      "name": "*ST仕净"
+    }
+  ],
+  "eligibleCount": 26,
+  "capPassCount": 26,
+  "hardExcludedCount": 0,
+  "candidateCount": 26,
+  "exceptionCount": 7,
   "rules": {
-    "floatMarketCapYi": [
-      30,
-      250
-    ],
-    "aKillScope": "仅当前首板",
-    "aKillMethod": "连续至少两个涨停后，断板日下跌超过5%、高开后盘中回落超过5%，或断板后两日累计下跌超过8%。",
-    "resonance": "分钟级共振尚未接入，当前仅保留二板以上梯队例外。"
+    "excludeST": true,
+    "floatMarketCapYi": "仅展示，不筛选",
+    "resonance": "分钟级共振尚未接入。"
   },
   "candidates": [
     {
@@ -31,8 +67,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 4,
       "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
       "historySource": "cached"
     },
     {
@@ -48,41 +82,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 3,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-04-03",
-          "runEnd": "2025-04-09",
-          "runLength": 4,
-          "breakDate": "2025-04-10",
-          "evidence": [
-            "断板当日下跌 -9.39%",
-            "断板后两日累计下跌 -18.63%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-08-13",
-          "runEnd": "2025-08-18",
-          "runLength": 4,
-          "breakDate": "2025-08-19",
-          "evidence": [
-            "断板当日下跌 -9.99%",
-            "断板后两日累计下跌 -19.02%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-08-10",
-          "runEnd": "2026-08-18",
-          "runLength": 2,
-          "breakDate": "2026-08-19",
-          "evidence": [
-            "断板当日下跌 -10.00%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -98,8 +97,21 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 3,
       "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz000985",
+      "code": "000985",
+      "name": "大庆华科",
+      "price": 18.55,
+      "changePercent": 10.024,
+      "turnoverRate": 10.89587,
+      "amount": 261778478.0,
+      "floatMarketCapYi": 24.05,
+      "totalMarketCapYi": 24.05,
+      "lookbackDays": 520,
+      "boardHeight": 2,
+      "limitThreshold": 9.5,
       "historySource": "cached"
     },
     {
@@ -115,19 +127,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-08-21",
-          "runEnd": "2025-08-22",
-          "runLength": 2,
-          "breakDate": "2025-08-25",
-          "evidence": [
-            "断板日高开 7.39% 后盘中回落 -6.15%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -143,41 +142,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2024-12-31",
-          "runEnd": "2025-01-02",
-          "runLength": 2,
-          "breakDate": "2025-01-03",
-          "evidence": [
-            "断板当日下跌 -9.99%",
-            "断板后两日累计下跌 -19.00%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-01-21",
-          "runEnd": "2025-01-22",
-          "runLength": 2,
-          "breakDate": "2025-01-23",
-          "evidence": [
-            "断板后两日累计下跌 -9.03%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-07-29",
-          "runEnd": "2025-07-31",
-          "runLength": 3,
-          "breakDate": "2025-08-01",
-          "evidence": [
-            "断板当日下跌 -9.97%",
-            "断板后两日累计下跌 -18.24%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -193,352 +157,21 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-10-21",
-          "runEnd": "2025-10-22",
-          "runLength": 2,
-          "breakDate": "2025-10-23",
-          "evidence": [
-            "断板当日下跌 -6.95%",
-            "断板后两日累计下跌 -11.50%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-10-20",
-          "runEnd": "2026-10-22",
-          "runLength": 3,
-          "breakDate": "2026-10-23",
-          "evidence": [
-            "断板日高开 9.94% 后盘中回落 -14.61%",
-            "断板当日下跌 -6.12%",
-            "断板后两日累计下跌 -15.49%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
-      "symbol": "sz002439",
-      "code": "002439",
-      "name": "启明星辰",
-      "price": 17.41,
-      "changePercent": 9.981,
-      "turnoverRate": 18.4829,
-      "amount": 2304310252.0,
-      "floatMarketCapYi": 126.84,
-      "totalMarketCapYi": 210.9,
+      "symbol": "sz300340",
+      "code": "300340",
+      "name": "科恒股份",
+      "price": 8.21,
+      "changePercent": 20.029,
+      "turnoverRate": 15.69485,
+      "amount": 334659890.0,
+      "floatMarketCapYi": 22.39,
+      "totalMarketCapYi": 22.62,
       "lookbackDays": 520,
       "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sz002474",
-      "code": "002474",
-      "name": "榕基软件",
-      "price": 6.31,
-      "changePercent": 9.93,
-      "turnoverRate": 19.57825,
-      "amount": 648866876.0,
-      "floatMarketCapYi": 33.9,
-      "totalMarketCapYi": 39.26,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sh688815",
-      "code": "688815",
-      "name": "N羲禾",
-      "price": 263.5,
-      "changePercent": 197.069,
-      "turnoverRate": 75.68709,
-      "amount": 5501062566.0,
-      "floatMarketCapYi": 67.38,
-      "totalMarketCapYi": 343.05,
-      "lookbackDays": 1,
-      "boardHeight": 0,
       "limitThreshold": 19.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
-      "historySource": "live"
-    }
-  ],
-  "hardExcluded": [
-    {
-      "symbol": "sh603232",
-      "code": "603232",
-      "name": "格尔软件",
-      "price": 24.62,
-      "changePercent": 10.009,
-      "turnoverRate": 30.73606,
-      "amount": 1658561340.0,
-      "floatMarketCapYi": 56.95,
-      "totalMarketCapYi": 57.25,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-11-17",
-          "runEnd": "2025-11-18",
-          "runLength": 2,
-          "breakDate": "2025-11-19",
-          "evidence": [
-            "断板日高开 4.33% 后盘中回落 -7.14%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sh600120",
-      "code": "600120",
-      "name": "浙江东方",
-      "price": 4.77,
-      "changePercent": 9.908,
-      "turnoverRate": 6.40238,
-      "amount": 1018826891.0,
-      "floatMarketCapYi": 162.91,
-      "totalMarketCapYi": 162.91,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-01-27",
-          "runEnd": "2025-02-12",
-          "runLength": 7,
-          "breakDate": "2025-02-13",
-          "evidence": [
-            "断板日高开 10.15% 后盘中回落 -12.70%",
-            "断板后两日累计下跌 -13.65%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sz002645",
-      "code": "002645",
-      "name": "华宏科技",
-      "price": 13.54,
-      "changePercent": 9.992,
-      "turnoverRate": 9.31988,
-      "amount": 836751331.0,
-      "floatMarketCapYi": 92.1,
-      "totalMarketCapYi": 101.97,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-07-11",
-          "runEnd": "2025-07-16",
-          "runLength": 4,
-          "breakDate": "2025-07-17",
-          "evidence": [
-            "断板当日下跌 -6.44%"
-          ],
-          "confidence": "medium"
-        },
-        {
-          "runStart": "2025-07-18",
-          "runEnd": "2025-07-21",
-          "runLength": 2,
-          "breakDate": "2025-07-22",
-          "evidence": [
-            "断板当日下跌 -6.77%"
-          ],
-          "confidence": "medium"
-        },
-        {
-          "runStart": "2025-08-15",
-          "runEnd": "2025-08-19",
-          "runLength": 3,
-          "breakDate": "2025-08-20",
-          "evidence": [
-            "断板当日下跌 -7.63%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sh603906",
-      "code": "603906",
-      "name": "龙蟠科技",
-      "price": 14.91,
-      "changePercent": 10.037,
-      "turnoverRate": 8.21396,
-      "amount": 781408863.0,
-      "floatMarketCapYi": 97.83,
-      "totalMarketCapYi": 117.95,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-06-03",
-          "runEnd": "2025-06-04",
-          "runLength": 2,
-          "breakDate": "2025-06-05",
-          "evidence": [
-            "断板当日下跌 -5.03%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sz002889",
-      "code": "002889",
-      "name": "东方嘉盛",
-      "price": 18.33,
-      "changePercent": 10.024,
-      "turnoverRate": 16.53346,
-      "amount": 756785918.0,
-      "floatMarketCapYi": 46.06,
-      "totalMarketCapYi": 69.23,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2024-11-08",
-          "runEnd": "2024-11-11",
-          "runLength": 2,
-          "breakDate": "2024-11-12",
-          "evidence": [
-            "断板当日下跌 -7.81%",
-            "断板后两日累计下跌 -11.23%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-10-15",
-          "runEnd": "2026-10-19",
-          "runLength": 3,
-          "breakDate": "2026-10-20",
-          "evidence": [
-            "断板当日下跌 -6.67%",
-            "断板后两日累计下跌 -12.13%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-11-06",
-          "runEnd": "2026-11-09",
-          "runLength": 2,
-          "breakDate": "2026-11-10",
-          "evidence": [
-            "断板日高开 10.00% 后盘中回落 -6.54%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sz002235",
-      "code": "002235",
-      "name": "安妮股份",
-      "price": 7.26,
-      "changePercent": 10.0,
-      "turnoverRate": 15.78076,
-      "amount": 611299799.0,
-      "floatMarketCapYi": 40.19,
-      "totalMarketCapYi": 42.08,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-12-08",
-          "runEnd": "2025-12-11",
-          "runLength": 4,
-          "breakDate": "2025-12-12",
-          "evidence": [
-            "断板当日下跌 -5.51%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sh600152",
-      "code": "600152",
-      "name": "维科技术",
-      "price": 7.07,
-      "changePercent": 9.953,
-      "turnoverRate": 15.44668,
-      "amount": 549319364.0,
-      "floatMarketCapYi": 37.41,
-      "totalMarketCapYi": 37.41,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2026-04-24",
-          "runEnd": "2026-04-28",
-          "runLength": 3,
-          "breakDate": "2026-04-29",
-          "evidence": [
-            "断板当日下跌 -7.58%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "cached"
-    },
-    {
-      "symbol": "sz002882",
-      "code": "002882",
-      "name": "金龙羽",
-      "price": 21.02,
-      "changePercent": 9.995,
-      "turnoverRate": 6.76187,
-      "amount": 340127559.0,
-      "floatMarketCapYi": 51.92,
-      "totalMarketCapYi": 91.0,
-      "lookbackDays": 520,
-      "boardHeight": 1,
-      "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-05-20",
-          "runEnd": "2025-05-21",
-          "runLength": 2,
-          "breakDate": "2025-05-22",
-          "evidence": [
-            "断板日高开 10.19% 后盘中回落 -7.92%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -554,47 +187,96 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 1,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2024-12-05",
-          "runEnd": "2024-12-09",
-          "runLength": 3,
-          "breakDate": "2024-12-10",
-          "evidence": [
-            "断板日高开 9.31% 后盘中回落 -11.26%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
-      "symbol": "sh603138",
-      "code": "603138",
-      "name": "海量数据",
-      "price": 14.33,
-      "changePercent": 9.977,
-      "turnoverRate": 6.29653,
-      "amount": 261936077.0,
-      "floatMarketCapYi": 42.05,
-      "totalMarketCapYi": 42.07,
+      "symbol": "sz002012",
+      "code": "002012",
+      "name": "凯恩股份",
+      "price": 5.7,
+      "changePercent": 10.039,
+      "turnoverRate": 2.25253,
+      "amount": 58950413.0,
+      "floatMarketCapYi": 26.65,
+      "totalMarketCapYi": 26.65,
       "lookbackDays": 520,
       "boardHeight": 1,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2026-10-21",
-          "runEnd": "2026-10-22",
-          "runLength": 2,
-          "breakDate": "2026-10-23",
-          "evidence": [
-            "断板当日下跌 -8.69%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh603906",
+      "code": "603906",
+      "name": "龙蟠科技",
+      "price": 14.91,
+      "changePercent": 10.037,
+      "turnoverRate": 8.21396,
+      "amount": 781408863.0,
+      "floatMarketCapYi": 97.83,
+      "totalMarketCapYi": 117.95,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002889",
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 18.33,
+      "changePercent": 10.024,
+      "turnoverRate": 16.53346,
+      "amount": 756785918.0,
+      "floatMarketCapYi": 46.06,
+      "totalMarketCapYi": 69.23,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh603232",
+      "code": "603232",
+      "name": "格尔软件",
+      "price": 24.62,
+      "changePercent": 10.009,
+      "turnoverRate": 30.73606,
+      "amount": 1658561340.0,
+      "floatMarketCapYi": 56.95,
+      "totalMarketCapYi": 57.25,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002235",
+      "code": "002235",
+      "name": "安妮股份",
+      "price": 7.26,
+      "changePercent": 10.0,
+      "turnoverRate": 15.78076,
+      "amount": 611299799.0,
+      "floatMarketCapYi": 40.19,
+      "totalMarketCapYi": 42.08,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002702",
+      "code": "002702",
+      "name": "海欣食品",
+      "price": 5.17,
+      "changePercent": 10.0,
+      "turnoverRate": 15.58065,
+      "amount": 365203265.0,
+      "floatMarketCapYi": 23.72,
+      "totalMarketCapYi": 28.73,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
       "historySource": "cached"
     },
     {
@@ -610,70 +292,156 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 1,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-12-29",
-          "runEnd": "2026-01-16",
-          "runLength": 3,
-          "breakDate": "2026-01-19",
-          "evidence": [
-            "断板日高开 10.00% 后盘中回落 -8.04%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
-      "symbol": "sh600340",
-      "code": "600340",
-      "name": "*ST华幸",
-      "price": 1.36,
-      "changePercent": 4.615,
-      "turnoverRate": 2.45354,
-      "amount": 128572311.0,
-      "floatMarketCapYi": 52.95,
-      "totalMarketCapYi": 52.95,
+      "symbol": "sz002882",
+      "code": "002882",
+      "name": "金龙羽",
+      "price": 21.02,
+      "changePercent": 9.995,
+      "turnoverRate": 6.76187,
+      "amount": 340127559.0,
+      "floatMarketCapYi": 51.92,
+      "totalMarketCapYi": 91.0,
       "lookbackDays": 520,
       "boardHeight": 1,
-      "limitThreshold": 4.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-05-16",
-          "runEnd": "2025-05-19",
-          "runLength": 2,
-          "breakDate": "2025-05-20",
-          "evidence": [
-            "断板后两日累计下跌 -14.47%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-09-28",
-          "runEnd": "2026-09-29",
-          "runLength": 2,
-          "breakDate": "2026-09-30",
-          "evidence": [
-            "断板当日下跌 -5.11%"
-          ],
-          "confidence": "medium"
-        },
-        {
-          "runStart": "2026-11-20",
-          "runEnd": "2026-11-23",
-          "runLength": 2,
-          "breakDate": "2026-11-24",
-          "evidence": [
-            "断板日高开 8.51% 后盘中回落 -7.84%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
-      "historySource": "live"
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002645",
+      "code": "002645",
+      "name": "华宏科技",
+      "price": 13.54,
+      "changePercent": 9.992,
+      "turnoverRate": 9.31988,
+      "amount": 836751331.0,
+      "floatMarketCapYi": 92.1,
+      "totalMarketCapYi": 101.97,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002439",
+      "code": "002439",
+      "name": "启明星辰",
+      "price": 17.41,
+      "changePercent": 9.981,
+      "turnoverRate": 18.4829,
+      "amount": 2304310252.0,
+      "floatMarketCapYi": 126.84,
+      "totalMarketCapYi": 210.9,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh600392",
+      "code": "600392",
+      "name": "盛和资源",
+      "price": 15.65,
+      "changePercent": 9.979,
+      "turnoverRate": 5.47913,
+      "amount": 1494507897.0,
+      "floatMarketCapYi": 274.32,
+      "totalMarketCapYi": 274.32,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh603138",
+      "code": "603138",
+      "name": "海量数据",
+      "price": 14.33,
+      "changePercent": 9.977,
+      "turnoverRate": 6.29653,
+      "amount": 261936077.0,
+      "floatMarketCapYi": 42.05,
+      "totalMarketCapYi": 42.07,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh600152",
+      "code": "600152",
+      "name": "维科技术",
+      "price": 7.07,
+      "changePercent": 9.953,
+      "turnoverRate": 15.44668,
+      "amount": 549319364.0,
+      "floatMarketCapYi": 37.41,
+      "totalMarketCapYi": 37.41,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz002474",
+      "code": "002474",
+      "name": "榕基软件",
+      "price": 6.31,
+      "changePercent": 9.93,
+      "turnoverRate": 19.57825,
+      "amount": 648866876.0,
+      "floatMarketCapYi": 33.9,
+      "totalMarketCapYi": 39.26,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh600120",
+      "code": "600120",
+      "name": "浙江东方",
+      "price": 4.77,
+      "changePercent": 9.908,
+      "turnoverRate": 6.40238,
+      "amount": 1018826891.0,
+      "floatMarketCapYi": 162.91,
+      "totalMarketCapYi": 162.91,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sh688815",
+      "code": "688815",
+      "name": "N羲禾",
+      "price": 263.5,
+      "changePercent": 197.069,
+      "turnoverRate": 75.68709,
+      "amount": 5501062566.0,
+      "floatMarketCapYi": 67.38,
+      "totalMarketCapYi": 343.05,
+      "lookbackDays": 0,
+      "boardHeight": null
+    },
+    {
+      "symbol": "sz001326",
+      "code": "001326",
+      "name": "联域股份",
+      "price": 70.1,
+      "changePercent": 9.737,
+      "turnoverRate": 34.00608,
+      "amount": 660689763.0,
+      "floatMarketCapYi": 19.97,
+      "totalMarketCapYi": 51.31,
+      "lookbackDays": 0,
+      "boardHeight": null
     }
   ],
+  "hardExcluded": [],
   "exceptions": [
     {
       "symbol": "sh600293",
@@ -688,32 +456,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-10-21",
-          "runEnd": "2025-10-22",
-          "runLength": 2,
-          "breakDate": "2025-10-23",
-          "evidence": [
-            "断板当日下跌 -6.95%",
-            "断板后两日累计下跌 -11.50%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-10-20",
-          "runEnd": "2026-10-22",
-          "runLength": 3,
-          "breakDate": "2026-10-23",
-          "evidence": [
-            "断板日高开 9.94% 后盘中回落 -14.61%",
-            "断板当日下跌 -6.12%",
-            "断板后两日累计下跌 -15.49%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -729,41 +471,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2024-12-31",
-          "runEnd": "2025-01-02",
-          "runLength": 2,
-          "breakDate": "2025-01-03",
-          "evidence": [
-            "断板当日下跌 -9.99%",
-            "断板后两日累计下跌 -19.00%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-01-21",
-          "runEnd": "2025-01-22",
-          "runLength": 2,
-          "breakDate": "2025-01-23",
-          "evidence": [
-            "断板后两日累计下跌 -9.03%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-07-29",
-          "runEnd": "2025-07-31",
-          "runLength": 3,
-          "breakDate": "2025-08-01",
-          "evidence": [
-            "断板当日下跌 -9.97%",
-            "断板后两日累计下跌 -18.24%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     },
     {
@@ -779,41 +486,21 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 3,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-04-03",
-          "runEnd": "2025-04-09",
-          "runLength": 4,
-          "breakDate": "2025-04-10",
-          "evidence": [
-            "断板当日下跌 -9.39%",
-            "断板后两日累计下跌 -18.63%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2025-08-13",
-          "runEnd": "2025-08-18",
-          "runLength": 4,
-          "breakDate": "2025-08-19",
-          "evidence": [
-            "断板当日下跌 -9.99%",
-            "断板后两日累计下跌 -19.02%"
-          ],
-          "confidence": "high"
-        },
-        {
-          "runStart": "2026-08-10",
-          "runEnd": "2026-08-18",
-          "runLength": 2,
-          "breakDate": "2026-08-19",
-          "evidence": [
-            "断板当日下跌 -10.00%"
-          ],
-          "confidence": "medium"
-        }
-      ],
-      "hasSuspectedAKill": true,
+      "historySource": "cached"
+    },
+    {
+      "symbol": "sz000985",
+      "code": "000985",
+      "name": "大庆华科",
+      "price": 18.55,
+      "changePercent": 10.024,
+      "turnoverRate": 10.89587,
+      "amount": 261778478.0,
+      "floatMarketCapYi": 24.05,
+      "totalMarketCapYi": 24.05,
+      "lookbackDays": 520,
+      "boardHeight": 2,
+      "limitThreshold": 9.5,
       "historySource": "cached"
     },
     {
@@ -829,8 +516,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 4,
       "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
       "historySource": "cached"
     },
     {
@@ -846,8 +531,6 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 3,
       "limitThreshold": 9.5,
-      "aKillEvents": [],
-      "hasSuspectedAKill": false,
       "historySource": "cached"
     },
     {
@@ -863,21 +546,11 @@ window.SCREEN_DATA = {
       "lookbackDays": 520,
       "boardHeight": 2,
       "limitThreshold": 9.5,
-      "aKillEvents": [
-        {
-          "runStart": "2025-08-21",
-          "runEnd": "2025-08-22",
-          "runLength": 2,
-          "breakDate": "2025-08-25",
-          "evidence": [
-            "断板日高开 7.39% 后盘中回落 -6.15%"
-          ],
-          "confidence": "high"
-        }
-      ],
-      "hasSuspectedAKill": true,
       "historySource": "cached"
     }
   ],
-  "failures": []
+  "failures": [
+    "N羲禾: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688815,day,,,520,qfq",
+    "联域股份: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz001326,day,,,520,qfq"
+  ]
 };

@@ -2,6 +2,8 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 
@@ -14,6 +16,11 @@ parser.add_argument(
     help="当前构建日期，默认取最新结构化复盘",
 )
 args = parser.parse_args()
+
+subprocess.run(
+    [sys.executable, str(root / "scripts" / "build_pool_model.py")],
+    check=True,
+)
 
 archive_dir = root / "archive"
 archive_dir.mkdir(parents=True, exist_ok=True)
@@ -33,6 +40,8 @@ css = (root / "styles.css").read_text(encoding="utf-8")
 opportunities_css = (root / "opportunities.css").read_text(encoding="utf-8")
 editorial_theme_css = (root / "editorial-theme.css").read_text(encoding="utf-8")
 cycle_atlas_native_css = (root / "cycle-atlas-native.css").read_text(encoding="utf-8")
+stock_hub_css = (root / "stock-hub.css").read_text(encoding="utf-8")
+stock_pools_css = (root / "stock-pools.css").read_text(encoding="utf-8")
 review_data = (root / "review-data.js").read_text(encoding="utf-8")
 market_data = (root / "market-data.js").read_text(encoding="utf-8")
 history_data = (root / "history-data.js").read_text(encoding="utf-8")
@@ -40,9 +49,13 @@ screen_data = (root / "screen-data.js").read_text(encoding="utf-8")
 sector_data = (root / "sector-data.js").read_text(encoding="utf-8")
 calendar_data_js = (root / "calendar-data.js").read_text(encoding="utf-8")
 refresh_config_js = (root / "refresh-config.js").read_text(encoding="utf-8")
+strong_weak_data_js = (root / "strong-weak-data.js").read_text(encoding="utf-8")
 daily_js = (root / "app-daily.js").read_text(encoding="utf-8")
 opportunities_js = (root / "opportunities.js").read_text(encoding="utf-8")
 cycle_atlas_engine_js = (root / "cycle-atlas-engine.js").read_text(encoding="utf-8")
+stock_hub_js = (root / "stock-hub.js").read_text(encoding="utf-8")
+pool_model_data_js = (root / "pool-model-data.js").read_text(encoding="utf-8")
+stock_pools_js = (root / "stock-pools.js").read_text(encoding="utf-8")
 
 html = html.replace(
     '  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n',
@@ -56,8 +69,10 @@ html = html.replace(
     '  <link rel="stylesheet" href="styles.css">\n'
     '  <link rel="stylesheet" href="opportunities.css">\n'
     '  <link rel="stylesheet" href="editorial-theme.css">\n'
-    '  <link rel="stylesheet" href="cycle-atlas-native.css">\n',
-    f"  <style>\n{css}\n{opportunities_css}\n{editorial_theme_css}\n{cycle_atlas_native_css}\n  </style>\n",
+    '  <link rel="stylesheet" href="cycle-atlas-native.css">\n'
+    '  <link rel="stylesheet" href="stock-hub.css">\n'
+    '  <link rel="stylesheet" href="stock-pools.css">\n',
+    f"  <style>\n{css}\n{opportunities_css}\n{editorial_theme_css}\n{cycle_atlas_native_css}\n{stock_hub_css}\n{stock_pools_css}\n  </style>\n",
 )
 html = html.replace(
     '  <script src="review-data.js"></script>\n'
@@ -67,9 +82,13 @@ html = html.replace(
     '  <script src="sector-data.js"></script>\n'
     '  <script src="calendar-data.js"></script>\n'
     '  <script src="refresh-config.js"></script>\n'
+    '  <script src="strong-weak-data.js"></script>\n'
     '  <script src="app-daily.js"></script>\n'
     '  <script src="opportunities.js"></script>\n'
-    '  <script src="cycle-atlas-engine.js"></script>\n',
+    '  <script src="cycle-atlas-engine.js"></script>\n'
+    '  <script src="pool-model-data.js"></script>\n'
+    '  <script src="stock-pools.js"></script>\n'
+    '  <script src="stock-hub.js"></script>\n',
     f"  <script>\n{review_data}\n  </script>\n"
     f"  <script>\n{market_data}\n  </script>\n"
     f"  <script>\n{history_data}\n  </script>\n"
@@ -77,9 +96,13 @@ html = html.replace(
     f"  <script>\n{sector_data}\n  </script>\n"
     f"  <script>\n{calendar_data_js}\n  </script>\n"
     f"  <script>\n{refresh_config_js}\n  </script>\n"
+    f"  <script>\n{strong_weak_data_js}\n  </script>\n"
     f"  <script>\n{daily_js}\n  </script>\n"
     f"  <script>\n{opportunities_js}\n  </script>\n"
-    f"  <script>\n{cycle_atlas_engine_js}\n  </script>\n",
+    f"  <script>\n{cycle_atlas_engine_js}\n  </script>\n"
+    f"  <script>\n{pool_model_data_js}\n  </script>\n"
+    f"  <script>\n{stock_pools_js}\n  </script>\n"
+    f"  <script>\n{stock_hub_js}\n  </script>\n",
 )
 
 output.write_text(html, encoding="utf-8")

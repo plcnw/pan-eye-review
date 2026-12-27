@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="opportunities.css">
   <link rel="stylesheet" href="editorial-theme.css">
   <link rel="stylesheet" href="cycle-atlas-native.css">
+  <link rel="stylesheet" href="stock-hub.css">
+  <link rel="stylesheet" href="stock-pools.css">
 </head>
 <body>
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -53,6 +55,10 @@
         <button class="nav-item" type="button" data-view="atlas-daily">
           <span class="nav-index">06</span>
           <span>当日地域</span>
+        </button>
+        <button class="nav-item" type="button" data-view="pools">
+          <span class="nav-index">07</span>
+          <span>股票池</span>
         </button>
       </nav>
 
@@ -232,25 +238,46 @@
             <span class="eyebrow">MARKET SCREEN</span>
             <h2>全市场初筛</h2>
           </div>
-          <p>先执行硬性条件，再保留二板以上梯队例外。行情共振识别将在分钟数据接入后加入。</p>
         </div>
+        <section class="strong-weak-panel" id="strongWeakPanel" aria-label="强弱势与当日仓位"></section>
         <div class="screen-summary" id="screenSummary"></div>
-        <div class="screen-rulebar">
-          <span>硬筛规则</span>
-          <p>流通市值 30–250 亿 · 首板命中疑似 A 杀则剔除 · 二板以上不自动否决</p>
-        </div>
         <div class="screen-toolbar">
-          <div class="screen-filters" role="group" aria-label="筛选结果">
-            <button class="screen-filter is-active" type="button" data-screen-filter="kept">保留</button>
-            <button class="screen-filter" type="button" data-screen-filter="first">首板候选</button>
-            <button class="screen-filter" type="button" data-screen-filter="exception">梯队例外</button>
-            <button class="screen-filter" type="button" data-screen-filter="excluded">硬性剔除</button>
-            <button class="screen-filter" type="button" data-screen-filter="all">全部</button>
+          <div class="screen-filter-groups">
+            <div class="screen-filter-control" data-multi-key="board">
+              <button class="screen-multi-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="screenBoardFilterPanel">
+                <span class="screen-multi-label">全部连板</span>
+                <span class="screen-multi-caret" aria-hidden="true">⌄</span>
+              </button>
+              <div class="screen-multi-panel" id="screenBoardFilterPanel" role="group" aria-label="连板高度" hidden></div>
+            </div>
+            <div class="screen-filter-control" data-multi-key="market">
+              <button class="screen-multi-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="screenMarketFilterPanel">
+                <span class="screen-multi-label">全部市场</span>
+                <span class="screen-multi-caret" aria-hidden="true">⌄</span>
+              </button>
+              <div class="screen-multi-panel" id="screenMarketFilterPanel" role="group" aria-label="市场板块" hidden></div>
+            </div>
+            <div class="screen-filter-control" data-multi-key="region">
+              <button class="screen-multi-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="screenRegionFilterPanel">
+                <span class="screen-multi-label">全部地域</span>
+                <span class="screen-multi-caret" aria-hidden="true">⌄</span>
+              </button>
+              <div class="screen-multi-panel" id="screenRegionFilterPanel" role="group" aria-label="地域" hidden></div>
+            </div>
           </div>
-          <span class="screen-caption" id="screenCaption">按筛后结果排序</span>
+          <span class="screen-caption" id="screenCaption">按连板高度排序</span>
         </div>
-        <div class="screen-list" id="screenList"></div>
-        <div class="screen-failures" id="screenFailures" hidden></div>
+        <div class="screen-table-shell">
+          <div class="screen-table-head" aria-hidden="true">
+            <span>股票</span>
+            <span>连板</span>
+            <span>最新价</span>
+            <span>流通市值</span>
+            <span>详情</span>
+          </div>
+          <div class="screen-list" id="screenList"></div>
+          <div class="screen-failures" id="screenFailures" hidden></div>
+        </div>
       </section>
 
       <section class="view" id="view-sector" role="tabpanel" aria-label="板块发酵" hidden>
@@ -427,6 +454,10 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="view stock-pools-view" id="view-pools" role="tabpanel" aria-label="股票池" hidden>
+        <div id="stockPoolsApp"></div>
       </section>
 
       <section class="view atlas-view" id="view-atlas" role="tabpanel" aria-label="连板周期图谱" hidden>
@@ -681,6 +712,7 @@
               </div>
               <span class="atlas-daily-head-actions">
                 <small class="entry-tip">粘贴同花顺列表，或导入 CSV / TSV；按股票名称或代码自动匹配地域与题材</small>
+                <button class="atlas-action-btn is-primary" id="daily-sync-screen-btn" type="button" onclick="syncScreenStocksToDaily()">同步初筛股票</button>
                 <button class="controls-btn" id="daily-reimport-btn" type="button" onclick="toggleDailyImportEditor()" hidden>重新导入</button>
               </span>
             </header>
@@ -831,7 +863,28 @@
   <aside class="stock-drawer" id="stockDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="股票详情">
     <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情">×</button>
     <span class="eyebrow">STOCK DOSSIER</span>
+    <button class="drawer-kline-toggle" id="drawerKlineToggle" type="button" aria-expanded="false" aria-controls="drawerKlinePanel">K线</button>
     <div id="drawerContent"></div>
+    <div class="drawer-kline-scrim" id="drawerKlineScrim" hidden></div>
+    <section class="drawer-kline-panel" id="drawerKlinePanel" aria-hidden="true">
+      <header class="drawer-kline-head">
+        <div>
+          <span class="eyebrow">K-LINE</span>
+          <strong id="drawerKlineTitle">日 K</strong>
+        </div>
+        <button class="drawer-kline-close" id="drawerKlineClose" type="button" aria-label="收起 K 线">×</button>
+      </header>
+      <div class="kline-heading">
+        <span class="drawer-label">日 K</span>
+        <div class="kline-ranges" role="group" aria-label="K 线周期">
+          <button type="button" data-kline-window="60">60 日</button>
+          <button class="is-active" type="button" data-kline-window="120">120 日</button>
+          <button type="button" data-kline-window="250">250 日</button>
+        </div>
+      </div>
+      <div class="kline-chart" id="klineChart"></div>
+      <p class="kline-legend">前复权日线，仅供复盘。</p>
+    </section>
   </aside>
   <div class="drawer-scrim" id="drawerScrim" hidden></div>
 
@@ -897,6 +950,9 @@
   <div class="teaching-scrim" id="teachingScrim" hidden></div>
   <div id="tooltip" class="atlas-tooltip" role="tooltip"></div>
   <div class="daily-theme-picker" id="daily-theme-picker-popover" hidden></div>
+  <div class="hub-jump-scrim" id="hubJumpScrim" hidden></div>
+  <section class="hub-jump-dialog" id="hubJumpDialog" role="dialog" aria-modal="true"
+    aria-labelledby="hubJumpTitle" hidden></section>
 
   <script src="review-data.js"></script>
   <script src="market-data.js"></script>
@@ -905,8 +961,12 @@
   <script src="sector-data.js"></script>
   <script src="calendar-data.js"></script>
   <script src="refresh-config.js"></script>
+  <script src="strong-weak-data.js"></script>
   <script src="app-daily.js"></script>
   <script src="opportunities.js"></script>
   <script src="cycle-atlas-engine.js"></script>
+  <script src="pool-model-data.js"></script>
+  <script src="stock-pools.js"></script>
+  <script src="stock-hub.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fetch_history import find_a_kill_events, limit_threshold, tencent_symbol
+from fetch_history import limit_threshold, tencent_symbol
 
 
 TIMEZONE = ZoneInfo("Asia/Shanghai")
@@ -150,14 +150,11 @@ def fetch_candidate_history(stock: dict, date_text: str) -> dict:
             board_height += 1
         else:
             break
-    events = find_a_kill_events(bars, threshold)
     return {
         **stock,
         "lookbackDays": len(bars),
         "boardHeight": board_height,
         "limitThreshold": threshold,
-        "aKillEvents": events,
-        "hasSuspectedAKill": bool(events),
         "historySource": "live",
     }
 
@@ -171,20 +168,21 @@ def enrich_from_cached_history(stock: dict, cached: dict) -> dict:
             board_height += 1
         else:
             break
-    events = find_a_kill_events(bars, threshold)
     return {
         **stock,
         "lookbackDays": len(bars),
         "boardHeight": board_height,
         "limitThreshold": threshold,
-        "aKillEvents": events,
-        "hasSuspectedAKill": bool(events),
         "historySource": "cached",
     }
 
 
+def is_st_stock(name: str | None) -> bool:
+    return "ST" in (name or "").upper()
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="全 A 股硬筛与首板 A 杀排除")
+    parser = argparse.ArgumentParser(description="全市场涨停初筛（仅剔除 ST）")
     parser.add_argument("--date", required=True, help="交易日，格式 YYYY-MM-DD")
     parser.add_argument(
         "--root",
@@ -200,11 +198,11 @@ def main() -> None:
         if stock["changePercent"] is not None
         and stock["changePercent"] >= limit_threshold(stock["code"], stock["name"])
     ]
-    cap_pass = [
-        stock
-        for stock in limit_up
-        if stock["floatMarketCapYi"] is not None
-        and 30 <= stock["floatMarketCapYi"] <= 250
+    st_excluded = [
+        stock for stock in limit_up if is_st_stock(stock.get("name"))
+    ]
+    eligible = [
+        stock for stock in limit_up if not is_st_stock(stock.get("name"))
     ]
 
     history_path = Path(args.root) / "data" / "history" / f"{args.date}.json"
@@ -218,7 +216,7 @@ def main() -> None:
     enriched: list[dict] = []
     failures: list[str] = []
     missing = []
-    for stock in cap_pass:
+    for stock in eligible:
         cached = cached_history.get(stock["code"])
         if cached and cached.get("bars"):
             enriched.append(enrich_from_cached_history(stock, cached))
@@ -241,22 +239,13 @@ def main() -> None:
                         **stock,
                         "lookbackDays": 0,
                         "boardHeight": None,
-                        "aKillEvents": [],
-                        "hasSuspectedAKill": None,
                     }
                 )
 
-    hard_excluded = [
-        stock
-        for stock in enriched
-        if stock["boardHeight"] == 1 and stock["hasSuspectedAKill"] is True
-    ]
-    regular_candidates = [
-        stock
-        for stock in enriched
-        if stock["boardHeight"] is not None
-        and stock not in hard_excluded
-    ]
+    # 市值不再参与筛选，除 ST 以外的涨停股全部保留；
+    # boardHeight 仅用于展示与排序。
+    hard_excluded: list[dict] = []
+    regular_candidates = list(enriched)
     exceptions = [
         stock
         for stock in regular_candidates
@@ -270,7 +259,6 @@ def main() -> None:
             -(item["amount"] or 0),
         )
     )
-    hard_excluded.sort(key=lambda item: -(item["amount"] or 0))
 
     record = {
         "date": args.date,
@@ -278,15 +266,20 @@ def main() -> None:
         "source": "新浪 A 股行情与腾讯历史日线",
         "marketCount": len(full_market),
         "limitUpCount": len(limit_up),
-        "capPassCount": len(cap_pass),
+        "stExcludedCount": len(st_excluded),
+        "stExcluded": [
+            {"code": stock.get("code"), "name": stock.get("name")}
+            for stock in st_excluded
+        ],
+        "eligibleCount": len(eligible),
+        "capPassCount": len(eligible),
         "hardExcludedCount": len(hard_excluded),
         "candidateCount": len(regular_candidates),
         "exceptionCount": len(exceptions),
         "rules": {
-            "floatMarketCapYi": [30, 250],
-            "aKillScope": "仅当前首板",
-            "aKillMethod": "连续至少两个涨停后，断板日下跌超过5%、高开后盘中回落超过5%，或断板后两日累计下跌超过8%。",
-            "resonance": "分钟级共振尚未接入，当前仅保留二板以上梯队例外。",
+            "excludeST": True,
+            "floatMarketCapYi": "仅展示，不筛选",
+            "resonance": "分钟级共振尚未接入。",
         },
         "candidates": regular_candidates,
         "hardExcluded": hard_excluded,
@@ -308,8 +301,8 @@ def main() -> None:
     print(Path(args.root) / "screen-data.js")
     print(
         f"market={record['marketCount']} limit_up={record['limitUpCount']} "
-        f"cap_pass={record['capPassCount']} kept={record['candidateCount']} "
-        f"excluded={record['hardExcludedCount']} failed={len(failures)}"
+        f"st_excluded={record['stExcludedCount']} kept={record['candidateCount']} "
+        f"failed={len(failures)}"
     )
 
 

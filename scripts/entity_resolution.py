@@ -143,9 +143,6 @@ def _context_score(
             basis.append("当日涨停/接近涨停")
     except (TypeError, ValueError):
         pass
-    if market.get("inFloatCapRange") is True:
-        score += 3
-        basis.append("流通市值在筛选区间")
     return score, basis
 
 

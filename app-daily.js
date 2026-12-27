@@ -25,6 +25,10 @@ const historyByStock = new Map();
   });
 });
 const screenSnapshot = window.SCREEN_DATA || null;
+const strongWeakSnapshot = window.STRONG_WEAK_DATA || null;
+const selectedScreenBoards = new Set();
+const selectedScreenMarkets = new Set();
+const selectedScreenRegions = new Set();
 const sectorSnapshot = window.SECTOR_DATA || null;
 const screenedStocks = [
   ...(screenSnapshot?.candidates || []),
@@ -32,6 +36,9 @@ const screenedStocks = [
 ];
 const screenedByStock = new Map(
   screenedStocks.map((stock) => [stock.name, stock])
+);
+const qualityByStock = new Map(
+  (review.qualities || []).map((item) => [item.name, item])
 );
 
 const $ = (selector) => document.querySelector(selector);
@@ -111,32 +118,21 @@ function historyFor(name) {
   return historyByStock.get(name) || null;
 }
 
-function historyFlag(name) {
-  const history = historyFor(name);
-  if (!history) return '<span class="history-flag">历史行情未取得</span>';
-  if (!history.hasSuspectedAKill) return '<span class="history-flag">近两年未见疑似 A 杀</span>';
-  return `<span class="history-flag is-suspected">疑似 A 杀 ${history.events.length} 次</span>`;
-}
-
 function marketLine(name) {
   const market = marketFor(name);
   if (!market) return '<span class="stock-market is-unavailable">行情待接入</span>';
   const changeClass = Number(market.changePercent) >= 0 ? "is-up" : "is-down";
-  const rangeClass = market.inFloatCapRange ? "is-in-range" : "is-out-range";
-  const rangeText = market.inFloatCapRange ? "范围内" : "超出范围";
   return `
     <span class="stock-market">
       <b>${escapeHtml(market.code)}</b>
       <span>${escapeHtml(market.price ?? "—")}</span>
       <em class="${changeClass}">${escapeHtml(signedPercent(market.changePercent))}</em>
-      <span class="cap-tag ${rangeClass}" title="${escapeHtml(rangeText)}">流通 ${escapeHtml(market.floatMarketCapYi ?? "—")}亿</span>
+      <span class="cap-tag">流通 ${escapeHtml(market.floatMarketCapYi ?? "—")}亿</span>
     </span>
   `;
 }
 
 if (marketSnapshot?.indices?.length) {
-  const inRangeCount = marketSnapshot.stocks.filter((stock) => stock.inFloatCapRange).length;
-  const suspectedCount = historySnapshot?.stocks.filter((stock) => stock.hasSuspectedAKill).length || 0;
   $("#indexLine").innerHTML = `
     ${marketSnapshot.indices.map((index) => `
       <div class="index-item">
@@ -147,8 +143,8 @@ if (marketSnapshot?.indices?.length) {
     `).join("")}
     <div class="index-coverage">
       <span>文章股票</span>
-      <strong>${inRangeCount} / ${marketSnapshot.stocks.length}</strong>
-      <small>市值范围内 · ${suspectedCount} 只有 A 杀历史提示</small>
+      <strong>${marketSnapshot.stocks.length} 只</strong>
+      <small>行情已匹配</small>
     </div>
   `;
 }
@@ -159,8 +155,8 @@ function updateIndexCoverage(viewName) {
   if (viewName === "screen" && screenSnapshot) {
     coverage.innerHTML = `
       <span>涨停结构</span>
-      <strong>${screenSnapshot.capPassCount} / ${screenSnapshot.limitUpCount}</strong>
-      <small>通过流通市值 30–250 亿</small>
+      <strong>${screenSnapshot.candidateCount} / ${screenSnapshot.limitUpCount}</strong>
+      <small>仅剔除 ST</small>
     `;
     return;
   }
@@ -173,12 +169,10 @@ function updateIndexCoverage(viewName) {
     `;
     return;
   }
-  const inRangeCount = marketSnapshot.stocks.filter((stock) => stock.inFloatCapRange).length;
-  const suspectedCount = historySnapshot?.stocks.filter((stock) => stock.hasSuspectedAKill).length || 0;
   coverage.innerHTML = `
     <span>文章股票</span>
-    <strong>${inRangeCount} / ${marketSnapshot.stocks.length}</strong>
-    <small>市值范围内 · ${suspectedCount} 只有 A 杀历史提示</small>
+    <strong>${marketSnapshot.stocks.length} 只</strong>
+    <small>行情已匹配</small>
   `;
 }
 
@@ -427,6 +421,7 @@ const viewOrder = [
   "opportunities",
   "atlas-history",
   "atlas-daily",
+  "pools",
   "article",
   "questions"
 ];
@@ -480,7 +475,7 @@ function switchView(viewName) {
   if (activeView) {
     activeView.scrollIntoView({
       block: "start",
-      behavior: ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
+      behavior: ["screen", "sector", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
         ? "auto"
         : "smooth"
     });
@@ -488,15 +483,24 @@ function switchView(viewName) {
 
   document.body.classList.toggle(
     "is-module-view",
-    ["screen", "sector", "opportunities", "atlas-history", "atlas-daily"].includes(viewName)
+    ["screen", "sector", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
   );
   document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
+  document.body.classList.toggle("is-screen-view", viewName === "screen");
   updateIndexCoverage(viewName);
   if (atlasMode) {
     lastAtlasState = { mode: atlasMode };
     if (typeof window.setReviewMode === "function") window.setReviewMode(atlasMode);
     applyAtlasHeader(lastAtlasState);
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  } else if (viewName === "pools") {
+    setText("#pageTitle", "股票池");
+    setText("#headerDate", "我的股票池 · 卡位记忆模型");
+    setText("#publishedAt", `${window.POOL_MODEL_DATA?.generatedFrom?.reviewDays || 0} 个复盘日`);
+    setText("#syncTitle", "股票池独立保存");
+    setText("#sidebarPublishedAt", "支持本机与线上加密同步");
+    setText("#reviewSummary", "维护自己的观察池，录入模型选股，并查看基于历史卡位结果生成的透明倾向。");
+    window.PanEyeStockPools?.onShow?.();
   } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");
     setText("#headerDate", `${review.meta.date.replaceAll("-", ".")} · 全市场`);
@@ -509,10 +513,7 @@ function switchView(viewName) {
       "#sidebarPublishedAt",
       `${screenSnapshot.marketCount} 只 · ${screenSnapshot.capturedAt.slice(5, 10)}`
     );
-    setText(
-      "#reviewSummary",
-      `扫描 ${screenSnapshot.marketCount} 只 A 股，保留 ${screenSnapshot.candidateCount} 只进入下一步观察。`
-    );
+    setText("#reviewSummary", "");
   } else if (viewName === "sector" && sectorSnapshot) {
     setText("#pageTitle", "板块发酵");
     setText("#headerDate", `${review.meta.date.replaceAll("-", ".")} · 板块结构`);
@@ -604,19 +605,16 @@ function getDossier(name) {
   }
   const boardLabel =
     screened.boardHeight == null ? "历史待核验" : `${screened.boardHeight}板`;
-  const excluded = screenSnapshot.hardExcluded.some((stock) => stock.name === name);
   const reasons = [
     `${boardLabel} · 流通市值 ${screened.floatMarketCapYi ?? "—"} 亿`,
-    excluded
-      ? "首板且近两年存在疑似 A 杀，命中硬性剔除"
-      : screened.boardHeight >= 2
-        ? "二板以上梯队例外，不因 A 杀历史自动否决"
-        : "首板未命中 A 杀规则，保留观察"
+    screened.boardHeight >= 2
+      ? "连板 · 仅剔除 ST，保留观察"
+      : "首板 · 仅剔除 ST，保留观察"
   ];
   return {
     level: boardLabel,
     brief: reasons.join("；"),
-    flags: ["全市场初筛", excluded ? "硬性剔除" : "保留", ...(screened.boardHeight >= 2 ? ["梯队例外"] : [])],
+    flags: ["全市场初筛", "保留", ...(screened.boardHeight >= 2 ? ["连板"] : [])],
     mentions: [["筛选依据", reasons.join("；")]],
     related: []
   };
@@ -648,7 +646,6 @@ $("#ladderBoard").innerHTML = review.ladder.map((level) => `
             </span>
             <span class="stock-brief">${escapeHtml(profile?.brief || stock.note)}</span>
             ${marketLine(stock.name)}
-            ${historyFlag(stock.name)}
             <span class="stock-badges">${profile ? mentionBadges(profile, "ladder") : ""}</span>
             <span class="stock-open">原帖全部提及 <i>↗</i></span>
           </button>
@@ -672,7 +669,6 @@ $("#qualityList").innerHTML = review.qualities.map((item) => {
       <span class="quality-stock-quote">${escapeHtml(item.quote)}</span>
       <span class="quality-stock-aside">${escapeHtml(item.aside)}</span>
       ${marketLine(item.name)}
-      ${historyFlag(item.name)}
       <span class="stock-badges">${mentionBadges(profile, "quality")}</span>
     </button>
   `;
@@ -803,57 +799,481 @@ $("#questionsGrid").innerHTML = review.questions.map((question) => `
   </article>
 `).join("");
 
-function renderScreening(filter = "kept") {
-  if (!screenSnapshot) return;
+const SCREEN_MARKET_LABELS = {
+  shMain: "沪市主板",
+  szMain: "深市主板",
+  star: "科创板",
+  chinext: "创业板",
+  other: "其他"
+};
 
-  const firstBoard = screenSnapshot.candidates.filter(
-    (stock) => stock.boardHeight === 1
+function screenStockRegion(stock) {
+  return typeof window.PAN_EYE_LOOKUP_REGION === "function"
+    ? window.PAN_EYE_LOOKUP_REGION(stock.code, stock.name)
+    : "";
+}
+
+function screenMarketOf(stock) {
+  const code = String(stock.code || "");
+  if (code.startsWith("688") || code.startsWith("689")) return "star";
+  if (code.startsWith("30")) return "chinext";
+  if (code.startsWith("6")) return "shMain";
+  if (code.startsWith("0")) return "szMain";
+  return "other";
+}
+
+const SCREEN_BOARD_LABELS = {
+  first: "首板",
+  multi: "二板以上"
+};
+
+function screenStockTier(boardHeight) {
+  const height = Number(boardHeight);
+  if (!Number.isInteger(height) || height < 1) {
+    return { label: "待核验", tone: "unknown" };
+  }
+  const labels = ["首板", "二板", "三板", "四板", "五板", "六板", "七板", "八板", "九板", "十板"];
+  return {
+    label: labels[height - 1] || `${height}板`,
+    tone: height >= 3 ? "high" : height === 2 ? "second" : "first"
+  };
+}
+
+function screenStockAnnotations(stock) {
+  const canonicalName = canonicalStockName(stock?.name);
+  const profile = stockDossiers[canonicalName] || getDossier(canonicalName);
+  const quality = qualityByStock.get(canonicalName) || qualityByStock.get(stock?.name);
+  const sections = new Set(
+    (profile?.mentions || [])
+      .map((mention) => (Array.isArray(mention) ? mention[0] : null))
+      .filter(Boolean)
   );
-  const exceptions = screenSnapshot.candidates.filter(
-    (stock) => stock.boardHeight != null && stock.boardHeight >= 2
+  const isQuality =
+    Boolean(quality) ||
+    profile?.flags?.includes("气质股") ||
+    sections.has("气质股");
+  const isAuction =
+    profile?.flags?.includes("竞价最优解") ||
+    sections.has("竞价最优解");
+  const rawScore = quality?.score ?? profile?.score;
+  return {
+    tier: screenStockTier(stock?.boardHeight),
+    isQuality,
+    qualityScore: rawScore == null || rawScore === "" ? "" : String(rawScore),
+    isAuction
+  };
+}
+
+function renderScreenStockTags(stock) {
+  const annotations = screenStockAnnotations(stock);
+  const tags = [
+    `<span class="screen-stock-tag is-tier is-tier-${annotations.tier.tone}" data-screen-tag="tier">${escapeHtml(annotations.tier.label)}</span>`
+  ];
+  if (annotations.isQuality) {
+    const score = annotations.qualityScore ? ` ${annotations.qualityScore}` : "";
+    tags.push(
+      `<span class="screen-stock-tag is-quality" data-screen-tag="quality">气质股${escapeHtml(score)}</span>`
+    );
+  }
+  if (annotations.isAuction) {
+    tags.push(
+      '<span class="screen-stock-tag is-auction" data-screen-tag="auction">竞价最优解</span>'
+    );
+  }
+  return `<span class="screen-stock-tags">${tags.join("")}</span>`;
+}
+
+const STRONG_WEAK_PRESENTATION = {
+  strong: {
+    label: "强势",
+    tone: "strong",
+    summary: "三项弱势预警均未触发，赚钱效应与封板质量同步处于健康区间。"
+  },
+  "leaning-strong": {
+    label: "偏强",
+    tone: "leaning-strong",
+    summary: "仅少数弱势预警触发，当前不构成弱势确认，按模式内节奏执行。"
+  },
+  "leaning-weak": {
+    label: "偏弱",
+    tone: "leaning-weak",
+    summary: "已出现两项弱势预警，先按防守预案处理，观察剩余一项是否继续恶化。"
+  },
+  weak: {
+    label: "弱势",
+    tone: "weak",
+    summary: "弱转弱的三项条件全部成立，大回撤风险升高，进入仓位防守。"
+  }
+};
+
+function strongWeakPositionAdvice(row) {
+  const status = row?.status || "leaning-weak";
+  if (status === "weak") {
+    return {
+      eyebrow: "弱势纪律",
+      headline: "总仓 ≤ 5成",
+      detail: "三项弱势条件全部确认。总仓不超过 5 成，单票单仓控制在 1–2 成，只做高确定性机会。",
+      tone: "weak"
+    };
+  }
+  if (status === "leaning-weak") {
+    return {
+      eyebrow: "防守预案",
+      headline: "总仓 ≤ 5成",
+      detail: "已触发 2/3 项弱势预警，先按弱势纪律防守；总仓不超过 5 成，单票单仓 1–2 成。",
+      tone: "leaning-weak"
+    };
+  }
+  if (status === "strong") {
+    return {
+      eyebrow: "强势环境",
+      headline: "模式内执行",
+      detail: "未触发弱势预警，不套用弱势减仓条件；单票单仓仍以 1–2 成为纪律，不因强势而集中。",
+      tone: "strong"
+    };
+  }
+  return {
+    eyebrow: "未确认弱势",
+    headline: "不启用 5成上限",
+    detail: "仅 1/3 项弱势预警，当前不自动把总仓压到 5 成；单票单仓保持 1–2 成，其余仓位等强信号确认。",
+    tone: "leaning-strong"
+  };
+}
+
+function strongWeakPercent(value, digits = 2) {
+  if (value == null || !Number.isFinite(Number(value))) return "—";
+  const number = Number(value);
+  return `${number > 0 ? "+" : ""}${number.toFixed(digits)}%`;
+}
+
+function strongWeakChartSvg(history) {
+  const rows = (history || []).filter(
+    (row) =>
+      row.yesterdayLimitUpPerformance?.value != null &&
+      row.yesterdayBrokenPerformance?.value != null &&
+      row.limitUpBrokenRatio != null
   );
-  const allStocks = [
-    ...screenSnapshot.candidates,
-    ...screenSnapshot.hardExcluded
-  ].sort(
+  if (!rows.length) {
+    return '<div class="strong-weak-chart-empty">暂无连续交易日样本</div>';
+  }
+  const width = 920;
+  const height = 306;
+  const left = 48;
+  const right = 18;
+  const top = 29;
+  const upperBottom = 179;
+  const barTop = 218;
+  const barBottom = 273;
+  const plotWidth = width - left - right;
+  const upperHeight = upperBottom - top;
+  const barHeight = barBottom - barTop;
+  const values = rows.flatMap((row) => [
+    row.yesterdayLimitUpPerformance.value,
+    row.yesterdayBrokenPerformance.value,
+    row.rollingLimitUpPerformance
+  ]).filter((value) => value != null);
+  const domainMax = Math.max(4, Math.ceil(Math.max(...values.map((value) => Math.abs(value)), 2) + 0.8));
+  const y = (value) => top + ((domainMax - value) / (domainMax * 2)) * upperHeight;
+  const x = (index) => left + (rows.length === 1 ? plotWidth / 2 : (index / (rows.length - 1)) * plotWidth);
+  const maxRatio = Math.max(4, Math.ceil(Math.max(...rows.map((row) => row.limitUpBrokenRatio), 2)));
+  const ratioY = (value) => barBottom - (value / maxRatio) * barHeight;
+  const statusColor = {
+    strong: "#2f7466",
+    "leaning-strong": "#52768d",
+    "leaning-weak": "#a66e25",
+    weak: "#aa4329"
+  };
+  const ticks = [];
+  for (let value = -domainMax; value <= domainMax; value += 2) ticks.push(value);
+  const grid = ticks.map((tick) => `
+    <line x1="${left}" y1="${y(tick)}" x2="${width - right}" y2="${y(tick)}" class="sw-grid-line"></line>
+    <text x="${left - 9}" y="${y(tick) + 3}" text-anchor="end" class="sw-axis-text">${tick > 0 ? "+" : ""}${tick}%</text>
+  `).join("");
+  const pathFor = (getter) => {
+    let started = false;
+    return rows.map((row, index) => {
+      const value = getter(row);
+      if (value == null || !Number.isFinite(Number(value))) return "";
+      const command = started ? "L" : "M";
+      started = true;
+      return `${command} ${x(index).toFixed(1)} ${y(value).toFixed(1)}`;
+    }).filter(Boolean).join(" ");
+  };
+  const limitUpPath = pathFor((row) => row.yesterdayLimitUpPerformance.value);
+  const rollingPath = pathFor((row) => row.rollingLimitUpPerformance);
+  const brokenPath = pathFor((row) => row.yesterdayBrokenPerformance.value);
+  const dots = rows.map((row, index) => `
+    <circle cx="${x(index)}" cy="${y(row.yesterdayLimitUpPerformance.value)}" r="2.7" class="sw-dot is-limit-up"></circle>
+    <circle cx="${x(index)}" cy="${y(row.yesterdayBrokenPerformance.value)}" r="2.4" class="sw-dot is-broken"></circle>
+  `).join("");
+  const statusBand = rows.map((row, index) => {
+    const segmentWidth = plotWidth / rows.length;
+    return `<rect x="${(left + index * segmentWidth + 1.5).toFixed(1)}" y="9" width="${Math.max(2, segmentWidth - 3).toFixed(1)}" height="4" rx="2" fill="${statusColor[row.status] || "#766f66"}"></rect>`;
+  }).join("");
+  const bars = rows.map((row, index) => {
+    const barWidth = Math.max(7, Math.min(18, (plotWidth / rows.length) * 0.46));
+    const topY = ratioY(row.limitUpBrokenRatio);
+    const risky = row.checks?.limitUpBrokenRatio;
+    return `<rect x="${(x(index) - barWidth / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(1, barBottom - topY).toFixed(1)}" rx="2.5" class="sw-ratio-bar${risky ? " is-risk" : ""}"></rect>`;
+  }).join("");
+  const labels = rows.map((row, index) => {
+    const show =
+      index === 0 ||
+      index === rows.length - 1 ||
+      index % Math.max(1, Math.ceil(rows.length / 6)) === 0;
+    return show
+      ? `<text x="${x(index)}" y="296" text-anchor="middle" class="sw-axis-text">${escapeHtml(row.date.slice(5).replace("-", "."))}</text>`
+      : "";
+  }).join("");
+  const currentX = x(rows.length - 1);
+  return `
+    <svg class="strong-weak-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="近 ${rows.length} 个交易日强弱势指标图">
+      ${statusBand}
+      ${grid}
+      <line x1="${left}" y1="${y(2)}" x2="${width - right}" y2="${y(2)}" class="sw-threshold-line is-limit"></line>
+      <text x="${left + 5}" y="${y(2) - 5}" class="sw-threshold-label">涨停表现防守线 +2%</text>
+      <line x1="${left}" y1="${y(-1.5)}" x2="${width - right}" y2="${y(-1.5)}" class="sw-threshold-line is-broken"></line>
+      <text x="${left + 5}" y="${y(-1.5) + 13}" class="sw-threshold-label">炸板跌幅防守线 -1.5%</text>
+      <line x1="${currentX}" y1="${top}" x2="${currentX}" y2="${barBottom}" class="sw-current-line"></line>
+      <path d="${limitUpPath}" class="sw-line is-limit-up"></path>
+      <path d="${rollingPath}" class="sw-line is-rolling"></path>
+      <path d="${brokenPath}" class="sw-line is-broken"></path>
+      ${dots}
+      <line x1="${left}" y1="${barBottom}" x2="${width - right}" y2="${barBottom}" class="sw-baseline"></line>
+      ${bars}
+      <line x1="${left}" y1="${ratioY(2)}" x2="${width - right}" y2="${ratioY(2)}" class="sw-threshold-line is-ratio"></line>
+      <text x="${width - right}" y="${ratioY(2) - 5}" text-anchor="end" class="sw-threshold-label">涨停 / 炸板 ≤ 2×</text>
+      <text x="${left}" y="${barTop - 8}" class="sw-panel-label">涨停 / 炸板倍数</text>
+      ${labels}
+    </svg>
+  `;
+}
+
+function renderStrongWeakPanel() {
+  const panel = $("#strongWeakPanel");
+  if (!panel) return;
+  const current = strongWeakSnapshot?.current;
+  if (!current) {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  const status = STRONG_WEAK_PRESENTATION[current.status] || STRONG_WEAK_PRESENTATION["leaning-weak"];
+  const advice = strongWeakPositionAdvice(current);
+  const limit = current.yesterdayLimitUpPerformance || {};
+  const broken = current.yesterdayBrokenPerformance || {};
+  const ratioText = current.limitUpBrokenRatio == null ? "—" : `${Number(current.limitUpBrokenRatio).toFixed(2)}×`;
+  const checks = [
+    {
+      key: "limit-trend",
+      index: "01",
+      label: "涨停表现",
+      met: current.checks?.limitUpTrend,
+      value: strongWeakPercent(current.rollingLimitUpPerformance),
+      suffix: "近 5 日均值",
+      detail: `今日 ${strongWeakPercent(limit.value)} · 阈值 ≤ +2.00%`
+    },
+    {
+      key: "limit-broken-ratio",
+      index: "02",
+      label: "涨停 / 炸板",
+      met: current.checks?.limitUpBrokenRatio,
+      value: ratioText,
+      suffix: `${current.limitUpCount} 只 / ${current.brokenCount} 只`,
+      detail: "阈值 ≤ 2.00×"
+    },
+    {
+      key: "broken-performance",
+      index: "03",
+      label: "昨日炸板表现",
+      met: current.checks?.brokenPerformance,
+      value: strongWeakPercent(broken.value),
+      suffix: "今日等权",
+      detail: "阈值 ≤ -1.50%"
+    }
+  ];
+  const checksHtml = checks.map((check) => `
+    <article class="strong-weak-check ${check.met ? "is-risk" : "is-safe"}" data-strong-weak-check="${check.key}">
+      <header>
+        <span><i>${check.index}</i>${escapeHtml(check.label)}</span>
+        <em>${check.met ? "触发预警" : "正常"}</em>
+      </header>
+      <strong>${escapeHtml(check.value)}<small>${escapeHtml(check.suffix)}</small></strong>
+      <p>${escapeHtml(check.detail)}</p>
+    </article>
+  `).join("");
+  const note = strongWeakSnapshot.methodology?.notes?.[1] || "“涨停表现长期维持两个点以内”以近 5 个交易日均值作为可验证口径。";
+  panel.innerHTML = `
+    <header class="strong-weak-header">
+      <div>
+        <span class="eyebrow">MARKET TEMPERATURE</span>
+        <h3>强弱势统计与当日仓位</h3>
+      </div>
+      <div class="strong-weak-header-meta">
+        <span class="strong-weak-asof">截至 ${escapeHtml(strongWeakSnapshot.asOf.replaceAll("-", "."))} 收盘</span>
+        <span class="strong-weak-verdict is-${status.tone}"><i></i>${escapeHtml(status.label)} · ${current.riskCount}/3 预警</span>
+      </div>
+    </header>
+    <div class="strong-weak-overview">
+      <article class="strong-weak-position is-${advice.tone}">
+        <span>${escapeHtml(advice.eyebrow)}</span>
+        <strong>${escapeHtml(advice.headline)}</strong>
+        <p>${escapeHtml(advice.detail)}</p>
+        <footer><b>单票单仓</b><em>1–2 成</em></footer>
+      </article>
+      <div class="strong-weak-checks">${checksHtml}</div>
+    </div>
+    <div class="strong-weak-chart-card">
+      <header>
+        <div>
+          <strong>近 ${strongWeakSnapshot.history?.length || 0} 个交易日统计</strong>
+          <span>${escapeHtml(status.summary)}</span>
+        </div>
+        <div class="strong-weak-legend" aria-label="图例">
+          <span><i class="is-status"></i>强弱状态带</span>
+          <span><i class="is-limit-up"></i>昨日涨停日表现</span>
+          <span><i class="is-rolling"></i>5 日均值</span>
+          <span><i class="is-broken"></i>昨日炸板日表现</span>
+          <span><i class="is-ratio"></i>涨停 / 炸板倍数</span>
+        </div>
+      </header>
+      <div class="strong-weak-chart-scroll">${strongWeakChartSvg(strongWeakSnapshot.history)}</div>
+      <p class="strong-weak-footnote">
+        ${escapeHtml(note)} 昨日涨停样本 ${Number(limit.sampleCount || 0)} 只，昨日炸板样本 ${Number(broken.sampleCount || 0)} 只；数据源为${escapeHtml(strongWeakSnapshot.source || "公开行情")}。
+      </p>
+    </div>
+  `;
+}
+
+function screenBoardKey(stock) {
+  if (stock.boardHeight === 1) return "first";
+  if (stock.boardHeight != null && stock.boardHeight >= 2) return "multi";
+  return "unknown";
+}
+
+function summarizeScreenSelection(selected, labels, allLabel) {
+  if (!selected.size) return allLabel;
+  const values = [...selected].map((value) => labels[value] || value);
+  if (values.length <= 2) return values.join("、");
+  return `${values.slice(0, 2).join("、")} +${values.length - 2}`;
+}
+
+function screenMultiOption(value, label, checked) {
+  return `
+    <label class="screen-multi-option">
+      <input type="checkbox" value="${escapeHtml(value)}"${checked ? " checked" : ""}>
+      <span>${escapeHtml(label)}</span>
+    </label>
+  `;
+}
+
+function renderScreenFilterPanels() {
+  if (!screenSnapshot) return;
+  const candidates = screenSnapshot.candidates || [];
+  const boardCounts = { first: 0, multi: 0 };
+  const marketCounts = new Map();
+  const regionCounts = new Map();
+  candidates.forEach((stock) => {
+    const boardKey = screenBoardKey(stock);
+    if (boardCounts[boardKey] != null) boardCounts[boardKey] += 1;
+    const marketKey = screenMarketOf(stock);
+    marketCounts.set(marketKey, (marketCounts.get(marketKey) || 0) + 1);
+    const region = screenStockRegion(stock);
+    if (region) regionCounts.set(region, (regionCounts.get(region) || 0) + 1);
+  });
+
+  const allowedMarkets = new Set(
+    ["shMain", "szMain", "star", "chinext"].filter((key) => marketCounts.has(key))
+  );
+  if (marketCounts.get("other")) allowedMarkets.add("other");
+  [...selectedScreenMarkets].forEach((key) => {
+    if (!allowedMarkets.has(key)) selectedScreenMarkets.delete(key);
+  });
+
+  [...selectedScreenRegions].forEach((region) => {
+    if (!regionCounts.has(region)) selectedScreenRegions.delete(region);
+  });
+
+  const clearButton = '<button class="screen-multi-clear" type="button" data-screen-clear>清空选择</button>';
+  const boardPanel = $('.screen-filter-control[data-multi-key="board"] .screen-multi-panel');
+  if (boardPanel) {
+    boardPanel.innerHTML =
+      screenMultiOption("first", `首板 · ${boardCounts.first}`, selectedScreenBoards.has("first")) +
+      screenMultiOption("multi", `二板以上 · ${boardCounts.multi}`, selectedScreenBoards.has("multi")) +
+      clearButton;
+  }
+
+  const marketPanel = $('.screen-filter-control[data-multi-key="market"] .screen-multi-panel');
+  if (marketPanel) {
+    marketPanel.innerHTML =
+      ["shMain", "szMain", "star", "chinext", "other"]
+        .filter((key) => allowedMarkets.has(key))
+        .map((key) => screenMultiOption(key, `${SCREEN_MARKET_LABELS[key]} · ${marketCounts.get(key) || 0}`, selectedScreenMarkets.has(key)))
+        .join("") + clearButton;
+  }
+
+  const regionPanel = $('.screen-filter-control[data-multi-key="region"] .screen-multi-panel');
+  if (regionPanel) {
+    const regions = [...regionCounts.entries()].sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")
+    );
+    regionPanel.innerHTML = regions.length
+      ? regions.map(([region, count]) =>
+          screenMultiOption(region, `${region} · ${count}`, selectedScreenRegions.has(region))
+        ).join("") + clearButton
+      : '<p class="screen-multi-empty">地域待匹配</p>';
+  }
+
+  const boardLabel = $('.screen-filter-control[data-multi-key="board"] .screen-multi-label');
+  if (boardLabel) boardLabel.textContent = summarizeScreenSelection(selectedScreenBoards, SCREEN_BOARD_LABELS, "全部连板");
+  const marketLabel = $('.screen-filter-control[data-multi-key="market"] .screen-multi-label');
+  if (marketLabel) marketLabel.textContent = summarizeScreenSelection(selectedScreenMarkets, SCREEN_MARKET_LABELS, "全部市场");
+  const regionLabel = $('.screen-filter-control[data-multi-key="region"] .screen-multi-label');
+  if (regionLabel) regionLabel.textContent = summarizeScreenSelection(selectedScreenRegions, {}, "全部地域");
+}
+
+function closeScreenFilterPanels() {
+  $$(".screen-filter-control").forEach((control) => {
+    const panel = control.querySelector(".screen-multi-panel");
+    const trigger = control.querySelector(".screen-multi-trigger");
+    if (panel) panel.hidden = true;
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  });
+}
+
+function renderScreening() {
+  if (!screenSnapshot) return;
+  renderScreenFilterPanels();
+
+  const allStocks = (screenSnapshot.candidates || []).slice().sort(
     (a, b) =>
       (b.boardHeight || 0) - (a.boardHeight || 0) ||
       (b.amount || 0) - (a.amount || 0)
   );
-  const filters = {
-    kept: screenSnapshot.candidates,
-    first: firstBoard,
-    exception: exceptions,
-    excluded: screenSnapshot.hardExcluded,
-    all: allStocks
-  };
-  const labels = {
-    kept: `保留 ${screenSnapshot.candidateCount} 只`,
-    first: `首板候选 ${firstBoard.length} 只`,
-    exception: `梯队例外 ${exceptions.length} 只`,
-    excluded: `硬性剔除 ${screenSnapshot.hardExcludedCount} 只`,
-    all: `全部通过市值初筛 ${screenSnapshot.capPassCount} 只`
-  };
-  const rows = filters[filter] || [];
-  $("#screenCaption").textContent = labels[filter];
+  const rows = allStocks.filter((stock) => {
+    const boardOk = !selectedScreenBoards.size || selectedScreenBoards.has(screenBoardKey(stock));
+    const marketOk = !selectedScreenMarkets.size || selectedScreenMarkets.has(screenMarketOf(stock));
+    const regionOk = !selectedScreenRegions.size || selectedScreenRegions.has(screenStockRegion(stock));
+    return boardOk && marketOk && regionOk;
+  });
+  const activeLabels = [];
+  if (selectedScreenBoards.size) activeLabels.push(summarizeScreenSelection(selectedScreenBoards, SCREEN_BOARD_LABELS, "全部连板"));
+  if (selectedScreenMarkets.size) activeLabels.push(summarizeScreenSelection(selectedScreenMarkets, SCREEN_MARKET_LABELS, "全部市场"));
+  if (selectedScreenRegions.size) activeLabels.push(summarizeScreenSelection(selectedScreenRegions, {}, "全部地域"));
+  $("#screenCaption").textContent = activeLabels.length
+    ? `${activeLabels.join(" · ")} · ${rows.length} 只`
+    : `共 ${allStocks.length} 只 · 已剔除 ST ${screenSnapshot.stExcludedCount ?? 0} 只`;
   $("#screenList").innerHTML = rows.map((stock) => {
-    const excluded = screenSnapshot.hardExcluded.some(
-      (item) => item.code === stock.code
-    );
-    const isException = stock.boardHeight != null && stock.boardHeight >= 2;
-    const status = excluded ? "硬性剔除" : isException ? "梯队例外" : "保留";
-    const reason = excluded
-      ? `首板且有 ${stock.aKillEvents.length} 次疑似 A 杀`
-      : isException
-        ? `${stock.boardHeight} 板 · 不因历史 A 杀自动否决`
-        : stock.hasSuspectedAKill == null
-          ? "历史表现待核验"
-          : "首板且未命中 A 杀规则";
+    const region = screenStockRegion(stock);
     return `
-      <button class="screen-row${excluded ? " is-excluded" : ""}" type="button" data-stock="${escapeHtml(stock.name)}">
-        <span class="screen-stock-main">
-          <strong>${escapeHtml(stock.name)}</strong>
-          <small>${escapeHtml(stock.code)}</small>
+      <button class="screen-row" type="button" data-stock="${escapeHtml(stock.name)}">
+        <span class="screen-stock-cell">
+          <span class="screen-stock-main">
+            <small class="screen-stock-code">${escapeHtml(stock.code)}</small>
+            <strong>${escapeHtml(stock.name)}</strong>
+            ${region ? `<small class="screen-stock-region">${escapeHtml(region)}</small>` : ""}
+          </span>
+          ${renderScreenStockTags(stock)}
         </span>
         <span class="screen-board">
           <b>${stock.boardHeight == null ? "?" : stock.boardHeight}</b>
@@ -867,18 +1287,10 @@ function renderScreening(filter = "kept") {
           <strong>${escapeHtml(stock.floatMarketCapYi ?? "—")}</strong>
           <small>亿流通</small>
         </span>
-        <span class="screen-status ${excluded ? "is-excluded" : isException ? "is-exception" : "is-kept"}">
-          <strong>${status}</strong>
-          <small>${escapeHtml(reason)}</small>
-        </span>
         <span class="screen-open" aria-hidden="true">↗</span>
       </button>
     `;
   }).join("");
-
-  $$(".screen-filter").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.screenFilter === filter);
-  });
 
   const failures = screenSnapshot.failures || [];
   $("#screenFailures").hidden = failures.length === 0;
@@ -888,25 +1300,73 @@ function renderScreening(filter = "kept") {
 }
 
 if (screenSnapshot) {
+  const multiBoardCount = (screenSnapshot.candidates || []).filter(
+    (stock) => stock.boardHeight != null && stock.boardHeight >= 2
+  ).length;
   $("#screenSummary").innerHTML = [
-    ["全市场", screenSnapshot.marketCount, "A 股快照"],
     ["涨停", screenSnapshot.limitUpCount, "当日收盘"],
-    ["市值后", screenSnapshot.capPassCount, "30–250 亿"],
+    ["剔除 ST", screenSnapshot.stExcludedCount ?? 0, "仅剔除 ST"],
     ["保留", screenSnapshot.candidateCount, "进入下一步"],
-    ["剔除", screenSnapshot.hardExcludedCount, "首板 + A 杀"]
+    ["二板以上", multiBoardCount, "连板高度"]
   ].map(([label, value, detail], index) => `
-    <div class="screen-metric${index === 3 ? " is-highlight" : ""}">
+    <div class="screen-metric${index === 2 ? " is-highlight" : ""}">
       <span>${label}</span>
       <strong>${value}</strong>
       <small>${detail}</small>
     </div>
   `).join("");
 
-  $$(".screen-filter").forEach((button) => {
-    button.addEventListener("click", () => renderScreening(button.dataset.screenFilter));
+  const filterSets = {
+    board: selectedScreenBoards,
+    market: selectedScreenMarkets,
+    region: selectedScreenRegions
+  };
+  $$(".screen-filter-control .screen-multi-panel").forEach((panel) => {
+    const key = panel.closest(".screen-filter-control")?.dataset.multiKey;
+    const set = filterSets[key];
+    if (!set) return;
+    panel.addEventListener("change", (event) => {
+      const input = event.target.closest('input[type="checkbox"]');
+      if (!input) return;
+      if (input.checked) set.add(input.value);
+      else set.delete(input.value);
+      renderScreening();
+    });
+    panel.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!event.target.closest("[data-screen-clear]")) return;
+      set.clear();
+      renderScreening();
+    });
   });
-  renderScreening("kept");
+  $$(".screen-filter-control .screen-multi-trigger").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const control = button.closest(".screen-filter-control");
+      const panel = control?.querySelector(".screen-multi-panel");
+      if (!panel) return;
+      const willOpen = panel.hidden;
+      closeScreenFilterPanels();
+      if (willOpen) {
+        panel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".screen-filter-control")) closeScreenFilterPanels();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeScreenFilterPanels();
+  });
+  renderScreening();
 }
+
+renderStrongWeakPanel();
+
+window.refreshScreenRegions = () => {
+  if (screenSnapshot) renderScreening();
+};
 
 if (sectorSnapshot) {
   const widest = [...sectorSnapshot.sectors].sort((a, b) => b.count - a.count)[0];
@@ -978,6 +1438,11 @@ annotationToggle.addEventListener("click", () => {
 const drawer = $("#stockDrawer");
 const drawerScrim = $("#drawerScrim");
 const drawerContent = $("#drawerContent");
+const drawerKlinePanel = $("#drawerKlinePanel");
+const drawerKlineToggle = $("#drawerKlineToggle");
+const drawerKlineScrim = $("#drawerKlineScrim");
+const drawerKlineClose = $("#drawerKlineClose");
+const drawerKlineTitle = $("#drawerKlineTitle");
 let previousFocus = null;
 let currentDrawerStock = null;
 let currentKlineWindow = 120;
@@ -990,14 +1455,14 @@ function renderKline(stockName, windowSize = currentKlineWindow) {
   currentKlineWindow = windowSize;
   const bars = history.bars.slice(-windowSize);
   const width = Math.max(280, chart.clientWidth || 330);
-  const height = 220;
+  const height = Math.max(220, Math.round(chart.clientHeight || 220));
   const left = 4;
   const right = 42;
   const top = 16;
-  const priceHeight = 120;
-  const volumeTop = 158;
-  const volumeHeight = 34;
   const bottom = 20;
+  const volumeHeight = Math.max(34, Math.round(height * 0.16));
+  const priceHeight = Math.max(120, height - top - bottom - volumeHeight - 28);
+  const volumeTop = top + priceHeight + 22;
   const plotWidth = width - left - right;
   const step = plotWidth / Math.max(bars.length, 1);
   const candleWidth = Math.max(1, Math.min(5, step * 0.62));
@@ -1013,10 +1478,6 @@ function renderKline(stockName, windowSize = currentKlineWindow) {
   const yPrice = (price) =>
     top + ((chartMax - price) / priceRange) * priceHeight;
   const xAt = (index) => left + index * step + step / 2;
-  const eventDates = new Set(
-    (history.events || []).map((event) => event.breakDate)
-  );
-  const eventsInWindow = bars.filter((bar) => eventDates.has(bar.date));
   let currentBoardHeight = 0;
   for (let index = bars.length - 1; index >= 0; index -= 1) {
     if (bars[index].changePercent >= history.limitThreshold) {
@@ -1049,14 +1510,12 @@ function renderKline(stockName, windowSize = currentKlineWindow) {
     const bodyTop = Math.min(openY, closeY);
     const bodyHeight = Math.max(1.2, Math.abs(closeY - openY));
     const volumeBarHeight = ((bar.volume || 0) / maxVolume) * volumeHeight;
-    const isEvent = eventDates.has(bar.date);
     return `
       <g class="kline-candle ${colorClass}">
         <title>${escapeHtml(bar.date)} 开 ${bar.open.toFixed(2)} 高 ${bar.high.toFixed(2)} 低 ${bar.low.toFixed(2)} 收 ${bar.close.toFixed(2)} 涨跌 ${bar.changePercent.toFixed(2)}%</title>
         <line x1="${x}" x2="${x}" y1="${highY}" y2="${lowY}"></line>
         <rect x="${x - candleWidth / 2}" y="${bodyTop}" width="${candleWidth}" height="${bodyHeight}"></rect>
         <rect class="kline-volume ${colorClass}" x="${x - candleWidth / 2}" y="${volumeTop + volumeHeight - volumeBarHeight}" width="${candleWidth}" height="${volumeBarHeight}"></rect>
-        ${isEvent ? `<circle class="kline-event" cx="${x}" cy="${top - 3}" r="3"></circle>` : ""}
       </g>
     `;
   }).join("");
@@ -1077,7 +1536,6 @@ function renderKline(stockName, windowSize = currentKlineWindow) {
       ${candles}
       ${dateLabels}
     </svg>
-    <p class="kline-range-note">${eventsInWindow.length ? `当前区间标记 ${eventsInWindow.length} 次疑似 A 杀断板日。` : "当前显示区间没有 A 杀标记；历史命中记录见下方。"}</p>
   `;
   $$(".kline-ranges button").forEach((button) => {
     button.classList.toggle(
@@ -1091,7 +1549,28 @@ function barDateLabel(value) {
   return value.slice(5);
 }
 
-function openDrawer(stockName) {
+function setKlinePanel(open) {
+  if (!drawerKlinePanel) return;
+  const next = Boolean(open && !drawerKlinePanel.hidden);
+  drawerKlinePanel.classList.toggle("is-open", next);
+  drawerKlinePanel.setAttribute("aria-hidden", String(!next));
+  if (drawerKlineScrim) drawerKlineScrim.hidden = !next;
+  drawerKlineToggle?.setAttribute("aria-expanded", String(next));
+  if (next) {
+    drawerKlinePanel.scrollTop = 0;
+    if (currentDrawerStock) {
+      requestAnimationFrame(() => renderKline(currentDrawerStock, currentKlineWindow));
+    }
+  }
+}
+
+function openDrawer(stockName, options = {}) {
+  if (window.PanEyeStockHub?.open) {
+    window.PanEyeStockHub.open(stockName, {
+      source: options.source || "today"
+    });
+    return;
+  }
   const profile = getDossier(stockName);
   if (!profile) return;
   const market = marketFor(stockName);
@@ -1101,86 +1580,61 @@ function openDrawer(stockName) {
   currentDrawerStock = stockName;
   currentKlineWindow = 120;
   drawerContent.innerHTML = `
-    <div class="drawer-title-row">
-      <h2>${escapeHtml(stockName)}</h2>
-      <span class="drawer-level">${escapeHtml(profile.level)}</span>
-    </div>
-    <p class="drawer-brief">${escapeHtml(profile.brief)}</p>
-    <div class="drawer-flags">
-      ${profile.flags.map((flag) => `<span>${escapeHtml(flag)}</span>`).join("")}
-    </div>
-    ${history?.bars?.length ? `
-      <section class="kline-panel">
-        <div class="kline-heading">
-          <span class="drawer-label">日 K</span>
-          <div class="kline-ranges" role="group" aria-label="K 线周期">
-            <button type="button" data-kline-window="60">60 日</button>
-            <button class="is-active" type="button" data-kline-window="120">120 日</button>
-            <button type="button" data-kline-window="250">250 日</button>
+    <div class="drawer-detail">
+      <div class="drawer-title-row">
+        <h2>${escapeHtml(stockName)}</h2>
+        <span class="drawer-level">${escapeHtml(profile.level)}</span>
+      </div>
+      <p class="drawer-brief">${escapeHtml(profile.brief)}</p>
+      <div class="drawer-flags">
+        ${profile.flags.map((flag) => `<span>${escapeHtml(flag)}</span>`).join("")}
+      </div>
+      ${market ? `
+        <div class="drawer-market">
+          <div><span>代码</span><strong>${escapeHtml(market.code)}</strong></div>
+          <div><span>收盘</span><strong>${escapeHtml(market.price ?? "—")}</strong></div>
+          <div><span>涨跌幅</span><strong class="${Number(market.changePercent) >= 0 ? "is-up" : "is-down"}">${escapeHtml(signedPercent(market.changePercent))}</strong></div>
+          <div><span>换手率</span><strong>${escapeHtml(market.turnoverRate ?? "—")}%</strong></div>
+          <div><span>流通市值</span><strong>${escapeHtml(market.floatMarketCapYi ?? "—")}亿</strong></div>
+        </div>
+      ` : ""}
+      <div class="drawer-mentions">
+        ${profile.mentions.map(([section, text]) => `
+          <section class="drawer-mention">
+            <span>${escapeHtml(section)}</span>
+            <p>${escapeHtml(text)}</p>
+          </section>
+        `).join("")}
+      </div>
+      ${profile.related?.length ? `
+        <div class="drawer-related">
+          <span class="drawer-label">原文关联</span>
+          <div>
+            ${profile.related.map((name) => `<button type="button" data-stock="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join("")}
           </div>
         </div>
-        <div class="kline-chart" id="klineChart"></div>
-        <p class="kline-legend"><span class="kline-event-dot"></span>红点标记历史疑似 A 杀断板日。前复权日线，仅供复盘。</p>
-      </section>
-    ` : ""}
-    ${market ? `
-      <div class="drawer-market">
-        <div><span>代码</span><strong>${escapeHtml(market.code)}</strong></div>
-        <div><span>收盘</span><strong>${escapeHtml(market.price ?? "—")}</strong></div>
-        <div><span>涨跌幅</span><strong class="${Number(market.changePercent) >= 0 ? "is-up" : "is-down"}">${escapeHtml(signedPercent(market.changePercent))}</strong></div>
-        <div><span>换手率</span><strong>${escapeHtml(market.turnoverRate ?? "—")}%</strong></div>
-        <div><span>流通市值</span><strong>${escapeHtml(market.floatMarketCapYi ?? "—")}亿</strong></div>
-        <div><span>硬筛范围</span><strong class="${market.inFloatCapRange ? "is-in-range" : "is-out-range"}">${market.inFloatCapRange ? "符合 30–250 亿" : "超出 30–250 亿"}</strong></div>
-      </div>
-    ` : ""}
-    <section class="drawer-history">
-      <div class="drawer-history-heading">
-        <span class="drawer-label">近两年历史行为</span>
-        ${historyFlag(stockName)}
-      </div>
-      ${history?.events?.length ? `
-        <div class="history-events">
-          ${history.events.map((event) => `
-            <article>
-              <strong>${escapeHtml(event.runStart)} → ${escapeHtml(event.breakDate)}</strong>
-              <span>${event.runLength} 连板后断板</span>
-              <p>${event.evidence.map(escapeHtml).join("；")}</p>
-            </article>
-          `).join("")}
-        </div>
-      ` : `<p class="history-empty">${history ? "当前规则未命中疑似 A 杀。" : "历史行情暂未取得。"}</p>`}
-      <small>仅为日线模式识别；二板以上不会据此自动剔除。</small>
-    </section>
-    <div class="drawer-mentions">
-      ${profile.mentions.map(([section, text]) => `
-        <section class="drawer-mention">
-          <span>${escapeHtml(section)}</span>
-          <p>${escapeHtml(text)}</p>
-        </section>
-      `).join("")}
+      ` : ""}
+      <button class="drawer-teach-button" type="button" data-teach-stock="${escapeHtml(stockName)}">这里理解错了，教 AI</button>
+      <a class="drawer-source js-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">回到本次复盘原文 ↗</a>
     </div>
-    ${profile.related?.length ? `
-      <div class="drawer-related">
-        <span class="drawer-label">原文关联</span>
-        <div>
-          ${profile.related.map((name) => `<button type="button" data-stock="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join("")}
-        </div>
-      </div>
-    ` : ""}
-    <button class="drawer-teach-button" type="button" data-teach-stock="${escapeHtml(stockName)}">这里理解错了，教 AI</button>
-    <a class="drawer-source js-source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">回到本次复盘原文 ↗</a>
   `;
+  const hasKline = Boolean(history?.bars?.length);
+  drawerKlinePanel.hidden = !hasKline;
+  drawerKlineToggle.hidden = !hasKline;
+  if (drawerKlineTitle) drawerKlineTitle.textContent = stockName;
+  setKlinePanel(false);
   drawer.classList.add("is-open");
   drawer.setAttribute("aria-hidden", "false");
   drawerScrim.hidden = false;
   document.body.classList.add("drawer-open");
   $("#drawerClose").focus();
-  if (history?.bars?.length) {
+  if (hasKline) {
     requestAnimationFrame(() => renderKline(stockName, 120));
   }
 }
 
 function closeDrawer() {
+  setKlinePanel(false);
   drawer.classList.remove("is-open");
   drawer.setAttribute("aria-hidden", "true");
   drawerScrim.hidden = true;
@@ -1190,11 +1644,44 @@ function closeDrawer() {
 
 document.addEventListener("click", (event) => {
   const stockButton = event.target.closest("[data-stock]");
-  if (stockButton) openDrawer(stockButton.dataset.stock);
+  if (stockButton) {
+    const activeView = $(".nav-item.is-active")?.dataset.view || "today";
+    const source = ["screen", "sector", "atlas-history", "atlas-daily"].includes(activeView)
+      ? activeView
+      : "today";
+    openDrawer(stockButton.dataset.stock, { source });
+  }
 });
 
 $("#drawerClose").addEventListener("click", closeDrawer);
 drawerScrim.addEventListener("click", closeDrawer);
+drawerKlineToggle?.addEventListener("click", () => {
+  setKlinePanel(!drawerKlinePanel.classList.contains("is-open"));
+});
+drawerKlineClose?.addEventListener("click", () => setKlinePanel(false));
+drawerKlineScrim?.addEventListener("click", () => setKlinePanel(false));
+
+let drawerSwipe = null;
+drawer.addEventListener("pointerdown", (event) => {
+  if (event.button !== undefined && event.button !== 0) return;
+  if (event.target.closest("button, a, input, select, textarea")) return;
+  drawerSwipe = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+});
+drawer.addEventListener("pointerup", (event) => {
+  if (!drawerSwipe || drawerSwipe.pointerId !== event.pointerId) return;
+  const dx = event.clientX - drawerSwipe.x;
+  const dy = event.clientY - drawerSwipe.y;
+  drawerSwipe = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  if (dx > 0 && !drawerKlinePanel.classList.contains("is-open")) {
+    setKlinePanel(true);
+  } else if (dx < 0 && drawerKlinePanel.classList.contains("is-open")) {
+    setKlinePanel(false);
+  }
+});
+drawer.addEventListener("pointercancel", () => {
+  drawerSwipe = null;
+});
 
 const teachingDrawer = $("#teachingDrawer");
 const teachingScrim = $("#teachingScrim");
@@ -1376,3 +1863,99 @@ $("#saveAnswers").addEventListener("click", () => {
   localStorage.setItem(answerStorageKey, JSON.stringify({ answers, savedAt }));
   saveStatus.textContent = `已保存 ${new Date(savedAt).toLocaleString("zh-CN", { hour12: false })}`;
 });
+
+function lookupDailyStock(query) {
+  const source = query && typeof query === "object"
+    ? query
+    : { name: String(query || "") };
+  const candidateNames = [
+    source.name,
+    source.displayName,
+    source.currentName
+  ].filter(Boolean);
+  const sourceCode = String(source.code || "").trim();
+
+  let market = sourceCode ? marketByCode.get(sourceCode) : null;
+  if (!market) {
+    for (const name of candidateNames) {
+      market = marketFor(name);
+      if (market) break;
+    }
+  }
+  if (!market && sourceCode) market = marketFor(sourceCode);
+
+  const primaryName = String(
+    source.dailyContext && source.name
+      ? source.name
+      : candidateNames[0] || market?.name || sourceCode
+  );
+  const canonicalName = canonicalStockName(market?.name || primaryName);
+
+  const screened =
+    (sourceCode && screenedStocks.find((stock) => stock.code === sourceCode)) ||
+    screenedStocks.find((stock) =>
+      candidateNames.includes(stock.name) ||
+      stock.name === canonicalName ||
+      stock.requestedName === canonicalName
+    ) ||
+    null;
+
+  let history = null;
+  let historyName = "";
+  for (const name of [primaryName, canonicalName, market?.name, ...candidateNames].filter(Boolean)) {
+    history = historyFor(name);
+    if (history) {
+      historyName = name;
+      break;
+    }
+  }
+
+  const reviewDossier = stockDossiers[canonicalName] || findThemeStock(canonicalName) || null;
+  const profile = reviewDossier || getDossier(canonicalName);
+  const sectorNames = (sectorSnapshot?.sectors || [])
+    .filter((sector) => sector.members?.includes(canonicalName) || sector.members?.includes(primaryName))
+    .map((sector) => sector.name);
+
+  return {
+    canonicalName,
+    primaryName,
+    market,
+    history,
+    historyName,
+    screened,
+    profile,
+    reviewed: Boolean(reviewDossier),
+    sectorNames,
+    source
+  };
+}
+
+function focusScreenStock(query) {
+  selectedScreenBoards.clear();
+  selectedScreenMarkets.clear();
+  selectedScreenRegions.clear();
+  closeScreenFilterPanels();
+  renderScreening();
+  const key = String(query || "");
+  const info = lookupDailyStock(query);
+  const names = new Set(
+    [key, info.canonicalName, info.primaryName, info.market?.name]
+      .filter(Boolean)
+      .map((value) => normalizeScreenStockKey(value))
+  );
+  return [...document.querySelectorAll("#screenList .screen-row")]
+    .find((row) => names.has(normalizeScreenStockKey(row.dataset.stock))) || null;
+}
+
+function normalizeScreenStockKey(value) {
+  return String(value || "").replace(/\s+/g, "").toUpperCase();
+}
+
+window.PAN_EYE_DAILY_QUERY = {
+  lookup: lookupDailyStock,
+  focusScreenStock,
+  renderKline: (name, windowSize = 120) => renderKline(name, windowSize),
+  setKlinePanel: (open) => setKlinePanel(open),
+  close: () => closeDrawer(),
+  signedPercent
+};

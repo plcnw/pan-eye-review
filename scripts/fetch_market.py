@@ -100,11 +100,6 @@ def fetch_tencent_quotes(symbols: list[str]) -> dict[str, dict]:
             "turnoverRate": number(38),
             "totalMarketCapYi": number(45),
             "floatMarketCapYi": float_cap_yi,
-            "inFloatCapRange": (
-                None
-                if float_cap_yi is None
-                else 30 <= float_cap_yi <= 250
-            ),
             "quoteTime": fields[30],
         }
     return quotes
@@ -168,7 +163,6 @@ def main() -> None:
                 "turnoverRate": None,
                 "totalMarketCapYi": None,
                 "floatMarketCapYi": None,
-                "inFloatCapRange": None,
                 "error": "quote_failed",
             }
         quoted.append({**stock, **quote})
@@ -192,7 +186,6 @@ def main() -> None:
         "capturedAt": datetime.now(TIMEZONE).isoformat(timespec="seconds"),
         "source": "东方财富公开行情接口",
         "note": "免费行情快照；主力资金字段未使用，市值单位为亿元。",
-        "floatMarketCapRangeYi": [30, 250],
         "indices": indices,
         "stocks": quoted,
         "unmatched": unmatched,
@@ -210,10 +203,7 @@ def main() -> None:
         encoding="utf-8",
     )
     print(root / "market-data.js")
-    print(
-        f"matched={len(quoted)} unmatched={len(unmatched)} "
-        f"in_range={sum(item.get('inFloatCapRange') is True for item in quoted)}"
-    )
+    print(f"matched={len(quoted)} unmatched={len(unmatched)}")
 
 
 if __name__ == "__main__":

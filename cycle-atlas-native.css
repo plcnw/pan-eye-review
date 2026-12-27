@@ -45,6 +45,10 @@ body.daily-review .atlas-history {
   overflow-x: hidden;
 }
 
+.atlas-view[hidden] {
+  display: none !important;
+}
+
 .atlas-view.is-active {
   display: grid;
 }
@@ -123,14 +127,14 @@ body.daily-review .atlas-history {
 
 .atlas-mode-copy strong {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .atlas-mode-copy small {
   color: currentColor;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.3;
   opacity: 0.78;
   white-space: nowrap;
@@ -168,7 +172,7 @@ body.daily-review .atlas-history {
 
 .atlas-metric > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -178,7 +182,7 @@ body.daily-review .atlas-history {
   align-self: center;
   color: var(--paper-ink);
   font-family: Georgia, var(--serif);
-  font-size: 34px;
+  font-size: 29px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -188,7 +192,7 @@ body.daily-review .atlas-history {
   min-width: 0;
   overflow: hidden;
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -199,7 +203,7 @@ body.daily-review .atlas-history {
 
 .atlas-metric.is-accent > strong {
   color: var(--red);
-  font-size: clamp(20px, 2.1vw, 30px);
+  font-size: clamp(18px, 1.9vw, 26px);
 }
 
 .atlas-history {
@@ -261,13 +265,13 @@ body.daily-review .atlas-history {
 .atlas-advanced-filters > summary strong {
   color: var(--red);
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .atlas-advanced-filters > summary small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-advanced-filters > summary b {
@@ -275,7 +279,7 @@ body.daily-review .atlas-history {
   border: 1px solid rgba(82, 65, 46, 0.15);
   border-radius: 999px;
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -289,7 +293,7 @@ body.daily-review .atlas-history {
 
 .atlas-advanced-filters[open] > summary b::after {
   content: "收起";
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-advanced-filters .atlas-control-body {
@@ -321,7 +325,7 @@ body.daily-review .atlas-history {
   min-width: 47px;
   color: var(--red);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -341,7 +345,7 @@ body.daily-review .atlas-history {
   border-radius: 999px;
   background: rgba(247, 241, 231, 0.58);
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
   white-space: nowrap;
   transition: 160ms ease;
@@ -377,7 +381,7 @@ body.daily-review .atlas-history {
   background: rgba(255, 253, 248, 0.88);
   color: var(--paper-ink);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   outline: none;
 }
 
@@ -418,7 +422,7 @@ body.daily-review .atlas-history {
   border-radius: 999px;
   background: rgba(170, 67, 41, 0.055);
   color: var(--red);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -444,7 +448,7 @@ body.daily-review .atlas-history {
 
 .atlas-view .quarter-hint {
   color: #94897e;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-view .zoom-range {
@@ -456,7 +460,7 @@ body.daily-review .atlas-history {
   min-width: 26px;
   color: var(--red);
   font-family: Georgia, serif;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .atlas-view .atlas-check,
@@ -465,7 +469,7 @@ body.daily-review .atlas-history {
   align-items: center;
   gap: 5px;
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-view .atlas-check input,
@@ -501,7 +505,7 @@ body.daily-review .atlas-history {
 
 .atlas-entry-panel .entry-tip {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -519,7 +523,7 @@ body.daily-review .atlas-history {
 
 .atlas-entry-panel .entry-field label {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-entry-panel .entry-field input {
@@ -535,7 +539,7 @@ body.daily-review .atlas-history {
   border-radius: 999px;
   background: var(--red);
   color: #fffaf0;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -543,7 +547,7 @@ body.daily-review .atlas-history {
   min-height: 0;
   margin-top: 8px;
   color: var(--mint);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .entry-message.error {
@@ -566,7 +570,7 @@ body.daily-review .atlas-history {
   border-radius: 999px;
   background: rgba(247, 241, 231, 0.65);
   color: var(--muted-strong);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-view .chip-action,
@@ -574,7 +578,7 @@ body.daily-review .atlas-history {
   border: 0;
   background: transparent;
   color: var(--red);
-  font-size: 8px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -595,7 +599,7 @@ body.daily-review .atlas-history {
   gap: 8px 15px;
   margin-top: 15px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-legend > span {
@@ -650,7 +654,7 @@ body.daily-review .atlas-history {
   border-radius: 10px;
   background: rgba(255, 253, 248, 0.9);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   text-align: center;
 }
@@ -667,7 +671,7 @@ body.daily-review .atlas-history {
   background: rgba(255, 253, 248, 0.97);
   box-shadow: 0 16px 42px rgba(61, 45, 28, 0.19);
   color: var(--paper-ink);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
   opacity: 0;
   pointer-events: none;
@@ -684,7 +688,7 @@ body.daily-review .atlas-history {
   margin-bottom: 4px;
   color: var(--red);
   font-family: Georgia, serif;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -697,7 +701,7 @@ body.daily-review .atlas-history {
 }
 
 .atlas-tooltip .text-xs {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .atlas-tooltip .space-y-1 > div + div {
@@ -740,7 +744,7 @@ body.daily-review .atlas-history {
 .atlas-table-panel summary b {
   color: var(--red);
   font-family: Georgia, serif;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
   font-weight: 500;
 }
@@ -753,7 +757,7 @@ body.daily-review .atlas-history {
 
 .atlas-table-panel summary small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atlas-table-scroll {
@@ -767,7 +771,7 @@ body.daily-review .atlas-history {
   width: 100%;
   min-width: 1020px;
   border-collapse: collapse;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 #data-table th {
@@ -775,7 +779,7 @@ body.daily-review .atlas-history {
   border-bottom: 1px solid var(--line);
   background: rgba(247, 241, 231, 0.68);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-align: left;
@@ -821,7 +825,7 @@ body.daily-review .atlas-history {
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 400;
 }
 
@@ -847,7 +851,7 @@ body.daily-review .atlas-history {
   border: 1px solid rgba(187, 123, 43, 0.28);
   border-radius: 999px;
   color: var(--warning);
-  font-size: 7px;
+  font-size: 11px;
   vertical-align: 2px;
 }
 
@@ -860,7 +864,7 @@ body.daily-review .atlas-history {
   border-radius: 999px;
   background: rgba(82, 65, 46, 0.045);
   color: var(--muted-strong);
-  font-size: 8px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -887,7 +891,7 @@ body.daily-review .atlas-history {
   border: 0;
   background: transparent;
   color: var(--red);
-  font-size: 8px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -937,7 +941,7 @@ body.daily-review .atlas-history {
 .atlas-daily-head-actions .entry-tip {
   max-width: 480px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.55;
   text-align: right;
 }
@@ -978,7 +982,7 @@ body.daily-review .atlas-history {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
   text-align: center;
 }
@@ -1006,7 +1010,7 @@ body.daily-review .atlas-history {
   min-height: 18px;
   margin-top: 10px;
   color: var(--mint);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -1041,7 +1045,7 @@ body.daily-review .atlas-history {
 
 .daily-region-btn > span:first-child {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .daily-region-count {
@@ -1051,7 +1055,7 @@ body.daily-review .atlas-history {
   background: rgba(82, 65, 46, 0.08);
   color: var(--red);
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-align: center;
 }
@@ -1099,7 +1103,7 @@ body.daily-review .atlas-history {
   width: 100%;
   min-width: 580px;
   border-collapse: collapse;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .daily-stock-table th {
@@ -1107,7 +1111,7 @@ body.daily-review .atlas-history {
   border-bottom: 1px solid var(--line);
   background: rgba(247, 241, 231, 0.68);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   text-align: left;
 }
 
@@ -1162,7 +1166,7 @@ body.daily-review .atlas-history {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -1264,7 +1268,7 @@ body.daily-review .atlas-history {
   border-radius: 0;
   background: transparent;
   color: var(--muted-strong);
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
 }
@@ -1319,7 +1323,7 @@ body.daily-review .atlas-history {
 .atlas-tag-topbar > span {
   color: var(--muted);
   font-family: Georgia, serif;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.15em;
 }
@@ -1331,7 +1335,7 @@ body.daily-review .atlas-history {
 .atlas-tag-title {
   margin: 9px 0 7px;
   font-family: var(--serif);
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: clamp(22px, 3.2vw, 32px);
   letter-spacing: -0.04em;
 }
 
@@ -1344,7 +1348,7 @@ body.daily-review .atlas-history {
 .atlas-tag-summary {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .atlas-tag-section {
@@ -1373,7 +1377,7 @@ body.daily-review .atlas-history {
 .atlas-tag-section > header span {
   color: var(--red);
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -1406,13 +1410,13 @@ body.daily-review .atlas-history {
 
 .tag-result-meta {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .tag-result-empty {
   padding: 15px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* ── 响应式 ─────────────────────────────────────────────── */
@@ -1476,7 +1480,7 @@ body.daily-review .atlas-history {
   }
 
   .atlas-metric > strong {
-    font-size: 28px;
+    font-size: 26px;
   }
 
   .atlas-metric.is-accent > strong {
