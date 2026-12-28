@@ -18,10 +18,15 @@ on:
         default: ""
         type: string
   schedule:
-    # 17:35 and 18:20 Asia/Shanghai, Monday to Friday.
-    # Cloudflare is the 17:05 primary trigger; these are delayed backups.
+    # GitHub cron uses UTC and can be delayed by several hours. Keep multiple
+    # staggered backups; refresh-guard skips a run when the date already exists.
     - cron: "35 9 * * 1-5"
     - cron: "20 10 * * 1-5"
+    - cron: "35 12 * * 1-5"
+    - cron: "20 14 * * 1-5"
+    - cron: "35 16 * * 1-5"
+    - cron: "20 18 * * *"
+    - cron: "35 20 * * *"
 
 permissions:
   contents: write
@@ -69,12 +74,19 @@ jobs:
         run: |
           TRIAL_DATE="${{ inputs.review_date }}"
           if [ -z "$TRIAL_DATE" ]; then
-            if [ "${{ github.event_name }}" = "schedule" ]; then
-              # Scheduled runs can start hours late. The UTC date remains stable
-              # even when Beijing time has already crossed midnight.
-              TRIAL_DATE=$(date -u +%F)
-            else
-              TRIAL_DATE=$(TZ=Asia/Shanghai date +%F)
+            # The review is normally published after 17:00 Asia/Shanghai.
+            # Before then (including delayed overnight runs), target the most
+            # recent completed weekday.
+            TRIAL_DATE=$(TZ=Asia/Shanghai date +%F)
+            CURRENT_HOUR=$(TZ=Asia/Shanghai date +%H)
+            if [ "$CURRENT_HOUR" -lt 17 ]; then
+              TRIAL_DATE=$(TZ=Asia/Shanghai date -d "$TRIAL_DATE -1 day" +%F)
+            fi
+            DOW=$(TZ=Asia/Shanghai date -d "$TRIAL_DATE" +%u)
+            if [ "$DOW" -eq 6 ]; then
+              TRIAL_DATE=$(TZ=Asia/Shanghai date -d "$TRIAL_DATE -1 day" +%F)
+            elif [ "$DOW" -eq 7 ]; then
+              TRIAL_DATE=$(TZ=Asia/Shanghai date -d "$TRIAL_DATE -2 days" +%F)
             fi
           fi
           echo "date=$TRIAL_DATE" >> "$GITHUB_OUTPUT"
