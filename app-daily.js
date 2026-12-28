@@ -487,6 +487,7 @@ function switchView(viewName) {
   );
   document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
   document.body.classList.toggle("is-screen-view", viewName === "screen");
+  document.body.classList.toggle("is-pools-view", viewName === "pools");
   updateIndexCoverage(viewName);
   if (atlasMode) {
     lastAtlasState = { mode: atlasMode };
@@ -499,7 +500,7 @@ function switchView(viewName) {
     setText("#publishedAt", `${window.POOL_MODEL_DATA?.generatedFrom?.reviewDays || 0} 个复盘日`);
     setText("#syncTitle", "股票池独立保存");
     setText("#sidebarPublishedAt", "支持本机与线上加密同步");
-    setText("#reviewSummary", "维护自己的观察池，录入模型选股，并查看基于历史卡位结果生成的透明倾向。");
+    setText("#reviewSummary", "");
     window.PanEyeStockPools?.onShow?.();
   } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");
@@ -903,41 +904,26 @@ const STRONG_WEAK_PRESENTATION = {
     label: "弱势",
     tone: "weak",
     summary: "弱转弱的三项条件全部成立，大回撤风险升高，进入仓位防守。"
+  },
+  unknown: {
+    label: "待核验",
+    tone: "unknown",
+    summary: "关键样本缺失或覆盖率不足，暂不生成强弱与仓位结论。"
   }
 };
 
 function strongWeakPositionAdvice(row) {
   const status = row?.status || "leaning-weak";
-  if (status === "weak") {
-    return {
-      eyebrow: "弱势纪律",
-      headline: "总仓 ≤ 5成",
-      detail: "三项弱势条件全部确认。总仓不超过 5 成，单票单仓控制在 1–2 成，只做高确定性机会。",
-      tone: "weak"
-    };
+  if (status === "unknown") {
+    return { headline: "暂缓仓位判断", tone: "unknown" };
   }
-  if (status === "leaning-weak") {
-    return {
-      eyebrow: "防守预案",
-      headline: "总仓 ≤ 5成",
-      detail: "已触发 2/3 项弱势预警，先按弱势纪律防守；总仓不超过 5 成，单票单仓 1–2 成。",
-      tone: "leaning-weak"
-    };
+  if (status === "weak" || status === "leaning-weak") {
+    return { headline: "总仓 ≤ 5成", tone: status };
   }
   if (status === "strong") {
-    return {
-      eyebrow: "强势环境",
-      headline: "模式内执行",
-      detail: "未触发弱势预警，不套用弱势减仓条件；单票单仓仍以 1–2 成为纪律，不因强势而集中。",
-      tone: "strong"
-    };
+    return { headline: "模式内执行", tone: "strong" };
   }
-  return {
-    eyebrow: "未确认弱势",
-    headline: "不启用 5成上限",
-    detail: "仅 1/3 项弱势预警，当前不自动把总仓压到 5 成；单票单仓保持 1–2 成，其余仓位等强信号确认。",
-    tone: "leaning-strong"
-  };
+  return { headline: "不启用 5成上限", tone: "leaning-strong" };
 }
 
 function strongWeakPercent(value, digits = 2) {
@@ -946,106 +932,75 @@ function strongWeakPercent(value, digits = 2) {
   return `${number > 0 ? "+" : ""}${number.toFixed(digits)}%`;
 }
 
-function strongWeakChartSvg(history) {
-  const rows = (history || []).filter(
-    (row) =>
-      row.yesterdayLimitUpPerformance?.value != null &&
-      row.yesterdayBrokenPerformance?.value != null &&
-      row.limitUpBrokenRatio != null
-  );
-  if (!rows.length) {
-    return '<div class="strong-weak-chart-empty">暂无连续交易日样本</div>';
+const STRONG_WEAK_AMPLITUDE = 2;
+
+function strongWeakAlert(row, rows, index) {
+  const current = row?.yesterdayLimitUpPerformance?.value;
+  const previous = rows[index - 1]?.yesterdayLimitUpPerformance?.value;
+  if (current == null || previous == null) return null;
+  const delta = Number(current) - Number(previous);
+  if (!Number.isFinite(delta)) return null;
+  if (delta <= -STRONG_WEAK_AMPLITUDE) {
+    return {
+      label: "冰点机会",
+      tone: "ice",
+      detail: `涨停股次日 ${strongWeakPercent(current)}，较前一日 ${strongWeakPercent(delta)}`
+    };
   }
-  const width = 920;
-  const height = 306;
-  const left = 48;
-  const right = 18;
-  const top = 29;
-  const upperBottom = 179;
-  const barTop = 218;
-  const barBottom = 273;
-  const plotWidth = width - left - right;
-  const upperHeight = upperBottom - top;
-  const barHeight = barBottom - barTop;
-  const values = rows.flatMap((row) => [
-    row.yesterdayLimitUpPerformance.value,
-    row.yesterdayBrokenPerformance.value,
-    row.rollingLimitUpPerformance
-  ]).filter((value) => value != null);
-  const domainMax = Math.max(4, Math.ceil(Math.max(...values.map((value) => Math.abs(value)), 2) + 0.8));
-  const y = (value) => top + ((domainMax - value) / (domainMax * 2)) * upperHeight;
-  const x = (index) => left + (rows.length === 1 ? plotWidth / 2 : (index / (rows.length - 1)) * plotWidth);
-  const maxRatio = Math.max(4, Math.ceil(Math.max(...rows.map((row) => row.limitUpBrokenRatio), 2)));
-  const ratioY = (value) => barBottom - (value / maxRatio) * barHeight;
-  const statusColor = {
-    strong: "#2f7466",
-    "leaning-strong": "#52768d",
-    "leaning-weak": "#a66e25",
-    weak: "#aa4329"
+  if (delta >= STRONG_WEAK_AMPLITUDE) {
+    return {
+      label: "高潮兑现预警",
+      tone: "peak",
+      detail: `涨停股次日 ${strongWeakPercent(current)}，较前一日 ${strongWeakPercent(delta)}`
+    };
+  }
+  return null;
+}
+
+function strongWeakHistoryTable(history) {
+  const rows = (history || []).filter((row) => row?.date);
+  if (!rows.length) return '<div class="strong-weak-chart-empty">暂无连续交易日样本</div>';
+  const todayIndex = rows.length - 1;
+  const cell = (content, index, extra = "") =>
+    `<td class="${index === todayIndex ? "is-today " : ""}${extra}">${content}</td>`;
+  const percentCell = (value, index) => {
+    if (value == null) return cell("—", index, "is-empty");
+    const number = Number(value);
+    const tone = number > 0 ? "is-positive" : number < 0 ? "is-negative" : "is-flat";
+    return cell(escapeHtml(strongWeakPercent(number)), index, tone);
   };
-  const ticks = [];
-  for (let value = -domainMax; value <= domainMax; value += 2) ticks.push(value);
-  const grid = ticks.map((tick) => `
-    <line x1="${left}" y1="${y(tick)}" x2="${width - right}" y2="${y(tick)}" class="sw-grid-line"></line>
-    <text x="${left - 9}" y="${y(tick) + 3}" text-anchor="end" class="sw-axis-text">${tick > 0 ? "+" : ""}${tick}%</text>
-  `).join("");
-  const pathFor = (getter) => {
-    let started = false;
-    return rows.map((row, index) => {
-      const value = getter(row);
-      if (value == null || !Number.isFinite(Number(value))) return "";
-      const command = started ? "L" : "M";
-      started = true;
-      return `${command} ${x(index).toFixed(1)} ${y(value).toFixed(1)}`;
-    }).filter(Boolean).join(" ");
+  const ratioCell = (value, index) => {
+    if (value == null) return cell("—", index, "is-empty");
+    return cell(`${Number(value).toFixed(2)}倍`, index, "is-ratio");
   };
-  const limitUpPath = pathFor((row) => row.yesterdayLimitUpPerformance.value);
-  const rollingPath = pathFor((row) => row.rollingLimitUpPerformance);
-  const brokenPath = pathFor((row) => row.yesterdayBrokenPerformance.value);
-  const dots = rows.map((row, index) => `
-    <circle cx="${x(index)}" cy="${y(row.yesterdayLimitUpPerformance.value)}" r="2.7" class="sw-dot is-limit-up"></circle>
-    <circle cx="${x(index)}" cy="${y(row.yesterdayBrokenPerformance.value)}" r="2.4" class="sw-dot is-broken"></circle>
-  `).join("");
-  const statusBand = rows.map((row, index) => {
-    const segmentWidth = plotWidth / rows.length;
-    return `<rect x="${(left + index * segmentWidth + 1.5).toFixed(1)}" y="9" width="${Math.max(2, segmentWidth - 3).toFixed(1)}" height="4" rx="2" fill="${statusColor[row.status] || "#766f66"}"></rect>`;
+  const dateCells = rows.map((row, index) =>
+    `<th class="${index === todayIndex ? "is-today" : ""}">${escapeHtml(row.date.slice(5).replace("-", "."))}</th>`
+  ).join("");
+  const alertCells = rows.map((row, index) => {
+    const alert = strongWeakAlert(row, rows, index);
+    return cell(
+      alert
+        ? `<span class="sw-alert is-${alert.tone}" title="${escapeHtml(alert.detail)}">${escapeHtml(alert.label)}</span>`
+        : "—",
+      index,
+      alert ? "is-alert" : "is-empty"
+    );
   }).join("");
-  const bars = rows.map((row, index) => {
-    const barWidth = Math.max(7, Math.min(18, (plotWidth / rows.length) * 0.46));
-    const topY = ratioY(row.limitUpBrokenRatio);
-    const risky = row.checks?.limitUpBrokenRatio;
-    return `<rect x="${(x(index) - barWidth / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(1, barBottom - topY).toFixed(1)}" rx="2.5" class="sw-ratio-bar${risky ? " is-risk" : ""}"></rect>`;
-  }).join("");
-  const labels = rows.map((row, index) => {
-    const show =
-      index === 0 ||
-      index === rows.length - 1 ||
-      index % Math.max(1, Math.ceil(rows.length / 6)) === 0;
-    return show
-      ? `<text x="${x(index)}" y="296" text-anchor="middle" class="sw-axis-text">${escapeHtml(row.date.slice(5).replace("-", "."))}</text>`
-      : "";
-  }).join("");
-  const currentX = x(rows.length - 1);
   return `
-    <svg class="strong-weak-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="近 ${rows.length} 个交易日强弱势指标图">
-      ${statusBand}
-      ${grid}
-      <line x1="${left}" y1="${y(2)}" x2="${width - right}" y2="${y(2)}" class="sw-threshold-line is-limit"></line>
-      <text x="${left + 5}" y="${y(2) - 5}" class="sw-threshold-label">涨停表现防守线 +2%</text>
-      <line x1="${left}" y1="${y(-1.5)}" x2="${width - right}" y2="${y(-1.5)}" class="sw-threshold-line is-broken"></line>
-      <text x="${left + 5}" y="${y(-1.5) + 13}" class="sw-threshold-label">炸板跌幅防守线 -1.5%</text>
-      <line x1="${currentX}" y1="${top}" x2="${currentX}" y2="${barBottom}" class="sw-current-line"></line>
-      <path d="${limitUpPath}" class="sw-line is-limit-up"></path>
-      <path d="${rollingPath}" class="sw-line is-rolling"></path>
-      <path d="${brokenPath}" class="sw-line is-broken"></path>
-      ${dots}
-      <line x1="${left}" y1="${barBottom}" x2="${width - right}" y2="${barBottom}" class="sw-baseline"></line>
-      ${bars}
-      <line x1="${left}" y1="${ratioY(2)}" x2="${width - right}" y2="${ratioY(2)}" class="sw-threshold-line is-ratio"></line>
-      <text x="${width - right}" y="${ratioY(2) - 5}" text-anchor="end" class="sw-threshold-label">涨停 / 炸板 ≤ 2×</text>
-      <text x="${left}" y="${barTop - 8}" class="sw-panel-label">涨停 / 炸板倍数</text>
-      ${labels}
-    </svg>
+    <div class="strong-weak-table-wrap">
+      <table class="strong-weak-table">
+        <thead>
+          <tr><th class="sw-row-head">日期</th>${dateCells}</tr>
+        </thead>
+        <tbody>
+          <tr><th>涨停股次日</th>${rows.map((row, index) => percentCell(row.yesterdayLimitUpPerformance?.value, index)).join("")}</tr>
+          <tr><th>近5日均值</th>${rows.map((row, index) => percentCell(row.rollingLimitUpPerformance, index)).join("")}</tr>
+          <tr><th>炸板股次日</th>${rows.map((row, index) => percentCell(row.yesterdayBrokenPerformance?.value, index)).join("")}</tr>
+          <tr><th>涨停/炸板比</th>${rows.map((row, index) => ratioCell(row.limitUpBrokenRatio, index)).join("")}</tr>
+          <tr><th>提示</th>${alertCells}</tr>
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
@@ -1062,52 +1017,53 @@ function renderStrongWeakPanel() {
   const advice = strongWeakPositionAdvice(current);
   const limit = current.yesterdayLimitUpPerformance || {};
   const broken = current.yesterdayBrokenPerformance || {};
-  const ratioText = current.limitUpBrokenRatio == null ? "—" : `${Number(current.limitUpBrokenRatio).toFixed(2)}×`;
+  const ratioText = current.limitUpBrokenRatio == null ? "—" : `${Number(current.limitUpBrokenRatio).toFixed(2)}倍`;
   const checks = [
     {
       key: "limit-trend",
       index: "01",
-      label: "涨停表现",
+      label: "昨天涨停股今天表现",
+      ready: current.dataQuality?.rollingReady ?? current.rollingLimitUpPerformance != null,
       met: current.checks?.limitUpTrend,
       value: strongWeakPercent(current.rollingLimitUpPerformance),
-      suffix: "近 5 日均值",
+      suffix: "近5日平均",
       detail: `今日 ${strongWeakPercent(limit.value)} · 阈值 ≤ +2.00%`
     },
     {
       key: "limit-broken-ratio",
       index: "02",
-      label: "涨停 / 炸板",
+      label: "涨停和炸板数量",
+      ready: current.dataQuality?.ratioReady ?? current.limitUpBrokenRatio != null,
       met: current.checks?.limitUpBrokenRatio,
       value: ratioText,
-      suffix: `${current.limitUpCount} 只 / ${current.brokenCount} 只`,
-      detail: "阈值 ≤ 2.00×"
+      suffix: `涨停${current.limitUpCount}只 / 炸板${current.brokenCount}只`,
+      detail: "阈值 ≤ 2.00倍"
     },
     {
       key: "broken-performance",
       index: "03",
-      label: "昨日炸板表现",
+      label: "昨天炸板股今天表现",
+      ready: current.dataQuality?.brokenReady ?? broken.value != null,
       met: current.checks?.brokenPerformance,
       value: strongWeakPercent(broken.value),
-      suffix: "今日等权",
+      suffix: "今天平均",
       detail: "阈值 ≤ -1.50%"
     }
   ];
   const checksHtml = checks.map((check) => `
-    <article class="strong-weak-check ${check.met ? "is-risk" : "is-safe"}" data-strong-weak-check="${check.key}">
+    <article class="strong-weak-check ${check.ready ? (check.met ? "is-risk" : "is-safe") : "is-unknown"}" data-strong-weak-check="${check.key}" title="${escapeHtml(check.detail)}">
       <header>
         <span><i>${check.index}</i>${escapeHtml(check.label)}</span>
-        <em>${check.met ? "触发预警" : "正常"}</em>
+        <em>${check.ready ? (check.met ? "触发预警" : "正常") : "待核验"}</em>
       </header>
       <strong>${escapeHtml(check.value)}<small>${escapeHtml(check.suffix)}</small></strong>
-      <p>${escapeHtml(check.detail)}</p>
     </article>
   `).join("");
-  const note = strongWeakSnapshot.methodology?.notes?.[1] || "“涨停表现长期维持两个点以内”以近 5 个交易日均值作为可验证口径。";
   panel.innerHTML = `
     <header class="strong-weak-header">
       <div>
         <span class="eyebrow">MARKET TEMPERATURE</span>
-        <h3>强弱势统计与当日仓位</h3>
+        <h3>强弱态势与仓位</h3>
       </div>
       <div class="strong-weak-header-meta">
         <span class="strong-weak-asof">截至 ${escapeHtml(strongWeakSnapshot.asOf.replaceAll("-", "."))} 收盘</span>
@@ -1116,31 +1072,28 @@ function renderStrongWeakPanel() {
     </header>
     <div class="strong-weak-overview">
       <article class="strong-weak-position is-${advice.tone}">
-        <span>${escapeHtml(advice.eyebrow)}</span>
+        <span>当日仓位</span>
         <strong>${escapeHtml(advice.headline)}</strong>
-        <p>${escapeHtml(advice.detail)}</p>
-        <footer><b>单票单仓</b><em>1–2 成</em></footer>
+        <footer>${
+          status.tone === "unknown"
+            ? "<b>数据状态</b><em>待核验</em>"
+            : "<b>单票单仓</b><em>1–2 成</em>"
+        }</footer>
       </article>
       <div class="strong-weak-checks">${checksHtml}</div>
     </div>
     <div class="strong-weak-chart-card">
       <header>
         <div>
-          <strong>近 ${strongWeakSnapshot.history?.length || 0} 个交易日统计</strong>
-          <span>${escapeHtml(status.summary)}</span>
+          <strong>近 ${strongWeakSnapshot.history?.length || 0} 个交易日明细</strong>
         </div>
         <div class="strong-weak-legend" aria-label="图例">
-          <span><i class="is-status"></i>强弱状态带</span>
-          <span><i class="is-limit-up"></i>昨日涨停日表现</span>
-          <span><i class="is-rolling"></i>5 日均值</span>
-          <span><i class="is-broken"></i>昨日炸板日表现</span>
-          <span><i class="is-ratio"></i>涨停 / 炸板倍数</span>
+          <span><i class="is-ice"></i>冰点机会</span>
+          <span><i class="is-peak"></i>高潮兑现预警</span>
         </div>
       </header>
-      <div class="strong-weak-chart-scroll">${strongWeakChartSvg(strongWeakSnapshot.history)}</div>
-      <p class="strong-weak-footnote">
-        ${escapeHtml(note)} 昨日涨停样本 ${Number(limit.sampleCount || 0)} 只，昨日炸板样本 ${Number(broken.sampleCount || 0)} 只；数据源为${escapeHtml(strongWeakSnapshot.source || "公开行情")}。
-      </p>
+      ${strongWeakHistoryTable(strongWeakSnapshot.history)}
+      <p class="strong-weak-footnote">提示：涨停股次日较前日跌≥2% 记冰点机会，涨≥2% 记高潮兑现预警。</p>
     </div>
   `;
 }

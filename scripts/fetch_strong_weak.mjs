@@ -23,11 +23,13 @@ const asOf =
   JSON.parse(
     readFileSync(resolve(root, "data/screen", latestScreenFile()), "utf8")
   ).date;
-const sessions = Number(args.get("sessions") || 20);
+const sessions = Number(args.get("sessions") || 15);
 const rollingSessions = Number(args.get("rolling") || 5);
 const limitUpThreshold = Number(args.get("limit-up-threshold") || 2);
 const ratioThreshold = Number(args.get("ratio-threshold") || 2);
 const brokenThreshold = Number(args.get("broken-threshold") || -1.5);
+const minimumSampleCoverage = Number(args.get("minimum-sample-coverage") || 0.7);
+const minimumSamples = Number(args.get("minimum-samples") || 5);
 
 function latestScreenFile() {
   const directory = resolve(root, "data/screen");
@@ -354,10 +356,15 @@ function averagePerformance(cohort, date) {
       missing += 1;
     }
   }
+  const totalCount = samples.length + missing;
+  const coverage = totalCount > 0 ? samples.length / totalCount : 0;
   return {
-    value: round(average(samples.map((sample) => sample.changePercent))),
+    value: samples.length ? round(average(samples.map((sample) => sample.changePercent))) : null,
     sampleCount: samples.length,
     missingCount: missing,
+    expectedCount: totalCount,
+    coverage: round(coverage, 3),
+    ready: samples.length >= minimumSamples && coverage >= minimumSampleCoverage,
     upCount: samples.filter((sample) => sample.changePercent > 0).length,
     flatCount: samples.filter((sample) => sample.changePercent === 0).length,
     downCount: samples.filter((sample) => sample.changePercent < 0).length
@@ -381,6 +388,11 @@ const fetchedRows = missingDates.map((date) => {
     limitUpCount,
     brokenCount,
     limitUpBrokenRatio: round(ratio),
+    dataQuality: {
+      limitUpReady: yesterdayLimitUpPerformance.ready,
+      ratioReady: limitUpCount + brokenCount >= minimumSamples,
+      brokenReady: yesterdayBrokenPerformance.ready
+    },
     rollingLimitUpPerformance: null,
     checks: null,
     riskCount: null,
@@ -393,33 +405,70 @@ const history = evaluationDates
   .filter(Boolean);
 
 for (let index = 0; index < history.length; index += 1) {
+  const row = history[index];
+  for (const metric of [
+    row.yesterdayLimitUpPerformance,
+    row.yesterdayBrokenPerformance
+  ]) {
+    if (!metric || typeof metric.ready === "boolean") continue;
+    const sampleCount = Number(metric.sampleCount || 0);
+    const missingCount = Number(metric.missingCount || 0);
+    const expectedCount = sampleCount + missingCount;
+    metric.expectedCount = expectedCount;
+    metric.coverage = expectedCount > 0 ? round(sampleCount / expectedCount, 3) : 0;
+    metric.ready =
+      sampleCount >= minimumSamples && metric.coverage >= minimumSampleCoverage;
+  }
+  row.dataQuality = {
+    ...(row.dataQuality || {}),
+    limitUpReady: Boolean(row.yesterdayLimitUpPerformance?.ready),
+    ratioReady:
+      typeof row.dataQuality?.ratioReady === "boolean"
+        ? row.dataQuality.ratioReady
+        : Number(row.limitUpCount || 0) + Number(row.brokenCount || 0) >= minimumSamples,
+    brokenReady: Boolean(row.yesterdayBrokenPerformance?.ready)
+  };
   const rollingWindow = history.slice(
     Math.max(0, index - rollingSessions + 1),
     index + 1
   );
+  const rollingReady =
+    rollingWindow.length === rollingSessions &&
+    rollingWindow.every((item) => item.yesterdayLimitUpPerformance?.ready);
   const rollingValue =
-    rollingWindow.length === rollingSessions
+    rollingReady
       ? round(
           average(
             rollingWindow.map((item) => item.yesterdayLimitUpPerformance.value)
           )
         )
       : null;
-  const row = history[index];
   const checks = {
     limitUpTrend:
-      rollingValue != null && rollingValue <= limitUpThreshold,
+      rollingReady && rollingValue != null && rollingValue <= limitUpThreshold,
     limitUpBrokenRatio:
-      row.limitUpBrokenRatio != null && row.limitUpBrokenRatio <= ratioThreshold,
+      row.dataQuality?.ratioReady &&
+      row.limitUpBrokenRatio != null &&
+      row.limitUpBrokenRatio <= ratioThreshold,
     brokenPerformance:
+      row.dataQuality?.brokenReady &&
       row.yesterdayBrokenPerformance.value != null &&
       row.yesterdayBrokenPerformance.value <= brokenThreshold
   };
   const riskCount = Object.values(checks).filter(Boolean).length;
+  const dataReady =
+    rollingReady &&
+    row.dataQuality?.ratioReady &&
+    row.dataQuality?.brokenReady;
   row.rollingLimitUpPerformance = rollingValue;
+  row.dataQuality = {
+    ...(row.dataQuality || {}),
+    rollingReady,
+    ready: Boolean(dataReady)
+  };
   row.checks = checks;
   row.riskCount = riskCount;
-  row.status = classify(riskCount);
+  row.status = dataReady ? classify(riskCount) : "unknown";
 }
 
 const generatedAt = new Date().toISOString();
@@ -432,6 +481,8 @@ const output = {
     sessions,
     rollingSessions,
     equalWeight: true,
+    minimumSampleCoverage,
+    minimumSamples,
     limitUpPool: "东方财富涨停池（不含 ST）",
     brokenPool: "东方财富炸板池（不含 ST）",
     thresholds: {
@@ -441,6 +492,7 @@ const output = {
     },
     notes: [
       "昨日涨停表现、昨日炸板表现均按对应池内个股当日等权涨跌幅计算。",
+      `单项样本至少 ${minimumSamples} 只且覆盖率不低于 ${Math.round(minimumSampleCoverage * 100)}%；关键指标缺失时结论为“待核验”。`,
       `“涨停表现长期维持两个点以内”暂以近 ${rollingSessions} 个交易日均值作为可验证口径。`,
       "当日涨停数、当日炸板数采用同一数据源的非 ST 口径。"
     ]

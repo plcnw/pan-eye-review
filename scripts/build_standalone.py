@@ -55,6 +55,7 @@ opportunities_js = (root / "opportunities.js").read_text(encoding="utf-8")
 cycle_atlas_engine_js = (root / "cycle-atlas-engine.js").read_text(encoding="utf-8")
 stock_hub_js = (root / "stock-hub.js").read_text(encoding="utf-8")
 pool_model_data_js = (root / "pool-model-data.js").read_text(encoding="utf-8")
+stock_pools_data_js = (root / "stock-pools-data.js").read_text(encoding="utf-8")
 stock_pools_js = (root / "stock-pools.js").read_text(encoding="utf-8")
 
 html = html.replace(
@@ -87,6 +88,7 @@ html = html.replace(
     '  <script src="opportunities.js"></script>\n'
     '  <script src="cycle-atlas-engine.js"></script>\n'
     '  <script src="pool-model-data.js"></script>\n'
+    '  <script src="stock-pools-data.js"></script>\n'
     '  <script src="stock-pools.js"></script>\n'
     '  <script src="stock-hub.js"></script>\n',
     f"  <script>\n{review_data}\n  </script>\n"
@@ -101,6 +103,7 @@ html = html.replace(
     f"  <script>\n{opportunities_js}\n  </script>\n"
     f"  <script>\n{cycle_atlas_engine_js}\n  </script>\n"
     f"  <script>\n{pool_model_data_js}\n  </script>\n"
+    f"  <script>\n{stock_pools_data_js}\n  </script>\n"
     f"  <script>\n{stock_pools_js}\n  </script>\n"
     f"  <script>\n{stock_hub_js}\n  </script>\n",
 )

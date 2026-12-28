@@ -7943,27 +7943,27 @@ textarea::placeholder {
 /* ── 强弱势统计与当日仓位 ───────────────────────────────── */
 
 .strong-weak-panel {
-  margin: 0 0 10px;
-  padding: 14px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
   border: 1px solid rgba(82, 65, 46, 0.16);
-  border-radius: 14px;
+  border-radius: 12px;
   background:
     linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(246, 239, 228, 0.8));
-  box-shadow: 0 12px 32px rgba(61, 45, 28, 0.055);
+  box-shadow: 0 8px 22px rgba(61, 45, 28, 0.045);
 }
 
 .strong-weak-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 11px;
+  gap: 12px;
+  margin-bottom: 7px;
 }
 
 .strong-weak-header .eyebrow {
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   color: var(--red);
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 0.12em;
 }
 
@@ -7971,7 +7971,7 @@ textarea::placeholder {
   margin: 0;
   color: var(--paper-ink);
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -7986,18 +7986,18 @@ textarea::placeholder {
 
 .strong-weak-asof {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   white-space: nowrap;
 }
 
 .strong-weak-verdict {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  padding: 0 10px;
+  min-height: 24px;
+  padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -8035,10 +8035,16 @@ textarea::placeholder {
   background: rgba(170, 67, 41, 0.11);
 }
 
+.strong-weak-verdict.is-unknown {
+  color: #695f55;
+  border-color: rgba(82, 65, 46, 0.22);
+  background: rgba(82, 65, 46, 0.08);
+}
+
 .strong-weak-overview {
   display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.8fr);
-  gap: 9px;
+  grid-template-columns: minmax(150px, 0.55fr) minmax(0, 2fr);
+  gap: 7px;
   align-items: stretch;
 }
 
@@ -8047,10 +8053,10 @@ textarea::placeholder {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 12px 14px 11px;
+  padding: 8px 10px 7px;
   border: 1px solid rgba(82, 65, 46, 0.13);
   border-left: 3px solid #52768d;
-  border-radius: 11px;
+  border-radius: 9px;
   background: rgba(255, 253, 248, 0.72);
 }
 
@@ -8068,18 +8074,23 @@ textarea::placeholder {
   background: rgba(170, 67, 41, 0.06);
 }
 
+.strong-weak-position.is-unknown {
+  border-left-color: #766f66;
+  background: rgba(82, 65, 46, 0.055);
+}
+
 .strong-weak-position > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .strong-weak-position > strong {
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--paper-ink);
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.15;
 }
@@ -8090,10 +8101,7 @@ textarea::placeholder {
 }
 
 .strong-weak-position > p {
-  margin: 6px 0 9px;
-  color: var(--muted-strong);
-  font-size: 11px;
-  line-height: 1.55;
+  display: none;
 }
 
 .strong-weak-position > footer {
@@ -8102,20 +8110,20 @@ textarea::placeholder {
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  padding-top: 7px;
+  padding-top: 5px;
   border-top: 1px dashed rgba(82, 65, 46, 0.16);
 }
 
 .strong-weak-position > footer b {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
 }
 
 .strong-weak-position > footer em {
   color: var(--red);
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 13px;
   font-style: normal;
   font-weight: 600;
 }
@@ -8123,14 +8131,14 @@ textarea::placeholder {
 .strong-weak-checks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
 .strong-weak-check {
   min-width: 0;
-  padding: 10px 11px;
+  padding: 8px 9px;
   border: 1px solid rgba(82, 65, 46, 0.13);
-  border-radius: 11px;
+  border-radius: 9px;
   background: rgba(255, 253, 248, 0.68);
 }
 
@@ -8144,25 +8152,25 @@ textarea::placeholder {
 .strong-weak-check header span {
   overflow: hidden;
   color: var(--muted-strong);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .strong-weak-check header span i {
-  margin-right: 5px;
+  margin-right: 4px;
   color: var(--muted);
   font-family: Georgia, serif;
-  font-size: 9px;
+  font-size: 8px;
   font-style: normal;
 }
 
 .strong-weak-check header em {
   flex: 0 0 auto;
-  padding: 2px 6px;
+  padding: 1px 5px;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: 8px;
   font-style: normal;
   font-weight: 700;
 }
@@ -8177,15 +8185,20 @@ textarea::placeholder {
   background: var(--mint-soft);
 }
 
+.strong-weak-check.is-unknown header em {
+  color: #695f55;
+  background: rgba(82, 65, 46, 0.09);
+}
+
 .strong-weak-check > strong {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 8px;
+  margin-top: 5px;
   color: var(--paper-ink);
   font-family: Georgia, var(--serif);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1;
 }
@@ -8198,34 +8211,35 @@ textarea::placeholder {
   color: #275f56;
 }
 
+.strong-weak-check.is-unknown > strong {
+  color: #695f55;
+}
+
 .strong-weak-check > strong small {
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 500;
 }
 
 .strong-weak-check > p {
-  margin: 7px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.4;
+  display: none;
 }
 
 .strong-weak-chart-card {
-  margin-top: 9px;
-  padding: 11px 12px 9px;
+  margin-top: 7px;
+  padding: 9px 10px 7px;
   border: 1px solid rgba(82, 65, 46, 0.13);
-  border-radius: 11px;
+  border-radius: 9px;
   background: rgba(255, 253, 248, 0.58);
 }
 
 .strong-weak-chart-card > header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 4px;
+  gap: 12px;
+  margin-bottom: 2px;
 }
 
 .strong-weak-chart-card > header > div:first-child {
@@ -8236,7 +8250,7 @@ textarea::placeholder {
   display: block;
   color: var(--paper-ink);
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .strong-weak-chart-card > header span {
@@ -8251,8 +8265,7 @@ textarea::placeholder {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px 10px;
-  max-width: 530px;
+  gap: 4px 8px;
 }
 
 .strong-weak-legend span {
@@ -8270,6 +8283,36 @@ textarea::placeholder {
   margin-right: 4px;
   border-radius: 99px;
   background: #766f66;
+}
+
+.strong-weak-legend i.is-risk,
+.strong-weak-legend i.is-safe {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.strong-weak-legend i.is-risk {
+  background: #aa4329;
+}
+
+.strong-weak-legend i.is-safe {
+  background: #2f7466;
+}
+
+.strong-weak-legend i.is-ice,
+.strong-weak-legend i.is-peak {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.strong-weak-legend i.is-ice {
+  background: #3f6278;
+}
+
+.strong-weak-legend i.is-peak {
+  background: #aa4329;
 }
 
 .strong-weak-legend i.is-limit-up {
@@ -8305,6 +8348,108 @@ textarea::placeholder {
   scrollbar-width: thin;
 }
 
+.strong-weak-table-wrap {
+  margin-top: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.strong-weak-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--muted-strong);
+  font-family: var(--sans);
+  font-size: 10px;
+}
+
+.strong-weak-table th,
+.strong-weak-table td {
+  padding: 4px 5px;
+  border-bottom: 1px solid rgba(82, 65, 46, 0.08);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.strong-weak-table thead th {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  border-bottom-color: rgba(82, 65, 46, 0.14);
+}
+
+.strong-weak-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 78px;
+  min-width: 78px;
+  padding-left: 2px;
+  background: #fffdf8;
+  color: var(--muted-strong);
+  font-weight: 700;
+  text-align: left;
+}
+
+.strong-weak-table tbody th {
+  border-right: 1px solid rgba(82, 65, 46, 0.08);
+}
+
+.strong-weak-table .is-today {
+  background: rgba(170, 67, 41, 0.055);
+}
+
+.strong-weak-table .is-positive {
+  color: var(--red);
+}
+
+.strong-weak-table .is-negative {
+  color: var(--mint);
+}
+
+.strong-weak-table .is-flat {
+  color: var(--muted);
+}
+
+.strong-weak-table .is-empty {
+  color: rgba(118, 111, 102, 0.55);
+}
+
+.strong-weak-table .is-ratio {
+  color: var(--paper-ink);
+}
+
+.strong-weak-table .is-alert {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.sw-alert {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sw-alert.is-ice {
+  color: #3f6278;
+  background: rgba(82, 118, 141, 0.12);
+  border-color: rgba(82, 118, 141, 0.22);
+}
+
+.sw-alert.is-peak {
+  color: #aa4329;
+  background: rgba(170, 67, 41, 0.1);
+  border-color: rgba(170, 67, 41, 0.22);
+}
+
 .strong-weak-svg {
   display: block;
   width: 100%;
@@ -8328,6 +8473,29 @@ textarea::placeholder {
   fill: #766f66;
   font-family: var(--sans);
   font-size: 10px;
+}
+
+.sw-axis-text.is-today {
+  fill: #aa4329;
+  font-weight: 700;
+}
+
+.sw-row-label {
+  fill: #5d544b;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.sw-today-band {
+  fill: rgba(170, 67, 41, 0.05);
+}
+
+.sw-today-label {
+  fill: #aa4329;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
 }
 
 .sw-panel-label,
@@ -8388,7 +8556,15 @@ textarea::placeholder {
 
 .sw-dot {
   stroke: #fffdf8;
-  stroke-width: 1.2;
+  stroke-width: 1.4;
+}
+
+.sw-dot.is-risk {
+  fill: #aa4329;
+}
+
+.sw-dot.is-safe {
+  fill: #2f7466;
 }
 
 .sw-dot.is-limit-up {
@@ -8410,8 +8586,35 @@ textarea::placeholder {
 .strong-weak-footnote {
   margin: 3px 0 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.55;
+}
+
+/* 研究数据再密集，也保留 11px 的可读下限。 */
+.strong-weak-header .eyebrow,
+.strong-weak-asof,
+.strong-weak-verdict,
+.strong-weak-position > span,
+.strong-weak-position > footer b,
+.strong-weak-check header span,
+.strong-weak-check header span i,
+.strong-weak-check header em,
+.strong-weak-check > strong small,
+.strong-weak-chart-card > header span,
+.strong-weak-legend span,
+.strong-weak-table,
+.strong-weak-table thead th,
+.sw-alert,
+.sw-axis-text,
+.sw-row-label,
+.sw-today-label,
+.sw-panel-label,
+.sw-threshold-label {
+  font-size: 11px;
+}
+
+.strong-weak-table {
+  min-width: 980px;
 }
 
 /* ── 全市场初筛：高密度档案列表 ─────────────────────────── */
@@ -11136,6 +11339,15 @@ body.daily-review .atlas-history {
   display: none;
 }
 
+.is-pools-view .review-header,
+.is-pools-view .index-line {
+  display: none;
+}
+
+.is-pools-view .view {
+  padding-top: 14px;
+}
+
 .stock-pools-page {
   display: grid;
   gap: 12px;
@@ -11934,6 +12146,148 @@ body.daily-review .atlas-history {
   cursor: pointer;
 }
 
+.pool-broken-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 9px;
+}
+
+.pool-broken-tab {
+  min-width: 106px;
+  padding: 7px 10px;
+  border: 1px solid rgba(82, 65, 46, 0.15);
+  border-radius: 9px;
+  background: rgba(247, 241, 231, 0.6);
+  color: var(--muted-strong);
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pool-broken-tab:hover {
+  border-color: rgba(170, 67, 41, 0.28);
+  color: var(--red);
+}
+
+.pool-broken-tab strong {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pool-broken-tab span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.pool-broken-tab.is-active {
+  border-color: rgba(170, 67, 41, 0.32);
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.pool-broken-tab.is-empty:not(.is-active) {
+  opacity: 0.62;
+}
+
+.pool-broken-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 7px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--red);
+  border-radius: 4px 9px 9px 4px;
+  background: rgba(170, 67, 41, 0.045);
+}
+
+.pool-broken-group-head > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pool-broken-group-head strong {
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.pool-broken-group-head span,
+.pool-broken-group-head small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.broken-head,
+.broken-row {
+  grid-template-columns: 48px minmax(140px, 1.2fr) 88px 96px 96px minmax(80px, 0.75fr) 84px 44px;
+  gap: 8px;
+}
+
+.broken-order {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.broken-order button {
+  width: 22px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(82, 65, 46, 0.16);
+  border-radius: 5px;
+  background: rgba(255, 253, 248, 0.8);
+  color: var(--muted-strong);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.broken-order button:hover:not(:disabled) {
+  border-color: rgba(170, 67, 41, 0.3);
+  color: var(--red);
+}
+
+.broken-order button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pool-status.is-broken {
+  color: var(--mint);
+  background: var(--mint-soft);
+}
+
+.ten-day-head,
+.ten-day-row {
+  grid-template-columns: 44px minmax(140px, 1.4fr) 90px 126px 82px 82px 44px;
+  gap: 8px;
+}
+
+.pool-rank {
+  color: var(--red);
+  font-family: Georgia, var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pool-quote strong.is-up {
+  color: var(--red);
+}
+
+.pool-quote strong.is-down {
+  color: var(--mint);
+}
+
+.pool-broken-tab span,
+.pool-broken-group-head span,
+.pool-broken-group-head small {
+  font-size: 11px;
+}
+
 @media (max-width: 980px) {
   .pools-layout {
     grid-template-columns: 1fr;
@@ -11950,6 +12304,11 @@ body.daily-review .atlas-history {
   .pool-table-head,
   .pool-row {
     min-width: 830px;
+  }
+
+  .broken-head,
+  .broken-row {
+    min-width: 900px;
   }
 }
 
@@ -157187,10 +157546,10 @@ window.PAN_EYE_REFRESH_API =
 window.STRONG_WEAK_DATA = {
   "version": 1,
   "asOf": "2026-12-25",
-  "generatedAt": "2026-12-27T17:50:14.637Z",
+  "generatedAt": "2026-12-28T06:22:41.735Z",
   "source": "东方财富公开涨停池、炸板池与腾讯前复权日线",
   "methodology": {
-    "sessions": 13,
+    "sessions": 15,
     "rollingSessions": 5,
     "equalWeight": true,
     "limitUpPool": "东方财富涨停池（不含 ST）",
@@ -157202,9 +157561,12 @@ window.STRONG_WEAK_DATA = {
     },
     "notes": [
       "昨日涨停表现、昨日炸板表现均按对应池内个股当日等权涨跌幅计算。",
+      "单项样本至少 5 只且覆盖率不低于 70%；关键指标缺失时结论为“待核验”。",
       "“涨停表现长期维持两个点以内”暂以近 5 个交易日均值作为可验证口径。",
       "当日涨停数、当日炸板数采用同一数据源的非 ST 口径。"
-    ]
+    ],
+    "minimumSampleCoverage": 0.7,
+    "minimumSamples": 5
   },
   "current": {
     "date": "2026-12-25",
@@ -157215,7 +157577,10 @@ window.STRONG_WEAK_DATA = {
       "missingCount": 3,
       "upCount": 22,
       "flatCount": 0,
-      "downCount": 37
+      "downCount": 37,
+      "expectedCount": 62,
+      "coverage": 0.952,
+      "ready": true
     },
     "yesterdayBrokenPerformance": {
       "value": -4.36,
@@ -157223,7 +157588,10 @@ window.STRONG_WEAK_DATA = {
       "missingCount": 0,
       "upCount": 5,
       "flatCount": 0,
-      "downCount": 18
+      "downCount": 18,
+      "expectedCount": 23,
+      "coverage": 1,
+      "ready": true
     },
     "limitUpCount": 24,
     "brokenCount": 15,
@@ -157235,9 +157603,104 @@ window.STRONG_WEAK_DATA = {
       "brokenPerformance": true
     },
     "riskCount": 3,
-    "status": "weak"
+    "status": "weak",
+    "dataQuality": {
+      "limitUpReady": true,
+      "ratioReady": true,
+      "brokenReady": true,
+      "rollingReady": true,
+      "ready": true
+    }
   },
   "history": [
+    {
+      "date": "2026-12-07",
+      "priorDate": "2026-12-04",
+      "yesterdayLimitUpPerformance": {
+        "value": null,
+        "sampleCount": 0,
+        "missingCount": 0,
+        "upCount": 0,
+        "flatCount": 0,
+        "downCount": 0,
+        "expectedCount": 0,
+        "coverage": 0,
+        "ready": false
+      },
+      "yesterdayBrokenPerformance": {
+        "value": null,
+        "sampleCount": 0,
+        "missingCount": 0,
+        "upCount": 0,
+        "flatCount": 0,
+        "downCount": 0,
+        "expectedCount": 0,
+        "coverage": 0,
+        "ready": false
+      },
+      "limitUpCount": 0,
+      "brokenCount": 0,
+      "limitUpBrokenRatio": null,
+      "rollingLimitUpPerformance": null,
+      "checks": {
+        "limitUpTrend": false,
+        "limitUpBrokenRatio": false,
+        "brokenPerformance": false
+      },
+      "riskCount": 0,
+      "status": "unknown",
+      "dataQuality": {
+        "limitUpReady": false,
+        "ratioReady": false,
+        "brokenReady": false,
+        "rollingReady": false,
+        "ready": false
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "priorDate": "2026-12-07",
+      "yesterdayLimitUpPerformance": {
+        "value": 3.51,
+        "sampleCount": 51,
+        "missingCount": 0,
+        "upCount": 39,
+        "flatCount": 0,
+        "downCount": 12,
+        "expectedCount": 51,
+        "coverage": 1,
+        "ready": true
+      },
+      "yesterdayBrokenPerformance": {
+        "value": 1.06,
+        "sampleCount": 23,
+        "missingCount": 0,
+        "upCount": 14,
+        "flatCount": 0,
+        "downCount": 9,
+        "expectedCount": 23,
+        "coverage": 1,
+        "ready": true
+      },
+      "limitUpCount": 108,
+      "brokenCount": 25,
+      "limitUpBrokenRatio": 4.32,
+      "rollingLimitUpPerformance": null,
+      "checks": {
+        "limitUpTrend": false,
+        "limitUpBrokenRatio": false,
+        "brokenPerformance": false
+      },
+      "riskCount": 0,
+      "status": "unknown",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": false,
+        "ready": false
+      }
+    },
     {
       "date": "2026-12-09",
       "priorDate": "2026-12-08",
@@ -157247,7 +157710,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 48,
         "flatCount": 1,
-        "downCount": 59
+        "downCount": 59,
+        "expectedCount": 108,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -2.01,
@@ -157255,7 +157721,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 3,
         "flatCount": 0,
-        "downCount": 22
+        "downCount": 22,
+        "expectedCount": 25,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 53,
       "brokenCount": 21,
@@ -157267,7 +157736,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "unknown",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": false,
+        "ready": false
+      }
     },
     {
       "date": "2026-12-10",
@@ -157278,7 +157754,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 33,
         "flatCount": 0,
-        "downCount": 20
+        "downCount": 20,
+        "expectedCount": 53,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -0.06,
@@ -157286,7 +157765,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 8,
         "flatCount": 0,
-        "downCount": 13
+        "downCount": 13,
+        "expectedCount": 21,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 59,
       "brokenCount": 30,
@@ -157298,7 +157780,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": false
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "unknown",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": false,
+        "ready": false
+      }
     },
     {
       "date": "2026-12-11",
@@ -157309,7 +157798,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 36,
         "flatCount": 0,
-        "downCount": 23
+        "downCount": 23,
+        "expectedCount": 59,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -1.64,
@@ -157317,7 +157809,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 2,
         "upCount": 8,
         "flatCount": 0,
-        "downCount": 20
+        "downCount": 20,
+        "expectedCount": 30,
+        "coverage": 0.933,
+        "ready": true
       },
       "limitUpCount": 57,
       "brokenCount": 15,
@@ -157329,7 +157824,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "unknown",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": false,
+        "ready": false
+      }
     },
     {
       "date": "2026-12-14",
@@ -157340,7 +157842,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 41,
         "flatCount": 0,
-        "downCount": 16
+        "downCount": 16,
+        "expectedCount": 57,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -0.37,
@@ -157348,19 +157853,29 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 6,
         "flatCount": 0,
-        "downCount": 9
+        "downCount": 9,
+        "expectedCount": 15,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 50,
       "brokenCount": 42,
       "limitUpBrokenRatio": 1.19,
-      "rollingLimitUpPerformance": null,
+      "rollingLimitUpPerformance": 2.56,
       "checks": {
         "limitUpTrend": false,
         "limitUpBrokenRatio": true,
         "brokenPerformance": false
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "leaning-strong",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-15",
@@ -157371,7 +157886,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 17,
         "flatCount": 1,
-        "downCount": 32
+        "downCount": 32,
+        "expectedCount": 50,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -1.61,
@@ -157379,7 +157897,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 1,
         "upCount": 14,
         "flatCount": 0,
-        "downCount": 27
+        "downCount": 27,
+        "expectedCount": 42,
+        "coverage": 0.976,
+        "ready": true
       },
       "limitUpCount": 40,
       "brokenCount": 28,
@@ -157391,7 +157912,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 3,
-      "status": "weak"
+      "status": "weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-16",
@@ -157402,7 +157930,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 18,
         "flatCount": 0,
-        "downCount": 22
+        "downCount": 22,
+        "expectedCount": 40,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -4.03,
@@ -157410,7 +157941,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 6,
         "flatCount": 0,
-        "downCount": 22
+        "downCount": 22,
+        "expectedCount": 28,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 32,
       "brokenCount": 21,
@@ -157422,7 +157956,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 3,
-      "status": "weak"
+      "status": "weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-17",
@@ -157433,7 +157974,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 19,
         "flatCount": 0,
-        "downCount": 13
+        "downCount": 13,
+        "expectedCount": 32,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -0.88,
@@ -157441,7 +157985,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 5,
         "flatCount": 0,
-        "downCount": 16
+        "downCount": 16,
+        "expectedCount": 21,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 48,
       "brokenCount": 27,
@@ -157453,7 +158000,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": false
       },
       "riskCount": 2,
-      "status": "leaning-weak"
+      "status": "leaning-weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-18",
@@ -157464,7 +158018,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 1,
         "upCount": 27,
         "flatCount": 0,
-        "downCount": 20
+        "downCount": 20,
+        "expectedCount": 48,
+        "coverage": 0.979,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -0.87,
@@ -157472,7 +158029,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 10,
         "flatCount": 0,
-        "downCount": 17
+        "downCount": 17,
+        "expectedCount": 27,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 50,
       "brokenCount": 17,
@@ -157484,7 +158044,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": false
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "leaning-strong",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-21",
@@ -157495,7 +158062,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 37,
         "flatCount": 1,
-        "downCount": 12
+        "downCount": 12,
+        "expectedCount": 50,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": 1.47,
@@ -157503,7 +158073,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 10,
         "flatCount": 0,
-        "downCount": 7
+        "downCount": 7,
+        "expectedCount": 17,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 86,
       "brokenCount": 31,
@@ -157515,7 +158088,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": false
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "leaning-strong",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-22",
@@ -157526,7 +158106,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 1,
         "upCount": 36,
         "flatCount": 0,
-        "downCount": 49
+        "downCount": 49,
+        "expectedCount": 86,
+        "coverage": 0.988,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -3.02,
@@ -157534,7 +158117,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 1,
         "upCount": 5,
         "flatCount": 1,
-        "downCount": 24
+        "downCount": 24,
+        "expectedCount": 31,
+        "coverage": 0.968,
+        "ready": true
       },
       "limitUpCount": 32,
       "brokenCount": 28,
@@ -157546,7 +158132,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 3,
-      "status": "weak"
+      "status": "weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-23",
@@ -157557,7 +158150,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 19,
         "flatCount": 0,
-        "downCount": 13
+        "downCount": 13,
+        "expectedCount": 32,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -3.08,
@@ -157565,7 +158161,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 4,
         "flatCount": 0,
-        "downCount": 24
+        "downCount": 24,
+        "expectedCount": 28,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 32,
       "brokenCount": 18,
@@ -157577,7 +158176,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 3,
-      "status": "weak"
+      "status": "weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-24",
@@ -157588,7 +158194,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 19,
         "flatCount": 0,
-        "downCount": 13
+        "downCount": 13,
+        "expectedCount": 32,
+        "coverage": 1,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -0.25,
@@ -157596,7 +158205,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 9,
         "flatCount": 0,
-        "downCount": 9
+        "downCount": 9,
+        "expectedCount": 18,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 62,
       "brokenCount": 23,
@@ -157608,7 +158220,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": false
       },
       "riskCount": 1,
-      "status": "leaning-strong"
+      "status": "leaning-strong",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     },
     {
       "date": "2026-12-25",
@@ -157619,7 +158238,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 3,
         "upCount": 22,
         "flatCount": 0,
-        "downCount": 37
+        "downCount": 37,
+        "expectedCount": 62,
+        "coverage": 0.952,
+        "ready": true
       },
       "yesterdayBrokenPerformance": {
         "value": -4.36,
@@ -157627,7 +158249,10 @@ window.STRONG_WEAK_DATA = {
         "missingCount": 0,
         "upCount": 5,
         "flatCount": 0,
-        "downCount": 18
+        "downCount": 18,
+        "expectedCount": 23,
+        "coverage": 1,
+        "ready": true
       },
       "limitUpCount": 24,
       "brokenCount": 15,
@@ -157639,7 +158264,14 @@ window.STRONG_WEAK_DATA = {
         "brokenPerformance": true
       },
       "riskCount": 3,
-      "status": "weak"
+      "status": "weak",
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      }
     }
   ]
 };
@@ -158135,6 +158767,7 @@ function switchView(viewName) {
   );
   document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
   document.body.classList.toggle("is-screen-view", viewName === "screen");
+  document.body.classList.toggle("is-pools-view", viewName === "pools");
   updateIndexCoverage(viewName);
   if (atlasMode) {
     lastAtlasState = { mode: atlasMode };
@@ -158147,7 +158780,7 @@ function switchView(viewName) {
     setText("#publishedAt", `${window.POOL_MODEL_DATA?.generatedFrom?.reviewDays || 0} 个复盘日`);
     setText("#syncTitle", "股票池独立保存");
     setText("#sidebarPublishedAt", "支持本机与线上加密同步");
-    setText("#reviewSummary", "维护自己的观察池，录入模型选股，并查看基于历史卡位结果生成的透明倾向。");
+    setText("#reviewSummary", "");
     window.PanEyeStockPools?.onShow?.();
   } else if (viewName === "screen" && screenSnapshot) {
     setText("#pageTitle", "全市场初筛");
@@ -158551,41 +159184,26 @@ const STRONG_WEAK_PRESENTATION = {
     label: "弱势",
     tone: "weak",
     summary: "弱转弱的三项条件全部成立，大回撤风险升高，进入仓位防守。"
+  },
+  unknown: {
+    label: "待核验",
+    tone: "unknown",
+    summary: "关键样本缺失或覆盖率不足，暂不生成强弱与仓位结论。"
   }
 };
 
 function strongWeakPositionAdvice(row) {
   const status = row?.status || "leaning-weak";
-  if (status === "weak") {
-    return {
-      eyebrow: "弱势纪律",
-      headline: "总仓 ≤ 5成",
-      detail: "三项弱势条件全部确认。总仓不超过 5 成，单票单仓控制在 1–2 成，只做高确定性机会。",
-      tone: "weak"
-    };
+  if (status === "unknown") {
+    return { headline: "暂缓仓位判断", tone: "unknown" };
   }
-  if (status === "leaning-weak") {
-    return {
-      eyebrow: "防守预案",
-      headline: "总仓 ≤ 5成",
-      detail: "已触发 2/3 项弱势预警，先按弱势纪律防守；总仓不超过 5 成，单票单仓 1–2 成。",
-      tone: "leaning-weak"
-    };
+  if (status === "weak" || status === "leaning-weak") {
+    return { headline: "总仓 ≤ 5成", tone: status };
   }
   if (status === "strong") {
-    return {
-      eyebrow: "强势环境",
-      headline: "模式内执行",
-      detail: "未触发弱势预警，不套用弱势减仓条件；单票单仓仍以 1–2 成为纪律，不因强势而集中。",
-      tone: "strong"
-    };
+    return { headline: "模式内执行", tone: "strong" };
   }
-  return {
-    eyebrow: "未确认弱势",
-    headline: "不启用 5成上限",
-    detail: "仅 1/3 项弱势预警，当前不自动把总仓压到 5 成；单票单仓保持 1–2 成，其余仓位等强信号确认。",
-    tone: "leaning-strong"
-  };
+  return { headline: "不启用 5成上限", tone: "leaning-strong" };
 }
 
 function strongWeakPercent(value, digits = 2) {
@@ -158594,106 +159212,75 @@ function strongWeakPercent(value, digits = 2) {
   return `${number > 0 ? "+" : ""}${number.toFixed(digits)}%`;
 }
 
-function strongWeakChartSvg(history) {
-  const rows = (history || []).filter(
-    (row) =>
-      row.yesterdayLimitUpPerformance?.value != null &&
-      row.yesterdayBrokenPerformance?.value != null &&
-      row.limitUpBrokenRatio != null
-  );
-  if (!rows.length) {
-    return '<div class="strong-weak-chart-empty">暂无连续交易日样本</div>';
+const STRONG_WEAK_AMPLITUDE = 2;
+
+function strongWeakAlert(row, rows, index) {
+  const current = row?.yesterdayLimitUpPerformance?.value;
+  const previous = rows[index - 1]?.yesterdayLimitUpPerformance?.value;
+  if (current == null || previous == null) return null;
+  const delta = Number(current) - Number(previous);
+  if (!Number.isFinite(delta)) return null;
+  if (delta <= -STRONG_WEAK_AMPLITUDE) {
+    return {
+      label: "冰点机会",
+      tone: "ice",
+      detail: `涨停股次日 ${strongWeakPercent(current)}，较前一日 ${strongWeakPercent(delta)}`
+    };
   }
-  const width = 920;
-  const height = 306;
-  const left = 48;
-  const right = 18;
-  const top = 29;
-  const upperBottom = 179;
-  const barTop = 218;
-  const barBottom = 273;
-  const plotWidth = width - left - right;
-  const upperHeight = upperBottom - top;
-  const barHeight = barBottom - barTop;
-  const values = rows.flatMap((row) => [
-    row.yesterdayLimitUpPerformance.value,
-    row.yesterdayBrokenPerformance.value,
-    row.rollingLimitUpPerformance
-  ]).filter((value) => value != null);
-  const domainMax = Math.max(4, Math.ceil(Math.max(...values.map((value) => Math.abs(value)), 2) + 0.8));
-  const y = (value) => top + ((domainMax - value) / (domainMax * 2)) * upperHeight;
-  const x = (index) => left + (rows.length === 1 ? plotWidth / 2 : (index / (rows.length - 1)) * plotWidth);
-  const maxRatio = Math.max(4, Math.ceil(Math.max(...rows.map((row) => row.limitUpBrokenRatio), 2)));
-  const ratioY = (value) => barBottom - (value / maxRatio) * barHeight;
-  const statusColor = {
-    strong: "#2f7466",
-    "leaning-strong": "#52768d",
-    "leaning-weak": "#a66e25",
-    weak: "#aa4329"
+  if (delta >= STRONG_WEAK_AMPLITUDE) {
+    return {
+      label: "高潮兑现预警",
+      tone: "peak",
+      detail: `涨停股次日 ${strongWeakPercent(current)}，较前一日 ${strongWeakPercent(delta)}`
+    };
+  }
+  return null;
+}
+
+function strongWeakHistoryTable(history) {
+  const rows = (history || []).filter((row) => row?.date);
+  if (!rows.length) return '<div class="strong-weak-chart-empty">暂无连续交易日样本</div>';
+  const todayIndex = rows.length - 1;
+  const cell = (content, index, extra = "") =>
+    `<td class="${index === todayIndex ? "is-today " : ""}${extra}">${content}</td>`;
+  const percentCell = (value, index) => {
+    if (value == null) return cell("—", index, "is-empty");
+    const number = Number(value);
+    const tone = number > 0 ? "is-positive" : number < 0 ? "is-negative" : "is-flat";
+    return cell(escapeHtml(strongWeakPercent(number)), index, tone);
   };
-  const ticks = [];
-  for (let value = -domainMax; value <= domainMax; value += 2) ticks.push(value);
-  const grid = ticks.map((tick) => `
-    <line x1="${left}" y1="${y(tick)}" x2="${width - right}" y2="${y(tick)}" class="sw-grid-line"></line>
-    <text x="${left - 9}" y="${y(tick) + 3}" text-anchor="end" class="sw-axis-text">${tick > 0 ? "+" : ""}${tick}%</text>
-  `).join("");
-  const pathFor = (getter) => {
-    let started = false;
-    return rows.map((row, index) => {
-      const value = getter(row);
-      if (value == null || !Number.isFinite(Number(value))) return "";
-      const command = started ? "L" : "M";
-      started = true;
-      return `${command} ${x(index).toFixed(1)} ${y(value).toFixed(1)}`;
-    }).filter(Boolean).join(" ");
+  const ratioCell = (value, index) => {
+    if (value == null) return cell("—", index, "is-empty");
+    return cell(`${Number(value).toFixed(2)}倍`, index, "is-ratio");
   };
-  const limitUpPath = pathFor((row) => row.yesterdayLimitUpPerformance.value);
-  const rollingPath = pathFor((row) => row.rollingLimitUpPerformance);
-  const brokenPath = pathFor((row) => row.yesterdayBrokenPerformance.value);
-  const dots = rows.map((row, index) => `
-    <circle cx="${x(index)}" cy="${y(row.yesterdayLimitUpPerformance.value)}" r="2.7" class="sw-dot is-limit-up"></circle>
-    <circle cx="${x(index)}" cy="${y(row.yesterdayBrokenPerformance.value)}" r="2.4" class="sw-dot is-broken"></circle>
-  `).join("");
-  const statusBand = rows.map((row, index) => {
-    const segmentWidth = plotWidth / rows.length;
-    return `<rect x="${(left + index * segmentWidth + 1.5).toFixed(1)}" y="9" width="${Math.max(2, segmentWidth - 3).toFixed(1)}" height="4" rx="2" fill="${statusColor[row.status] || "#766f66"}"></rect>`;
+  const dateCells = rows.map((row, index) =>
+    `<th class="${index === todayIndex ? "is-today" : ""}">${escapeHtml(row.date.slice(5).replace("-", "."))}</th>`
+  ).join("");
+  const alertCells = rows.map((row, index) => {
+    const alert = strongWeakAlert(row, rows, index);
+    return cell(
+      alert
+        ? `<span class="sw-alert is-${alert.tone}" title="${escapeHtml(alert.detail)}">${escapeHtml(alert.label)}</span>`
+        : "—",
+      index,
+      alert ? "is-alert" : "is-empty"
+    );
   }).join("");
-  const bars = rows.map((row, index) => {
-    const barWidth = Math.max(7, Math.min(18, (plotWidth / rows.length) * 0.46));
-    const topY = ratioY(row.limitUpBrokenRatio);
-    const risky = row.checks?.limitUpBrokenRatio;
-    return `<rect x="${(x(index) - barWidth / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(1, barBottom - topY).toFixed(1)}" rx="2.5" class="sw-ratio-bar${risky ? " is-risk" : ""}"></rect>`;
-  }).join("");
-  const labels = rows.map((row, index) => {
-    const show =
-      index === 0 ||
-      index === rows.length - 1 ||
-      index % Math.max(1, Math.ceil(rows.length / 6)) === 0;
-    return show
-      ? `<text x="${x(index)}" y="296" text-anchor="middle" class="sw-axis-text">${escapeHtml(row.date.slice(5).replace("-", "."))}</text>`
-      : "";
-  }).join("");
-  const currentX = x(rows.length - 1);
   return `
-    <svg class="strong-weak-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="近 ${rows.length} 个交易日强弱势指标图">
-      ${statusBand}
-      ${grid}
-      <line x1="${left}" y1="${y(2)}" x2="${width - right}" y2="${y(2)}" class="sw-threshold-line is-limit"></line>
-      <text x="${left + 5}" y="${y(2) - 5}" class="sw-threshold-label">涨停表现防守线 +2%</text>
-      <line x1="${left}" y1="${y(-1.5)}" x2="${width - right}" y2="${y(-1.5)}" class="sw-threshold-line is-broken"></line>
-      <text x="${left + 5}" y="${y(-1.5) + 13}" class="sw-threshold-label">炸板跌幅防守线 -1.5%</text>
-      <line x1="${currentX}" y1="${top}" x2="${currentX}" y2="${barBottom}" class="sw-current-line"></line>
-      <path d="${limitUpPath}" class="sw-line is-limit-up"></path>
-      <path d="${rollingPath}" class="sw-line is-rolling"></path>
-      <path d="${brokenPath}" class="sw-line is-broken"></path>
-      ${dots}
-      <line x1="${left}" y1="${barBottom}" x2="${width - right}" y2="${barBottom}" class="sw-baseline"></line>
-      ${bars}
-      <line x1="${left}" y1="${ratioY(2)}" x2="${width - right}" y2="${ratioY(2)}" class="sw-threshold-line is-ratio"></line>
-      <text x="${width - right}" y="${ratioY(2) - 5}" text-anchor="end" class="sw-threshold-label">涨停 / 炸板 ≤ 2×</text>
-      <text x="${left}" y="${barTop - 8}" class="sw-panel-label">涨停 / 炸板倍数</text>
-      ${labels}
-    </svg>
+    <div class="strong-weak-table-wrap">
+      <table class="strong-weak-table">
+        <thead>
+          <tr><th class="sw-row-head">日期</th>${dateCells}</tr>
+        </thead>
+        <tbody>
+          <tr><th>涨停股次日</th>${rows.map((row, index) => percentCell(row.yesterdayLimitUpPerformance?.value, index)).join("")}</tr>
+          <tr><th>近5日均值</th>${rows.map((row, index) => percentCell(row.rollingLimitUpPerformance, index)).join("")}</tr>
+          <tr><th>炸板股次日</th>${rows.map((row, index) => percentCell(row.yesterdayBrokenPerformance?.value, index)).join("")}</tr>
+          <tr><th>涨停/炸板比</th>${rows.map((row, index) => ratioCell(row.limitUpBrokenRatio, index)).join("")}</tr>
+          <tr><th>提示</th>${alertCells}</tr>
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
@@ -158710,52 +159297,53 @@ function renderStrongWeakPanel() {
   const advice = strongWeakPositionAdvice(current);
   const limit = current.yesterdayLimitUpPerformance || {};
   const broken = current.yesterdayBrokenPerformance || {};
-  const ratioText = current.limitUpBrokenRatio == null ? "—" : `${Number(current.limitUpBrokenRatio).toFixed(2)}×`;
+  const ratioText = current.limitUpBrokenRatio == null ? "—" : `${Number(current.limitUpBrokenRatio).toFixed(2)}倍`;
   const checks = [
     {
       key: "limit-trend",
       index: "01",
-      label: "涨停表现",
+      label: "昨天涨停股今天表现",
+      ready: current.dataQuality?.rollingReady ?? current.rollingLimitUpPerformance != null,
       met: current.checks?.limitUpTrend,
       value: strongWeakPercent(current.rollingLimitUpPerformance),
-      suffix: "近 5 日均值",
+      suffix: "近5日平均",
       detail: `今日 ${strongWeakPercent(limit.value)} · 阈值 ≤ +2.00%`
     },
     {
       key: "limit-broken-ratio",
       index: "02",
-      label: "涨停 / 炸板",
+      label: "涨停和炸板数量",
+      ready: current.dataQuality?.ratioReady ?? current.limitUpBrokenRatio != null,
       met: current.checks?.limitUpBrokenRatio,
       value: ratioText,
-      suffix: `${current.limitUpCount} 只 / ${current.brokenCount} 只`,
-      detail: "阈值 ≤ 2.00×"
+      suffix: `涨停${current.limitUpCount}只 / 炸板${current.brokenCount}只`,
+      detail: "阈值 ≤ 2.00倍"
     },
     {
       key: "broken-performance",
       index: "03",
-      label: "昨日炸板表现",
+      label: "昨天炸板股今天表现",
+      ready: current.dataQuality?.brokenReady ?? broken.value != null,
       met: current.checks?.brokenPerformance,
       value: strongWeakPercent(broken.value),
-      suffix: "今日等权",
+      suffix: "今天平均",
       detail: "阈值 ≤ -1.50%"
     }
   ];
   const checksHtml = checks.map((check) => `
-    <article class="strong-weak-check ${check.met ? "is-risk" : "is-safe"}" data-strong-weak-check="${check.key}">
+    <article class="strong-weak-check ${check.ready ? (check.met ? "is-risk" : "is-safe") : "is-unknown"}" data-strong-weak-check="${check.key}" title="${escapeHtml(check.detail)}">
       <header>
         <span><i>${check.index}</i>${escapeHtml(check.label)}</span>
-        <em>${check.met ? "触发预警" : "正常"}</em>
+        <em>${check.ready ? (check.met ? "触发预警" : "正常") : "待核验"}</em>
       </header>
       <strong>${escapeHtml(check.value)}<small>${escapeHtml(check.suffix)}</small></strong>
-      <p>${escapeHtml(check.detail)}</p>
     </article>
   `).join("");
-  const note = strongWeakSnapshot.methodology?.notes?.[1] || "“涨停表现长期维持两个点以内”以近 5 个交易日均值作为可验证口径。";
   panel.innerHTML = `
     <header class="strong-weak-header">
       <div>
         <span class="eyebrow">MARKET TEMPERATURE</span>
-        <h3>强弱势统计与当日仓位</h3>
+        <h3>强弱态势与仓位</h3>
       </div>
       <div class="strong-weak-header-meta">
         <span class="strong-weak-asof">截至 ${escapeHtml(strongWeakSnapshot.asOf.replaceAll("-", "."))} 收盘</span>
@@ -158764,31 +159352,28 @@ function renderStrongWeakPanel() {
     </header>
     <div class="strong-weak-overview">
       <article class="strong-weak-position is-${advice.tone}">
-        <span>${escapeHtml(advice.eyebrow)}</span>
+        <span>当日仓位</span>
         <strong>${escapeHtml(advice.headline)}</strong>
-        <p>${escapeHtml(advice.detail)}</p>
-        <footer><b>单票单仓</b><em>1–2 成</em></footer>
+        <footer>${
+          status.tone === "unknown"
+            ? "<b>数据状态</b><em>待核验</em>"
+            : "<b>单票单仓</b><em>1–2 成</em>"
+        }</footer>
       </article>
       <div class="strong-weak-checks">${checksHtml}</div>
     </div>
     <div class="strong-weak-chart-card">
       <header>
         <div>
-          <strong>近 ${strongWeakSnapshot.history?.length || 0} 个交易日统计</strong>
-          <span>${escapeHtml(status.summary)}</span>
+          <strong>近 ${strongWeakSnapshot.history?.length || 0} 个交易日明细</strong>
         </div>
         <div class="strong-weak-legend" aria-label="图例">
-          <span><i class="is-status"></i>强弱状态带</span>
-          <span><i class="is-limit-up"></i>昨日涨停日表现</span>
-          <span><i class="is-rolling"></i>5 日均值</span>
-          <span><i class="is-broken"></i>昨日炸板日表现</span>
-          <span><i class="is-ratio"></i>涨停 / 炸板倍数</span>
+          <span><i class="is-ice"></i>冰点机会</span>
+          <span><i class="is-peak"></i>高潮兑现预警</span>
         </div>
       </header>
-      <div class="strong-weak-chart-scroll">${strongWeakChartSvg(strongWeakSnapshot.history)}</div>
-      <p class="strong-weak-footnote">
-        ${escapeHtml(note)} 昨日涨停样本 ${Number(limit.sampleCount || 0)} 只，昨日炸板样本 ${Number(broken.sampleCount || 0)} 只；数据源为${escapeHtml(strongWeakSnapshot.source || "公开行情")}。
-      </p>
+      ${strongWeakHistoryTable(strongWeakSnapshot.history)}
+      <p class="strong-weak-footnote">提示：涨停股次日较前日跌≥2% 记冰点机会，涨≥2% 记高潮兑现预警。</p>
     </div>
   `;
 }
@@ -163866,6 +164451,2840 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
 
   </script>
   <script>
+window.STOCK_POOL_DATA = {
+  "asOf": "2026-12-25",
+  "tradingDates": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "brokenGroups": [
+    {
+      "date": "2026-12-25",
+      "stocks": []
+    },
+    {
+      "date": "2026-12-24",
+      "stocks": [
+        {
+          "code": "002017",
+          "market": 0,
+          "secid": "0.002017",
+          "name": "东信和平",
+          "price": 20.88,
+          "changePercent": 10.010537147521973,
+          "boardHeight": 2,
+          "firstSealTime": 95836,
+          "lastSealTime": 105003,
+          "brokenCount": 3,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 21.0,
+          "currentChangePercent": 0.57
+        },
+        {
+          "code": "002086",
+          "market": 0,
+          "secid": "0.002086",
+          "name": "东方海洋",
+          "price": 7.61,
+          "changePercent": 9.971098899841309,
+          "boardHeight": 2,
+          "firstSealTime": 140200,
+          "lastSealTime": 144627,
+          "brokenCount": 3,
+          "sector": "农产品加",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 7.06,
+          "currentChangePercent": -7.23
+        },
+        {
+          "code": "603122",
+          "market": 0,
+          "secid": "0.603122",
+          "name": "合富中国",
+          "price": 12.06,
+          "changePercent": 10.03649616241455,
+          "boardHeight": 2,
+          "firstSealTime": 93420,
+          "lastSealTime": 93420,
+          "brokenCount": 0,
+          "sector": "医药商业",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 12.0,
+          "currentChangePercent": -0.5
+        },
+        {
+          "code": "600114",
+          "market": 1,
+          "secid": "1.600114",
+          "name": "东睦股份",
+          "price": 23.09,
+          "changePercent": 10.00476360321045,
+          "boardHeight": 1,
+          "firstSealTime": 100838,
+          "lastSealTime": 132044,
+          "brokenCount": 1,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 22.07,
+          "currentChangePercent": -4.42
+        },
+        {
+          "code": "603135",
+          "market": 1,
+          "secid": "1.603135",
+          "name": "中重科技",
+          "price": 10.38,
+          "changePercent": 9.957627296447754,
+          "boardHeight": 1,
+          "firstSealTime": 104532,
+          "lastSealTime": 140305,
+          "brokenCount": 4,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 9.34,
+          "currentChangePercent": -10.02
+        },
+        {
+          "code": "600571",
+          "market": 1,
+          "secid": "1.600571",
+          "name": "信雅达",
+          "price": 12.69,
+          "changePercent": 9.965337753295898,
+          "boardHeight": 1,
+          "firstSealTime": 142231,
+          "lastSealTime": 142231,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 11.54,
+          "currentChangePercent": -9.06
+        },
+        {
+          "code": "605288",
+          "market": 1,
+          "secid": "1.605288",
+          "name": "凯迪股份",
+          "price": 66.45,
+          "changePercent": 9.998344421386719,
+          "boardHeight": 1,
+          "firstSealTime": 104658,
+          "lastSealTime": 104658,
+          "brokenCount": 0,
+          "sector": "自动化设",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 59.81,
+          "currentChangePercent": -9.99
+        },
+        {
+          "code": "603009",
+          "market": 0,
+          "secid": "0.603009",
+          "name": "北特科技",
+          "price": 79.21,
+          "changePercent": 9.998611450195312,
+          "boardHeight": 1,
+          "firstSealTime": 102303,
+          "lastSealTime": 103857,
+          "brokenCount": 2,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 79.3,
+          "currentChangePercent": 0.11
+        },
+        {
+          "code": "601777",
+          "market": 1,
+          "secid": "1.601777",
+          "name": "千里科技",
+          "price": 6.82,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93004,
+          "lastSealTime": 93004,
+          "brokenCount": 0,
+          "sector": "乘用车",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 6.44,
+          "currentChangePercent": -5.57
+        },
+        {
+          "code": "603112",
+          "market": 1,
+          "secid": "1.603112",
+          "name": "华翔股份",
+          "price": 25.77,
+          "changePercent": 9.98719596862793,
+          "boardHeight": 1,
+          "firstSealTime": 102611,
+          "lastSealTime": 102717,
+          "brokenCount": 1,
+          "sector": "家电零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 25.35,
+          "currentChangePercent": -1.63
+        },
+        {
+          "code": "688265",
+          "market": 1,
+          "secid": "1.688265",
+          "name": "南模生物",
+          "price": 47.56,
+          "changePercent": 20.010093688964844,
+          "boardHeight": 1,
+          "firstSealTime": 134302,
+          "lastSealTime": 134302,
+          "brokenCount": 0,
+          "sector": "医疗服务",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 48.12,
+          "currentChangePercent": 1.18
+        },
+        {
+          "code": "002232",
+          "market": 0,
+          "secid": "0.002232",
+          "name": "启明信息",
+          "price": 14.7,
+          "changePercent": 10.029940605163574,
+          "boardHeight": 1,
+          "firstSealTime": 112827,
+          "lastSealTime": 112827,
+          "brokenCount": 0,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 14.36,
+          "currentChangePercent": -2.31
+        },
+        {
+          "code": "603915",
+          "market": 1,
+          "secid": "1.603915",
+          "name": "国茂股份",
+          "price": 79.21,
+          "changePercent": 9.998611450195312,
+          "boardHeight": 1,
+          "firstSealTime": 102303,
+          "lastSealTime": 103857,
+          "brokenCount": 2,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 17.74,
+          "currentChangePercent": -5.69
+        },
+        {
+          "code": "002872",
+          "market": 0,
+          "secid": "0.002872",
+          "name": "天圣制药",
+          "price": 7.82,
+          "changePercent": 9.98593521118164,
+          "boardHeight": 1,
+          "firstSealTime": 144224,
+          "lastSealTime": 145642,
+          "brokenCount": 1,
+          "sector": "化学制药",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 8.18,
+          "currentChangePercent": 4.6
+        },
+        {
+          "code": "002681",
+          "market": 0,
+          "secid": "0.002681",
+          "name": "奋达科技",
+          "price": 5.41,
+          "changePercent": 9.959349632263184,
+          "boardHeight": 1,
+          "firstSealTime": 104612,
+          "lastSealTime": 104612,
+          "brokenCount": 0,
+          "sector": "消费电子",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 4.87,
+          "currentChangePercent": -9.98
+        },
+        {
+          "code": "002292",
+          "market": 0,
+          "secid": "0.002292",
+          "name": "奥飞娱乐",
+          "price": 8.53,
+          "changePercent": 10.064516067504883,
+          "boardHeight": 1,
+          "firstSealTime": 93351,
+          "lastSealTime": 93351,
+          "brokenCount": 0,
+          "sector": "文娱用品",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 8.2,
+          "currentChangePercent": -3.87
+        },
+        {
+          "code": "002164",
+          "market": 0,
+          "secid": "0.002164",
+          "name": "宁波东力",
+          "price": 25.53,
+          "changePercent": 9.995691299438477,
+          "boardHeight": 1,
+          "firstSealTime": 100015,
+          "lastSealTime": 101412,
+          "brokenCount": 2,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 24.16,
+          "currentChangePercent": -5.37
+        },
+        {
+          "code": "002903",
+          "market": 0,
+          "secid": "0.002903",
+          "name": "宇环数控",
+          "price": 21.36,
+          "changePercent": 9.989701271057129,
+          "boardHeight": 1,
+          "firstSealTime": 93333,
+          "lastSealTime": 93333,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 21.4,
+          "currentChangePercent": 0.19
+        },
+        {
+          "code": "003033",
+          "market": 0,
+          "secid": "0.003033",
+          "name": "征和工业",
+          "price": 90.07,
+          "changePercent": 10.002442359924316,
+          "boardHeight": 1,
+          "firstSealTime": 105251,
+          "lastSealTime": 105251,
+          "brokenCount": 0,
+          "sector": "摩托车及",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 83.09,
+          "currentChangePercent": -7.75
+        },
+        {
+          "code": "603106",
+          "market": 1,
+          "secid": "1.603106",
+          "name": "恒银科技",
+          "price": 37.26,
+          "changePercent": 10.008857727050781,
+          "boardHeight": 1,
+          "firstSealTime": 93038,
+          "lastSealTime": 103735,
+          "brokenCount": 3,
+          "sector": "造纸",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 7.46,
+          "currentChangePercent": 0.95
+        },
+        {
+          "code": "301550",
+          "market": 0,
+          "secid": "0.301550",
+          "name": "斯菱智驱",
+          "price": 138.92,
+          "changePercent": 19.996543884277344,
+          "boardHeight": 1,
+          "firstSealTime": 101227,
+          "lastSealTime": 102106,
+          "brokenCount": 2,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 137.26,
+          "currentChangePercent": -1.19
+        },
+        {
+          "code": "603755",
+          "market": 1,
+          "secid": "1.603755",
+          "name": "日辰股份",
+          "price": 88.2,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 100703,
+          "lastSealTime": 100839,
+          "brokenCount": 1,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 31.12,
+          "currentChangePercent": -3.11
+        },
+        {
+          "code": "001339",
+          "market": 0,
+          "secid": "0.001339",
+          "name": "智微智能",
+          "price": 56.9,
+          "changePercent": 9.994200706481934,
+          "boardHeight": 1,
+          "firstSealTime": 94803,
+          "lastSealTime": 131906,
+          "brokenCount": 8,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 61.75,
+          "currentChangePercent": 1.51
+        },
+        {
+          "code": "603337",
+          "market": 1,
+          "secid": "1.603337",
+          "name": "杰克科技",
+          "price": 46.22,
+          "changePercent": 9.995241165161133,
+          "boardHeight": 1,
+          "firstSealTime": 95615,
+          "lastSealTime": 132121,
+          "brokenCount": 2,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 44.84,
+          "currentChangePercent": -2.99
+        },
+        {
+          "code": "603662",
+          "market": 1,
+          "secid": "1.603662",
+          "name": "柯力传感",
+          "price": 67.98,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 133013,
+          "lastSealTime": 133013,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 65.14,
+          "currentChangePercent": -4.18
+        },
+        {
+          "code": "003040",
+          "market": 0,
+          "secid": "0.003040",
+          "name": "楚天龙",
+          "price": 31,
+          "changePercent": 10.007097244262695,
+          "boardHeight": 1,
+          "firstSealTime": 93718,
+          "lastSealTime": 93718,
+          "brokenCount": 0,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 14.16,
+          "currentChangePercent": 6.47
+        },
+        {
+          "code": "000700",
+          "market": 0,
+          "secid": "0.000700",
+          "name": "模塑科技",
+          "price": 21.45,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 102512,
+          "lastSealTime": 111409,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 21.56,
+          "currentChangePercent": 0.51
+        },
+        {
+          "code": "603976",
+          "market": 1,
+          "secid": "1.603976",
+          "name": "正川股份",
+          "price": 21.2,
+          "changePercent": 10.015567779541016,
+          "boardHeight": 1,
+          "firstSealTime": 102047,
+          "lastSealTime": 102047,
+          "brokenCount": 0,
+          "sector": "医疗器械",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 20.0,
+          "currentChangePercent": -5.66
+        },
+        {
+          "code": "002326",
+          "market": 0,
+          "secid": "0.002326",
+          "name": "永太科技",
+          "price": 6.28,
+          "changePercent": 9.982486724853516,
+          "boardHeight": 1,
+          "firstSealTime": 93427,
+          "lastSealTime": 93427,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 13.06,
+          "currentChangePercent": -1.21
+        },
+        {
+          "code": "000847",
+          "market": 0,
+          "secid": "0.000847",
+          "name": "泰尔股份",
+          "price": 6.28,
+          "changePercent": 9.982486724853516,
+          "boardHeight": 1,
+          "firstSealTime": 93427,
+          "lastSealTime": 93427,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25"
+        },
+        {
+          "code": "002724",
+          "market": 0,
+          "secid": "0.002724",
+          "name": "海洋王",
+          "price": 13.86,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 132412,
+          "lastSealTime": 144203,
+          "brokenCount": 4,
+          "sector": "照明设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 12.53,
+          "currentChangePercent": -9.6
+        },
+        {
+          "code": "002172",
+          "market": 0,
+          "secid": "0.002172",
+          "name": "澳洋健康",
+          "price": 5.34,
+          "changePercent": 10.103093147277832,
+          "boardHeight": 1,
+          "firstSealTime": 132145,
+          "lastSealTime": 132145,
+          "brokenCount": 0,
+          "sector": "医疗服务",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 4.84,
+          "currentChangePercent": -9.36
+        },
+        {
+          "code": "600721",
+          "market": 1,
+          "secid": "1.600721",
+          "name": "百花医药",
+          "price": 9.01,
+          "changePercent": 10.01220989227295,
+          "boardHeight": 1,
+          "firstSealTime": 100908,
+          "lastSealTime": 130211,
+          "brokenCount": 1,
+          "sector": "医疗服务",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 8.9,
+          "currentChangePercent": -1.22
+        },
+        {
+          "code": "603626",
+          "market": 1,
+          "secid": "1.603626",
+          "name": "科森科技",
+          "price": 31.34,
+          "changePercent": 10.003510475158691,
+          "boardHeight": 1,
+          "firstSealTime": 94113,
+          "lastSealTime": 130022,
+          "brokenCount": 1,
+          "sector": "消费电子",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 29.63,
+          "currentChangePercent": -5.46
+        },
+        {
+          "code": "000837",
+          "market": 0,
+          "secid": "0.000837",
+          "name": "秦川机床",
+          "price": 12.43,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93421,
+          "lastSealTime": 93421,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 13.29,
+          "currentChangePercent": 6.92
+        },
+        {
+          "code": "301160",
+          "market": 0,
+          "secid": "0.301160",
+          "name": "翔楼新材",
+          "price": 36.42,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 102615,
+          "lastSealTime": 130130,
+          "brokenCount": 4,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 35.49,
+          "currentChangePercent": -2.55
+        },
+        {
+          "code": "001326",
+          "market": 0,
+          "secid": "0.001326",
+          "name": "联域股份",
+          "price": 63.88,
+          "changePercent": 10.005166053771973,
+          "boardHeight": 1,
+          "firstSealTime": 93154,
+          "lastSealTime": 93539,
+          "brokenCount": 2,
+          "sector": "照明设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 70.1,
+          "currentChangePercent": 9.74
+        },
+        {
+          "code": "603580",
+          "market": 1,
+          "secid": "1.603580",
+          "name": "艾艾精工",
+          "price": 45.07,
+          "changePercent": 10.007322311401367,
+          "boardHeight": 1,
+          "firstSealTime": 110741,
+          "lastSealTime": 110741,
+          "brokenCount": 0,
+          "sector": "塑料",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 41.79,
+          "currentChangePercent": -7.28
+        },
+        {
+          "code": "603028",
+          "market": 1,
+          "secid": "1.603028",
+          "name": "赛福天",
+          "price": 29.52,
+          "changePercent": 9.98509693145752,
+          "boardHeight": 1,
+          "firstSealTime": 93739,
+          "lastSealTime": 93739,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 6.15,
+          "currentChangePercent": -6.96
+        },
+        {
+          "code": "603270",
+          "market": 1,
+          "secid": "1.603270",
+          "name": "金帝股份",
+          "price": 33.24,
+          "changePercent": 9.99338150024414,
+          "boardHeight": 1,
+          "firstSealTime": 95000,
+          "lastSealTime": 95200,
+          "brokenCount": 1,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 31.06,
+          "currentChangePercent": -6.56
+        },
+        {
+          "code": "603113",
+          "market": 1,
+          "secid": "1.603113",
+          "name": "金能科技",
+          "price": 4.26,
+          "changePercent": 10.077519416809082,
+          "boardHeight": 1,
+          "firstSealTime": 105935,
+          "lastSealTime": 130844,
+          "brokenCount": 1,
+          "sector": "化学原料",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 4.18,
+          "currentChangePercent": -1.88
+        },
+        {
+          "code": "002979",
+          "market": 0,
+          "secid": "0.002979",
+          "name": "雷赛智能",
+          "price": 62.47,
+          "changePercent": 10.001760482788086,
+          "boardHeight": 1,
+          "firstSealTime": 101233,
+          "lastSealTime": 131915,
+          "brokenCount": 5,
+          "sector": "自动化设",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 61.02,
+          "currentChangePercent": -2.32
+        },
+        {
+          "code": "000026",
+          "market": 0,
+          "secid": "0.000026",
+          "name": "飞亚达",
+          "price": 31.12,
+          "changePercent": 10.003534317016602,
+          "boardHeight": 1,
+          "firstSealTime": 93614,
+          "lastSealTime": 93614,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 32.89,
+          "currentChangePercent": 6.1
+        },
+        {
+          "code": "600376",
+          "market": 1,
+          "secid": "1.600376",
+          "name": "首开股份",
+          "price": 3.22,
+          "changePercent": 9.897611618041992,
+          "boardHeight": 1,
+          "firstSealTime": 103045,
+          "lastSealTime": 103045,
+          "brokenCount": 0,
+          "sector": "房地产开",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 2.9,
+          "currentChangePercent": -9.94
+        },
+        {
+          "code": "002870",
+          "market": 0,
+          "secid": "0.002870",
+          "name": "香山股份",
+          "price": 37.66,
+          "changePercent": 9.988317489624023,
+          "boardHeight": 1,
+          "firstSealTime": 101303,
+          "lastSealTime": 101303,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 33.89,
+          "currentChangePercent": -10.01
+        },
+        {
+          "code": "000628",
+          "market": 0,
+          "secid": "0.000628",
+          "name": "高新发展",
+          "price": 45.41,
+          "changePercent": 10.00484561920166,
+          "boardHeight": 1,
+          "firstSealTime": 132439,
+          "lastSealTime": 134500,
+          "brokenCount": 6,
+          "sector": "房屋建设",
+          "lastLimitUpDate": "2026-12-24",
+          "breakDate": "2026-12-25",
+          "currentPrice": 43.58,
+          "currentChangePercent": -4.03
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "stocks": [
+        {
+          "code": "000573",
+          "market": 0,
+          "secid": "0.000573",
+          "name": "粤宏远A",
+          "price": 6.75,
+          "changePercent": 9.934853553771973,
+          "boardHeight": 5,
+          "firstSealTime": 93000,
+          "lastSealTime": 93000,
+          "brokenCount": 0,
+          "sector": "房地产开",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 7.2,
+          "currentChangePercent": -2.17
+        },
+        {
+          "code": "603696",
+          "market": 1,
+          "secid": "1.603696",
+          "name": "安记食品",
+          "price": 15.14,
+          "changePercent": 10.029069900512695,
+          "boardHeight": 2,
+          "firstSealTime": 103207,
+          "lastSealTime": 103207,
+          "brokenCount": 0,
+          "sector": "调味发酵",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 14.9,
+          "currentChangePercent": 0.27
+        },
+        {
+          "code": "000795",
+          "market": 0,
+          "secid": "0.000795",
+          "name": "英洛华",
+          "price": 10.09,
+          "changePercent": 10.032715797424316,
+          "boardHeight": 2,
+          "firstSealTime": 92500,
+          "lastSealTime": 140706,
+          "brokenCount": 4,
+          "sector": "金属新材",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 11.47,
+          "currentChangePercent": 8.0
+        },
+        {
+          "code": "002918",
+          "market": 0,
+          "secid": "0.002918",
+          "name": "蒙娜丽莎",
+          "price": 10.03,
+          "changePercent": 9.978070259094238,
+          "boardHeight": 2,
+          "firstSealTime": 93000,
+          "lastSealTime": 93203,
+          "brokenCount": 2,
+          "sector": "家居用品",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 8.69,
+          "currentChangePercent": -9.95
+        },
+        {
+          "code": "001278",
+          "market": 0,
+          "secid": "0.001278",
+          "name": "一彬科技",
+          "price": 14.85,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 130003,
+          "lastSealTime": 130003,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 13.92,
+          "currentChangePercent": -10.02
+        },
+        {
+          "code": "603578",
+          "market": 1,
+          "secid": "1.603578",
+          "name": "三星新材",
+          "price": 10.34,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93947,
+          "lastSealTime": 134744,
+          "brokenCount": 2,
+          "sector": "家电零部",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 9.34,
+          "currentChangePercent": 0.32
+        },
+        {
+          "code": "003012",
+          "market": 0,
+          "secid": "0.003012",
+          "name": "东鹏控股",
+          "price": 4.71,
+          "changePercent": 10.04672908782959,
+          "boardHeight": 1,
+          "firstSealTime": 130624,
+          "lastSealTime": 140921,
+          "brokenCount": 8,
+          "sector": "家居用品",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 4.69,
+          "currentChangePercent": 3.08
+        },
+        {
+          "code": "300056",
+          "market": 0,
+          "secid": "0.300056",
+          "name": "中创环保",
+          "price": 11.72,
+          "changePercent": 19.95905876159668,
+          "boardHeight": 1,
+          "firstSealTime": 144051,
+          "lastSealTime": 144921,
+          "brokenCount": 1,
+          "sector": "环保设备",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 7.51,
+          "currentChangePercent": -19.94
+        },
+        {
+          "code": "002242",
+          "market": 0,
+          "secid": "0.002242",
+          "name": "九阳股份",
+          "price": 37.03,
+          "changePercent": 10.011883735656738,
+          "boardHeight": 1,
+          "firstSealTime": 132257,
+          "lastSealTime": 143121,
+          "brokenCount": 4,
+          "sector": "小家电",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 30.0,
+          "currentChangePercent": -9.99
+        },
+        {
+          "code": "002191",
+          "market": 0,
+          "secid": "0.002191",
+          "name": "劲嘉股份",
+          "price": 3.61,
+          "changePercent": 10.060976028442383,
+          "boardHeight": 1,
+          "firstSealTime": 94251,
+          "lastSealTime": 142718,
+          "brokenCount": 2,
+          "sector": "包装印刷",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 3.45,
+          "currentChangePercent": 0.0
+        },
+        {
+          "code": "003043",
+          "market": 0,
+          "secid": "0.003043",
+          "name": "华亚智能",
+          "price": 45.9,
+          "changePercent": 9.99281120300293,
+          "boardHeight": 1,
+          "firstSealTime": 93536,
+          "lastSealTime": 93642,
+          "brokenCount": 1,
+          "sector": "半导体",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 47.54,
+          "currentChangePercent": -3.88
+        },
+        {
+          "code": "603880",
+          "market": 1,
+          "secid": "1.603880",
+          "name": "南卫股份",
+          "price": 9.47,
+          "changePercent": 9.988385200500488,
+          "boardHeight": 1,
+          "firstSealTime": 100458,
+          "lastSealTime": 130216,
+          "brokenCount": 3,
+          "sector": "医疗器械",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 8.1,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "605108",
+          "market": 1,
+          "secid": "1.605108",
+          "name": "同庆楼",
+          "price": 13.5,
+          "changePercent": 10.024450302124023,
+          "boardHeight": 1,
+          "firstSealTime": 93452,
+          "lastSealTime": 93655,
+          "brokenCount": 1,
+          "sector": "酒店餐饮",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 12.37,
+          "currentChangePercent": -3.36
+        },
+        {
+          "code": "002969",
+          "market": 0,
+          "secid": "0.002969",
+          "name": "嘉美包装",
+          "price": 9.54,
+          "changePercent": 10.034602165222168,
+          "boardHeight": 1,
+          "firstSealTime": 92500,
+          "lastSealTime": 92500,
+          "brokenCount": 0,
+          "sector": "包装印刷",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 11.15,
+          "currentChangePercent": 6.29
+        },
+        {
+          "code": "600467",
+          "market": 1,
+          "secid": "1.600467",
+          "name": "好当家",
+          "price": 3.38,
+          "changePercent": 10.0977201461792,
+          "boardHeight": 1,
+          "firstSealTime": 102159,
+          "lastSealTime": 102159,
+          "brokenCount": 0,
+          "sector": "渔业",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 2.99,
+          "currentChangePercent": -9.94
+        },
+        {
+          "code": "002005",
+          "market": 0,
+          "secid": "0.002005",
+          "name": "德豪润达",
+          "price": 2.18,
+          "changePercent": 10.1010103225708,
+          "boardHeight": 1,
+          "firstSealTime": 92500,
+          "lastSealTime": 92500,
+          "brokenCount": 0,
+          "sector": "小家电",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 2.46,
+          "currentChangePercent": 2.5
+        },
+        {
+          "code": "603307",
+          "market": 1,
+          "secid": "1.603307",
+          "name": "扬州金泉",
+          "price": 34.43,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 94852,
+          "lastSealTime": 95037,
+          "brokenCount": 1,
+          "sector": "服装家纺",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 33.16,
+          "currentChangePercent": -7.89
+        },
+        {
+          "code": "002696",
+          "market": 0,
+          "secid": "0.002696",
+          "name": "百洋股份",
+          "price": 8.35,
+          "changePercent": 10.013175010681152,
+          "boardHeight": 1,
+          "firstSealTime": 143057,
+          "lastSealTime": 144927,
+          "brokenCount": 2,
+          "sector": "饲料",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 7.76,
+          "currentChangePercent": -9.98
+        },
+        {
+          "code": "301655",
+          "market": 0,
+          "secid": "0.301655",
+          "name": "绿控传动",
+          "price": 21.38,
+          "changePercent": 19.97755241394043,
+          "boardHeight": 1,
+          "firstSealTime": 94245,
+          "lastSealTime": 131836,
+          "brokenCount": 5,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 20.16,
+          "currentChangePercent": -7.95
+        },
+        {
+          "code": "002584",
+          "market": 0,
+          "secid": "0.002584",
+          "name": "西陇科学",
+          "price": 8.36,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93457,
+          "lastSealTime": 135157,
+          "brokenCount": 4,
+          "sector": "电子化学",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 8.5,
+          "currentChangePercent": -1.73
+        },
+        {
+          "code": "002197",
+          "market": 0,
+          "secid": "0.002197",
+          "name": "证通电子",
+          "price": 9.72,
+          "changePercent": 9.954751014709473,
+          "boardHeight": 1,
+          "firstSealTime": 93815,
+          "lastSealTime": 145521,
+          "brokenCount": 8,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 8.67,
+          "currentChangePercent": -9.97
+        },
+        {
+          "code": "603335",
+          "market": 1,
+          "secid": "1.603335",
+          "name": "迪生力",
+          "price": 5.92,
+          "changePercent": 10.037175178527832,
+          "boardHeight": 1,
+          "firstSealTime": 140733,
+          "lastSealTime": 140733,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 5.93,
+          "currentChangePercent": -1.0
+        },
+        {
+          "code": "002519",
+          "market": 0,
+          "secid": "0.002519",
+          "name": "银河电子",
+          "price": 4.91,
+          "changePercent": 10.089685440063477,
+          "boardHeight": 1,
+          "firstSealTime": 93533,
+          "lastSealTime": 93533,
+          "brokenCount": 0,
+          "sector": "军工电子",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 5.02,
+          "currentChangePercent": 2.45
+        },
+        {
+          "code": "001296",
+          "market": 0,
+          "secid": "0.001296",
+          "name": "长江材料",
+          "price": 19.01,
+          "changePercent": 10.011573791503906,
+          "boardHeight": 1,
+          "firstSealTime": 94324,
+          "lastSealTime": 100224,
+          "brokenCount": 2,
+          "sector": "非金属材",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 17.74,
+          "currentChangePercent": -6.83
+        },
+        {
+          "code": "003039",
+          "market": 0,
+          "secid": "0.003039",
+          "name": "顺控发展",
+          "price": 13.77,
+          "changePercent": 9.984025001525879,
+          "boardHeight": 1,
+          "firstSealTime": 143036,
+          "lastSealTime": 143036,
+          "brokenCount": 0,
+          "sector": "环境治理",
+          "lastLimitUpDate": "2026-12-23",
+          "breakDate": "2026-12-24",
+          "currentPrice": 12.59,
+          "currentChangePercent": -3.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "stocks": [
+        {
+          "code": "000796",
+          "market": 0,
+          "secid": "0.000796",
+          "name": "凯撒旅业",
+          "price": 4.09,
+          "changePercent": 9.946236610412598,
+          "boardHeight": 3,
+          "firstSealTime": 93012,
+          "lastSealTime": 93203,
+          "brokenCount": 1,
+          "sector": "旅游及景",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 3.51,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "603712",
+          "market": 1,
+          "secid": "1.603712",
+          "name": "七一二",
+          "price": 13.82,
+          "changePercent": 10.03184700012207,
+          "boardHeight": 2,
+          "firstSealTime": 93727,
+          "lastSealTime": 130212,
+          "brokenCount": 2,
+          "sector": "军工电子",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 14.0,
+          "currentChangePercent": 1.38
+        },
+        {
+          "code": "000736",
+          "market": 0,
+          "secid": "0.000736",
+          "name": "中交发展",
+          "price": 4.38,
+          "changePercent": 10.050251007080078,
+          "boardHeight": 2,
+          "firstSealTime": 93000,
+          "lastSealTime": 93000,
+          "brokenCount": 0,
+          "sector": "房地产服",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 3.68,
+          "currentChangePercent": -5.88
+        },
+        {
+          "code": "001325",
+          "market": 0,
+          "secid": "0.001325",
+          "name": "元创股份",
+          "price": 39.45,
+          "changePercent": 10.011154174804688,
+          "boardHeight": 2,
+          "firstSealTime": 130636,
+          "lastSealTime": 143345,
+          "brokenCount": 6,
+          "sector": "橡胶",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 39.52,
+          "currentChangePercent": -4.31
+        },
+        {
+          "code": "605118",
+          "market": 1,
+          "secid": "1.605118",
+          "name": "力鼎光电",
+          "price": 29.29,
+          "changePercent": 9.98873519897461,
+          "boardHeight": 2,
+          "firstSealTime": 92502,
+          "lastSealTime": 150000,
+          "brokenCount": 7,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 25.32,
+          "currentChangePercent": -9.99
+        },
+        {
+          "code": "603293",
+          "market": 1,
+          "secid": "1.603293",
+          "name": "埃泰克",
+          "price": 33.96,
+          "changePercent": 10.00971794128418,
+          "boardHeight": 2,
+          "firstSealTime": 143416,
+          "lastSealTime": 143510,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 27.28,
+          "currentChangePercent": -9.97
+        },
+        {
+          "code": "002482",
+          "market": 0,
+          "secid": "0.002482",
+          "name": "广田集团",
+          "price": 1.07,
+          "changePercent": 10.30927848815918,
+          "boardHeight": 2,
+          "firstSealTime": 92500,
+          "lastSealTime": 92500,
+          "brokenCount": 0,
+          "sector": "装修装饰",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 1.21,
+          "currentChangePercent": 7.08
+        },
+        {
+          "code": "603080",
+          "market": 1,
+          "secid": "1.603080",
+          "name": "新疆火炬",
+          "price": 36.42,
+          "changePercent": 9.996979713439941,
+          "boardHeight": 2,
+          "firstSealTime": 111848,
+          "lastSealTime": 131830,
+          "brokenCount": 8,
+          "sector": "燃气Ⅱ",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 37.11,
+          "currentChangePercent": -3.86
+        },
+        {
+          "code": "603777",
+          "market": 1,
+          "secid": "1.603777",
+          "name": "来伊份",
+          "price": 14.51,
+          "changePercent": 10.00758171081543,
+          "boardHeight": 2,
+          "firstSealTime": 100313,
+          "lastSealTime": 133307,
+          "brokenCount": 1,
+          "sector": "休闲食品",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 12.48,
+          "currentChangePercent": -8.71
+        },
+        {
+          "code": "000525",
+          "market": 0,
+          "secid": "0.000525",
+          "name": "红太阳",
+          "price": 6.06,
+          "changePercent": 9.981851577758789,
+          "boardHeight": 2,
+          "firstSealTime": 111130,
+          "lastSealTime": 111130,
+          "brokenCount": 0,
+          "sector": "农化制品",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 5.39,
+          "currentChangePercent": -9.87
+        },
+        {
+          "code": "003026",
+          "market": 0,
+          "secid": "0.003026",
+          "name": "中晶科技",
+          "price": 29.02,
+          "changePercent": 10.00758171081543,
+          "boardHeight": 1,
+          "firstSealTime": 93648,
+          "lastSealTime": 145342,
+          "brokenCount": 4,
+          "sector": "半导体",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 28.96,
+          "currentChangePercent": -1.46
+        },
+        {
+          "code": "603178",
+          "market": 1,
+          "secid": "1.603178",
+          "name": "圣龙股份",
+          "price": 16.62,
+          "changePercent": 9.99338150024414,
+          "boardHeight": 1,
+          "firstSealTime": 93226,
+          "lastSealTime": 93226,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 14.17,
+          "currentChangePercent": -9.97
+        },
+        {
+          "code": "603677",
+          "market": 1,
+          "secid": "1.603677",
+          "name": "奇精机械",
+          "price": 15.4,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93324,
+          "lastSealTime": 93433,
+          "brokenCount": 1,
+          "sector": "家电零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 14.0,
+          "currentChangePercent": -10.03
+        },
+        {
+          "code": "002662",
+          "market": 0,
+          "secid": "0.002662",
+          "name": "峰璟股份",
+          "price": 2.77,
+          "changePercent": 9.920635223388672,
+          "boardHeight": 1,
+          "firstSealTime": 94227,
+          "lastSealTime": 95415,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 2.62,
+          "currentChangePercent": -2.96
+        },
+        {
+          "code": "603069",
+          "market": 1,
+          "secid": "1.603069",
+          "name": "海汽集团",
+          "price": 13.37,
+          "changePercent": 10.041152000427246,
+          "boardHeight": 1,
+          "firstSealTime": 103918,
+          "lastSealTime": 135942,
+          "brokenCount": 3,
+          "sector": "铁路公路",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 11.12,
+          "currentChangePercent": -9.96
+        },
+        {
+          "code": "603196",
+          "market": 1,
+          "secid": "1.603196",
+          "name": "璞源材料",
+          "price": 16.39,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 141422,
+          "lastSealTime": 141422,
+          "brokenCount": 0,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 17.36,
+          "currentChangePercent": -0.29
+        },
+        {
+          "code": "000908",
+          "market": 0,
+          "secid": "0.000908",
+          "name": "石药景峰",
+          "price": 4.94,
+          "changePercent": 10.022271156311035,
+          "boardHeight": 1,
+          "firstSealTime": 93127,
+          "lastSealTime": 93127,
+          "brokenCount": 0,
+          "sector": "化学制药",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 4.72,
+          "currentChangePercent": -7.81
+        },
+        {
+          "code": "603395",
+          "market": 1,
+          "secid": "1.603395",
+          "name": "红四方",
+          "price": 20.78,
+          "changePercent": 10.005293846130371,
+          "boardHeight": 1,
+          "firstSealTime": 130050,
+          "lastSealTime": 130050,
+          "brokenCount": 0,
+          "sector": "农化制品",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 21.65,
+          "currentChangePercent": -4.16
+        },
+        {
+          "code": "603352",
+          "market": 1,
+          "secid": "1.603352",
+          "name": "至信股份",
+          "price": 22.87,
+          "changePercent": 10.004810333251953,
+          "boardHeight": 1,
+          "firstSealTime": 95307,
+          "lastSealTime": 95307,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 21.6,
+          "currentChangePercent": -6.01
+        },
+        {
+          "code": "603719",
+          "market": 1,
+          "secid": "1.603719",
+          "name": "良品铺子",
+          "price": 10.13,
+          "changePercent": 9.989142417907715,
+          "boardHeight": 1,
+          "firstSealTime": 100257,
+          "lastSealTime": 100257,
+          "brokenCount": 0,
+          "sector": "休闲食品",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 10.59,
+          "currentChangePercent": 1.63
+        },
+        {
+          "code": "002642",
+          "market": 0,
+          "secid": "0.002642",
+          "name": "荣联科技",
+          "price": 12.93,
+          "changePercent": 10.042552947998047,
+          "boardHeight": 1,
+          "firstSealTime": 131715,
+          "lastSealTime": 134248,
+          "brokenCount": 3,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 11.82,
+          "currentChangePercent": -9.98
+        },
+        {
+          "code": "002366",
+          "market": 0,
+          "secid": "0.002366",
+          "name": "融发核电",
+          "price": 5.47,
+          "changePercent": 10.060362815856934,
+          "boardHeight": 1,
+          "firstSealTime": 102703,
+          "lastSealTime": 132018,
+          "brokenCount": 1,
+          "sector": "其他电源",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 5.02,
+          "currentChangePercent": -6.17
+        },
+        {
+          "code": "002406",
+          "market": 0,
+          "secid": "0.002406",
+          "name": "远东传动",
+          "price": 7.11,
+          "changePercent": 10.061920166015625,
+          "boardHeight": 1,
+          "firstSealTime": 133057,
+          "lastSealTime": 133057,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 6.71,
+          "currentChangePercent": -10.05
+        },
+        {
+          "code": "301268",
+          "market": 0,
+          "secid": "0.301268",
+          "name": "铭利达",
+          "price": 11.04,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 93321,
+          "lastSealTime": 93321,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-22",
+          "breakDate": "2026-12-23",
+          "currentPrice": 10.76,
+          "currentChangePercent": -7.8
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "stocks": [
+        {
+          "code": "002045",
+          "market": 0,
+          "secid": "0.002045",
+          "name": "国光电器",
+          "price": 14.81,
+          "changePercent": 10.029717445373535,
+          "boardHeight": 4,
+          "firstSealTime": 93009,
+          "lastSealTime": 145309,
+          "brokenCount": 18,
+          "sector": "消费电子",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 11.66,
+          "currentChangePercent": 0.87
+        },
+        {
+          "code": "002368",
+          "market": 0,
+          "secid": "0.002368",
+          "name": "太极股份",
+          "price": 15.75,
+          "changePercent": 9.98603343963623,
+          "boardHeight": 3,
+          "firstSealTime": 93018,
+          "lastSealTime": 93018,
+          "brokenCount": 0,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 18.0,
+          "currentChangePercent": -5.36
+        },
+        {
+          "code": "002583",
+          "market": 0,
+          "secid": "0.002583",
+          "name": "海能达",
+          "price": 11.28,
+          "changePercent": 10.04878044128418,
+          "boardHeight": 3,
+          "firstSealTime": 92500,
+          "lastSealTime": 92500,
+          "brokenCount": 0,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 10.04,
+          "currentChangePercent": -9.96
+        },
+        {
+          "code": "000888",
+          "market": 0,
+          "secid": "0.000888",
+          "name": "峨眉山A",
+          "price": 16.46,
+          "changePercent": 10.026738166809082,
+          "boardHeight": 2,
+          "firstSealTime": 93139,
+          "lastSealTime": 94112,
+          "brokenCount": 2,
+          "sector": "旅游及景",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 19.83,
+          "currentChangePercent": 7.42
+        },
+        {
+          "code": "601360",
+          "market": 1,
+          "secid": "1.601360",
+          "name": "三六零",
+          "price": 8.76,
+          "changePercent": 10.050251007080078,
+          "boardHeight": 1,
+          "firstSealTime": 93150,
+          "lastSealTime": 93150,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 9.08,
+          "currentChangePercent": 0.11
+        },
+        {
+          "code": "688489",
+          "market": 1,
+          "secid": "1.688489",
+          "name": "三未信安",
+          "price": 55.8,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 93131,
+          "lastSealTime": 93313,
+          "brokenCount": 2,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 56.45,
+          "currentChangePercent": -0.65
+        },
+        {
+          "code": "601595",
+          "market": 1,
+          "secid": "1.601595",
+          "name": "上海电影",
+          "price": 30.26,
+          "changePercent": 9.99636459350586,
+          "boardHeight": 1,
+          "firstSealTime": 100326,
+          "lastSealTime": 100326,
+          "brokenCount": 0,
+          "sector": "影视院线",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 26.09,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "001220",
+          "market": 0,
+          "secid": "0.001220",
+          "name": "世盟股份",
+          "price": 30.04,
+          "changePercent": 9.996337890625,
+          "boardHeight": 1,
+          "firstSealTime": 130839,
+          "lastSealTime": 130839,
+          "brokenCount": 0,
+          "sector": "物流",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 27.5,
+          "currentChangePercent": -4.84
+        },
+        {
+          "code": "600536",
+          "market": 1,
+          "secid": "1.600536",
+          "name": "中国软件",
+          "price": 31.57,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 94445,
+          "lastSealTime": 94542,
+          "brokenCount": 1,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 30.5,
+          "currentChangePercent": -0.03
+        },
+        {
+          "code": "002021",
+          "market": 0,
+          "secid": "0.002021",
+          "name": "中捷资源",
+          "price": 2.27,
+          "changePercent": 10.194174766540527,
+          "boardHeight": 1,
+          "firstSealTime": 105521,
+          "lastSealTime": 111109,
+          "brokenCount": 1,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 2.2,
+          "currentChangePercent": -5.98
+        },
+        {
+          "code": "002912",
+          "market": 0,
+          "secid": "0.002912",
+          "name": "中新赛克",
+          "price": 23.93,
+          "changePercent": 10.022988319396973,
+          "boardHeight": 1,
+          "firstSealTime": 93903,
+          "lastSealTime": 93903,
+          "brokenCount": 0,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 22.75,
+          "currentChangePercent": 4.6
+        },
+        {
+          "code": "301047",
+          "market": 0,
+          "secid": "0.301047",
+          "name": "义翘神州",
+          "price": 103.57,
+          "changePercent": 19.997682571411133,
+          "boardHeight": 1,
+          "firstSealTime": 95615,
+          "lastSealTime": 95615,
+          "brokenCount": 0,
+          "sector": "生物制品",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 104.39,
+          "currentChangePercent": -3.97
+        },
+        {
+          "code": "002432",
+          "market": 0,
+          "secid": "0.002432",
+          "name": "九安医疗",
+          "price": 69.85,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 111830,
+          "lastSealTime": 141530,
+          "brokenCount": 3,
+          "sector": "医疗器械",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 62.19,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "688225",
+          "market": 1,
+          "secid": "1.688225",
+          "name": "亚信集团",
+          "price": 17.86,
+          "changePercent": 20.02688217163086,
+          "boardHeight": 1,
+          "firstSealTime": 94548,
+          "lastSealTime": 100054,
+          "brokenCount": 2,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 18.29,
+          "currentChangePercent": 7.91
+        },
+        {
+          "code": "002987",
+          "market": 0,
+          "secid": "0.002987",
+          "name": "京北方",
+          "price": 11.97,
+          "changePercent": 10.01838207244873,
+          "boardHeight": 1,
+          "firstSealTime": 105709,
+          "lastSealTime": 105709,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 12.46,
+          "currentChangePercent": 0.65
+        },
+        {
+          "code": "002317",
+          "market": 0,
+          "secid": "0.002317",
+          "name": "众生药业",
+          "price": 22.26,
+          "changePercent": 9.98023796081543,
+          "boardHeight": 1,
+          "firstSealTime": 105618,
+          "lastSealTime": 110812,
+          "brokenCount": 1,
+          "sector": "中药Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 22.61,
+          "currentChangePercent": -1.14
+        },
+        {
+          "code": "605186",
+          "market": 1,
+          "secid": "1.605186",
+          "name": "健麾信息",
+          "price": 21.52,
+          "changePercent": 10.0204496383667,
+          "boardHeight": 1,
+          "firstSealTime": 100540,
+          "lastSealTime": 133640,
+          "brokenCount": 3,
+          "sector": "自动化设",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 18.8,
+          "currentChangePercent": -8.96
+        },
+        {
+          "code": "002878",
+          "market": 0,
+          "secid": "0.002878",
+          "name": "元隆雅图",
+          "price": 12.27,
+          "changePercent": 10.044842720031738,
+          "boardHeight": 1,
+          "firstSealTime": 93454,
+          "lastSealTime": 94036,
+          "brokenCount": 1,
+          "sector": "广告营销",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 10.78,
+          "currentChangePercent": -8.64
+        },
+        {
+          "code": "002131",
+          "market": 0,
+          "secid": "0.002131",
+          "name": "利欧股份",
+          "price": 4.35,
+          "changePercent": 10.126582145690918,
+          "boardHeight": 1,
+          "firstSealTime": 111642,
+          "lastSealTime": 111642,
+          "brokenCount": 0,
+          "sector": "广告营销",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 4.06,
+          "currentChangePercent": -9.17
+        },
+        {
+          "code": "002506",
+          "market": 0,
+          "secid": "0.002506",
+          "name": "协鑫集成",
+          "price": 1.62,
+          "changePercent": 10.204081535339355,
+          "boardHeight": 1,
+          "firstSealTime": 102921,
+          "lastSealTime": 103012,
+          "brokenCount": 1,
+          "sector": "光伏设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 1.33,
+          "currentChangePercent": -8.9
+        },
+        {
+          "code": "300921",
+          "market": 0,
+          "secid": "0.300921",
+          "name": "南凌科技",
+          "price": 16.06,
+          "changePercent": 20.029895782470703,
+          "boardHeight": 1,
+          "firstSealTime": 144654,
+          "lastSealTime": 144654,
+          "brokenCount": 0,
+          "sector": "通信服务",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 17.12,
+          "currentChangePercent": 7.07
+        },
+        {
+          "code": "003029",
+          "market": 0,
+          "secid": "0.003029",
+          "name": "吉大正元",
+          "price": 23.67,
+          "changePercent": 9.990706443786621,
+          "boardHeight": 1,
+          "firstSealTime": 93054,
+          "lastSealTime": 93054,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 25.11,
+          "currentChangePercent": 5.99
+        },
+        {
+          "code": "003004",
+          "market": 0,
+          "secid": "0.003004",
+          "name": "声迅股份",
+          "price": 44.32,
+          "changePercent": 10.002481460571289,
+          "boardHeight": 1,
+          "firstSealTime": 100833,
+          "lastSealTime": 104621,
+          "brokenCount": 2,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 35.57,
+          "currentChangePercent": -6.69
+        },
+        {
+          "code": "001311",
+          "market": 0,
+          "secid": "0.001311",
+          "name": "多利科技",
+          "price": 16.7,
+          "changePercent": 10.013175010681152,
+          "boardHeight": 1,
+          "firstSealTime": 135530,
+          "lastSealTime": 135530,
+          "brokenCount": 0,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 15.94,
+          "currentChangePercent": -4.55
+        },
+        {
+          "code": "600611",
+          "market": 1,
+          "secid": "1.600611",
+          "name": "大众交通",
+          "price": 4.18,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93002,
+          "lastSealTime": 93002,
+          "brokenCount": 0,
+          "sector": "铁路公路",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 3.8,
+          "currentChangePercent": -4.28
+        },
+        {
+          "code": "002238",
+          "market": 0,
+          "secid": "0.002238",
+          "name": "天威视讯",
+          "price": 6.05,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 94054,
+          "lastSealTime": 94054,
+          "brokenCount": 0,
+          "sector": "电视广播",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 5.18,
+          "currentChangePercent": -7.33
+        },
+        {
+          "code": "603895",
+          "market": 1,
+          "secid": "1.603895",
+          "name": "天永智能",
+          "price": 27.06,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 100948,
+          "lastSealTime": 110448,
+          "brokenCount": 1,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 25.13,
+          "currentChangePercent": -5.74
+        },
+        {
+          "code": "603956",
+          "market": 1,
+          "secid": "1.603956",
+          "name": "威派格",
+          "price": 7.66,
+          "changePercent": 10.05747127532959,
+          "boardHeight": 1,
+          "firstSealTime": 111904,
+          "lastSealTime": 111904,
+          "brokenCount": 0,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 6.71,
+          "currentChangePercent": -9.93
+        },
+        {
+          "code": "600165",
+          "market": 1,
+          "secid": "1.600165",
+          "name": "宁科生物",
+          "price": 2.6,
+          "changePercent": 10.169490814208984,
+          "boardHeight": 1,
+          "firstSealTime": 100349,
+          "lastSealTime": 100349,
+          "brokenCount": 0,
+          "sector": "化学制品",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 2.51,
+          "currentChangePercent": -4.2
+        },
+        {
+          "code": "300674",
+          "market": 0,
+          "secid": "0.300674",
+          "name": "宇信科技",
+          "price": 19.52,
+          "changePercent": 19.975414276123047,
+          "boardHeight": 1,
+          "firstSealTime": 93718,
+          "lastSealTime": 93718,
+          "brokenCount": 0,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 21.85,
+          "currentChangePercent": -3.74
+        },
+        {
+          "code": "688023",
+          "market": 1,
+          "secid": "1.688023",
+          "name": "安恒信息",
+          "price": 55.66,
+          "changePercent": 20.008625030517578,
+          "boardHeight": 1,
+          "firstSealTime": 93253,
+          "lastSealTime": 93253,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 59.37,
+          "currentChangePercent": 5.08
+        },
+        {
+          "code": "300473",
+          "market": 0,
+          "secid": "0.300473",
+          "name": "德尔股份",
+          "price": 59.89,
+          "changePercent": 19.99599266052246,
+          "boardHeight": 1,
+          "firstSealTime": 100054,
+          "lastSealTime": 100357,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 56.63,
+          "currentChangePercent": -7.51
+        },
+        {
+          "code": "300307",
+          "market": 0,
+          "secid": "0.300307",
+          "name": "慈星股份",
+          "price": 9.92,
+          "changePercent": 19.95163345336914,
+          "boardHeight": 1,
+          "firstSealTime": 93448,
+          "lastSealTime": 93930,
+          "brokenCount": 1,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 8.52,
+          "currentChangePercent": -8.88
+        },
+        {
+          "code": "300229",
+          "market": 0,
+          "secid": "0.300229",
+          "name": "拓尔思",
+          "price": 14.64,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 105254,
+          "lastSealTime": 105254,
+          "brokenCount": 0,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 13.4,
+          "currentChangePercent": -4.96
+        },
+        {
+          "code": "002139",
+          "market": 0,
+          "secid": "0.002139",
+          "name": "拓邦股份",
+          "price": 11.91,
+          "changePercent": 9.972298622131348,
+          "boardHeight": 1,
+          "firstSealTime": 111842,
+          "lastSealTime": 130548,
+          "brokenCount": 1,
+          "sector": "消费电子",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 12.24,
+          "currentChangePercent": -1.61
+        },
+        {
+          "code": "605398",
+          "market": 1,
+          "secid": "1.605398",
+          "name": "新炬网络",
+          "price": 23.03,
+          "changePercent": 9.980897903442383,
+          "boardHeight": 1,
+          "firstSealTime": 94556,
+          "lastSealTime": 95156,
+          "brokenCount": 4,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 19.47,
+          "currentChangePercent": -7.59
+        },
+        {
+          "code": "002076",
+          "market": 0,
+          "secid": "0.002076",
+          "name": "星光股份",
+          "price": 2.24,
+          "changePercent": 9.803921699523926,
+          "boardHeight": 1,
+          "firstSealTime": 95303,
+          "lastSealTime": 101657,
+          "brokenCount": 1,
+          "sector": "照明设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 1.94,
+          "currentChangePercent": -7.62
+        },
+        {
+          "code": "603039",
+          "market": 1,
+          "secid": "1.603039",
+          "name": "泛微网络",
+          "price": 34.62,
+          "changePercent": 10.009532928466797,
+          "boardHeight": 1,
+          "firstSealTime": 105507,
+          "lastSealTime": 141016,
+          "brokenCount": 2,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 34.12,
+          "currentChangePercent": -2.82
+        },
+        {
+          "code": "600797",
+          "market": 1,
+          "secid": "1.600797",
+          "name": "浙大网新",
+          "price": 9.45,
+          "changePercent": 10.011641502380371,
+          "boardHeight": 1,
+          "firstSealTime": 94457,
+          "lastSealTime": 102542,
+          "brokenCount": 1,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 7.02,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "603119",
+          "market": 1,
+          "secid": "1.603119",
+          "name": "浙江荣泰",
+          "price": 71.82,
+          "changePercent": 10.001531600952148,
+          "boardHeight": 1,
+          "firstSealTime": 95913,
+          "lastSealTime": 100258,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 72.9,
+          "currentChangePercent": -0.48
+        },
+        {
+          "code": "002099",
+          "market": 0,
+          "secid": "0.002099",
+          "name": "海翔药业",
+          "price": 6.44,
+          "changePercent": 10.085470199584961,
+          "boardHeight": 1,
+          "firstSealTime": 93715,
+          "lastSealTime": 94615,
+          "brokenCount": 2,
+          "sector": "化学制药",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 6.17,
+          "currentChangePercent": -3.59
+        },
+        {
+          "code": "603108",
+          "market": 1,
+          "secid": "1.603108",
+          "name": "润达医疗",
+          "price": 8.05,
+          "changePercent": 9.972677230834961,
+          "boardHeight": 1,
+          "firstSealTime": 94705,
+          "lastSealTime": 95838,
+          "brokenCount": 1,
+          "sector": "医药商业",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 7.07,
+          "currentChangePercent": -6.36
+        },
+        {
+          "code": "000058",
+          "market": 0,
+          "secid": "0.000058",
+          "name": "深 赛 格",
+          "price": 6.19,
+          "changePercent": 9.946714401245117,
+          "boardHeight": 1,
+          "firstSealTime": 142512,
+          "lastSealTime": 142512,
+          "brokenCount": 0,
+          "sector": "一般零售",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 6.11,
+          "currentChangePercent": 0.66
+        },
+        {
+          "code": "603955",
+          "market": 1,
+          "secid": "1.603955",
+          "name": "灵动股份",
+          "price": 32.52,
+          "changePercent": 10.013531684875488,
+          "boardHeight": 1,
+          "firstSealTime": 93909,
+          "lastSealTime": 93909,
+          "brokenCount": 0,
+          "sector": "基础建设",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 30.05,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "301080",
+          "market": 0,
+          "secid": "0.301080",
+          "name": "百普赛斯",
+          "price": 88.34,
+          "changePercent": 19.99456787109375,
+          "boardHeight": 1,
+          "firstSealTime": 112048,
+          "lastSealTime": 112048,
+          "brokenCount": 0,
+          "sector": "生物制品",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 90.4,
+          "currentChangePercent": -2.01
+        },
+        {
+          "code": "688131",
+          "market": 1,
+          "secid": "1.688131",
+          "name": "皓元医药",
+          "price": 108.6,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 103603,
+          "lastSealTime": 112415,
+          "brokenCount": 2,
+          "sector": "医疗服务",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 105.01,
+          "currentChangePercent": -1.68
+        },
+        {
+          "code": "605488",
+          "market": 1,
+          "secid": "1.605488",
+          "name": "福莱新材",
+          "price": 54.96,
+          "changePercent": 10.00800609588623,
+          "boardHeight": 1,
+          "firstSealTime": 103617,
+          "lastSealTime": 141238,
+          "brokenCount": 3,
+          "sector": "塑料",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 47.34,
+          "currentChangePercent": -10.0
+        },
+        {
+          "code": "600234",
+          "market": 1,
+          "secid": "1.600234",
+          "name": "科新发展",
+          "price": 16.17,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 93017,
+          "lastSealTime": 93108,
+          "brokenCount": 1,
+          "sector": "装修装饰",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 16.1,
+          "currentChangePercent": -10.01
+        },
+        {
+          "code": "603171",
+          "market": 1,
+          "secid": "1.603171",
+          "name": "税友股份",
+          "price": 41.59,
+          "changePercent": 9.997355461120605,
+          "boardHeight": 1,
+          "firstSealTime": 93934,
+          "lastSealTime": 93952,
+          "brokenCount": 1,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 41.8,
+          "currentChangePercent": -1.53
+        },
+        {
+          "code": "605289",
+          "market": 1,
+          "secid": "1.605289",
+          "name": "罗曼股份",
+          "price": 67.84,
+          "changePercent": 10.004864692687988,
+          "boardHeight": 1,
+          "firstSealTime": 100459,
+          "lastSealTime": 134820,
+          "brokenCount": 1,
+          "sector": "装修装饰",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 55.27,
+          "currentChangePercent": -5.97
+        },
+        {
+          "code": "600391",
+          "market": 1,
+          "secid": "1.600391",
+          "name": "航发科技",
+          "price": 36.75,
+          "changePercent": 9.997007369995117,
+          "boardHeight": 1,
+          "firstSealTime": 111925,
+          "lastSealTime": 132240,
+          "brokenCount": 1,
+          "sector": "航空装备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 35.5,
+          "currentChangePercent": 0.85
+        },
+        {
+          "code": "600996",
+          "market": 1,
+          "secid": "1.600996",
+          "name": "贵广网络",
+          "price": 5.63,
+          "changePercent": 9.9609375,
+          "boardHeight": 1,
+          "firstSealTime": 112144,
+          "lastSealTime": 112144,
+          "brokenCount": 0,
+          "sector": "电视广播",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 4.73,
+          "currentChangePercent": -6.89
+        },
+        {
+          "code": "688137",
+          "market": 1,
+          "secid": "1.688137",
+          "name": "近岸蛋白",
+          "price": 126.24,
+          "changePercent": 20,
+          "boardHeight": 1,
+          "firstSealTime": 105109,
+          "lastSealTime": 105109,
+          "brokenCount": 0,
+          "sector": "生物制品",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 114.56,
+          "currentChangePercent": -7.39
+        },
+        {
+          "code": "002491",
+          "market": 0,
+          "secid": "0.002491",
+          "name": "通鼎互联",
+          "price": 14.05,
+          "changePercent": 10.023492813110352,
+          "boardHeight": 1,
+          "firstSealTime": 95903,
+          "lastSealTime": 102500,
+          "brokenCount": 1,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 11.19,
+          "currentChangePercent": -6.44
+        },
+        {
+          "code": "600446",
+          "market": 1,
+          "secid": "1.600446",
+          "name": "金证股份",
+          "price": 10.26,
+          "changePercent": 9.967845916748047,
+          "boardHeight": 1,
+          "firstSealTime": 143723,
+          "lastSealTime": 143723,
+          "brokenCount": 0,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 10.52,
+          "currentChangePercent": 2.14
+        },
+        {
+          "code": "002530",
+          "market": 0,
+          "secid": "0.002530",
+          "name": "金财互联",
+          "price": 7.17,
+          "changePercent": 9.969325065612793,
+          "boardHeight": 1,
+          "firstSealTime": 130215,
+          "lastSealTime": 135121,
+          "brokenCount": 3,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 7.45,
+          "currentChangePercent": 0.54
+        },
+        {
+          "code": "603926",
+          "market": 1,
+          "secid": "1.603926",
+          "name": "铁流股份",
+          "price": 27.2,
+          "changePercent": 9.987869262695312,
+          "boardHeight": 1,
+          "firstSealTime": 110334,
+          "lastSealTime": 110431,
+          "brokenCount": 1,
+          "sector": "汽车零部",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 30.64,
+          "currentChangePercent": -1.54
+        },
+        {
+          "code": "600650",
+          "market": 1,
+          "secid": "1.600650",
+          "name": "锦江在线",
+          "price": 10.13,
+          "changePercent": 9.989142417907715,
+          "boardHeight": 1,
+          "firstSealTime": 93204,
+          "lastSealTime": 102746,
+          "brokenCount": 3,
+          "sector": "铁路公路",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 9.4,
+          "currentChangePercent": -5.53
+        },
+        {
+          "code": "603051",
+          "market": 1,
+          "secid": "1.603051",
+          "name": "鹿山新材",
+          "price": 35.39,
+          "changePercent": 10.00932502746582,
+          "boardHeight": 1,
+          "firstSealTime": 93212,
+          "lastSealTime": 93212,
+          "brokenCount": 0,
+          "sector": "化学制品",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 31.66,
+          "currentChangePercent": -10.01
+        },
+        {
+          "code": "605577",
+          "market": 1,
+          "secid": "1.605577",
+          "name": "龙版传媒",
+          "price": 17.39,
+          "changePercent": 9.993674278259277,
+          "boardHeight": 1,
+          "firstSealTime": 103158,
+          "lastSealTime": 105158,
+          "brokenCount": 1,
+          "sector": "出版",
+          "lastLimitUpDate": "2026-12-21",
+          "breakDate": "2026-12-22",
+          "currentPrice": 14.9,
+          "currentChangePercent": -10.02
+        }
+      ]
+    }
+  ],
+  "brokenCount": 155,
+  "tenDayGainers": {
+    "asOf": "2026-12-25",
+    "startDate": "2026-12-11",
+    "windowSessions": 10,
+    "exclusions": [
+      "ST",
+      "北交所",
+      "上市不足10个交易日"
+    ],
+    "totalStocks": 5584,
+    "eligibleStocks": 5019,
+    "failures": 565,
+    "top": [
+      {
+        "code": "000573",
+        "name": "粤宏远A",
+        "market": "sz000573",
+        "gain": 78.66,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 4.03,
+        "endClose": 7.2,
+        "changePercent": -2.17,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 46.05,
+        "rank": 1
+      },
+      {
+        "code": "603080",
+        "name": "新疆火炬",
+        "market": "sh603080",
+        "gain": 53.41,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 24.19,
+        "endClose": 37.11,
+        "changePercent": -3.86,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 48.53,
+        "rank": 2
+      },
+      {
+        "code": "688435",
+        "name": "英方软件",
+        "market": "sh688435",
+        "gain": 51.94,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 24.8,
+        "endClose": 37.68,
+        "changePercent": 9.73,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 20.49,
+        "rank": 3
+      },
+      {
+        "code": "300508",
+        "name": "维宏股份",
+        "market": "sz300508",
+        "gain": 51.44,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 42.4,
+        "endClose": 64.21,
+        "changePercent": 0.33,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 51.5,
+        "rank": 4
+      },
+      {
+        "code": "300258",
+        "name": "精锻科技",
+        "market": "sz300258",
+        "gain": 49.88,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 8.5,
+        "endClose": 12.74,
+        "changePercent": -1.55,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 69.81,
+        "rank": 5
+      },
+      {
+        "code": "002101",
+        "name": "广东鸿图",
+        "market": "sz002101",
+        "gain": 49.3,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 7.14,
+        "endClose": 10.66,
+        "changePercent": 10.01,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 68.54,
+        "rank": 6
+      },
+      {
+        "code": "603307",
+        "name": "扬州金泉",
+        "market": "sh603307",
+        "gain": 47.05,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 22.55,
+        "endClose": 33.16,
+        "changePercent": -7.89,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 30.12,
+        "rank": 7
+      },
+      {
+        "code": "000795",
+        "name": "英洛华",
+        "market": "sz000795",
+        "gain": 46.68,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 7.82,
+        "endClose": 11.47,
+        "changePercent": 8,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 118.66,
+        "rank": 8
+      },
+      {
+        "code": "300488",
+        "name": "恒锋工具",
+        "market": "sz300488",
+        "gain": 46.59,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 33.12,
+        "endClose": 48.55,
+        "changePercent": 0.71,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 85.34,
+        "rank": 9
+      },
+      {
+        "code": "603926",
+        "name": "铁流股份",
+        "market": "sh603926",
+        "gain": 46.32,
+        "startDate": "2026-12-11",
+        "endDate": "2026-12-25",
+        "startClose": 20.94,
+        "endClose": 30.64,
+        "changePercent": -1.54,
+        "totalMarketCapYi": null,
+        "floatMarketCapYi": 66.55,
+        "rank": 10
+      }
+    ],
+    "fetchedAt": "2026-12-28T17:01:30+08:00"
+  },
+  "sources": {
+    "broken": "东方财富涨停/炸板池，按最后上板日分组；最新交易日未继续涨停视为断板",
+    "quotes": "新浪历史日线（前复权）",
+    "quoteCoverage": 0.994
+  }
+};
+
+  </script>
+  <script>
 /*
  * 盘眼股票池与资金偏好模型
  * - 我的股票池：手工维护
@@ -163878,10 +167297,13 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
 
   const STORAGE_KEY = "pan-eye-stock-pools-v1";
   const SYNC_API = `${String(window.PAN_EYE_REFRESH_API || "").replace(/\/+$/, "")}/pools`;
+  const IS_FILE_PREVIEW = window.location.protocol === "file:";
   const MODEL_DATA = window.POOL_MODEL_DATA || { events: [], generatedFrom: {} };
+  const DYNAMIC_DATA = window.STOCK_POOL_DATA || null;
   const DEFAULT_POOL_ID = "my-three";
   let state = loadState();
-  let selectedId = DEFAULT_POOL_ID;
+  let selectedId = "dynamic:broken";
+  let selectedBrokenDate = null;
   let syncKey = null;
   let syncTimer = null;
 
@@ -163899,6 +167321,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
         }
       ],
       models: [],
+      orders: {},
       sync: { enabled: false, syncId: "" }
     };
   }
@@ -163911,6 +167334,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
         saved.pools.unshift(defaultState().pools[0]);
       }
       saved.models = Array.isArray(saved.models) ? saved.models : [];
+      saved.orders = saved.orders && typeof saved.orders === "object" ? saved.orders : {};
       saved.sync = saved.sync && typeof saved.sync === "object"
         ? { enabled: Boolean(saved.sync.enabled), syncId: String(saved.sync.syncId || "") }
         : { enabled: false, syncId: "" };
@@ -163941,7 +167365,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
   }
 
   function normalizeKey(value) {
-    return String(value || "").replace(/\s+/g, "").toUpperCase();
+    return String(value || "").normalize("NFKC").replace(/\s+/g, "").toUpperCase();
   }
 
   function uid(prefix) {
@@ -164190,6 +167614,187 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
     `;
   }
 
+  function dynamicBrokenGroups() {
+    return Array.isArray(DYNAMIC_DATA?.brokenGroups) ? DYNAMIC_DATA.brokenGroups : [];
+  }
+
+  function brokenStockOrder(date) {
+    const group = dynamicBrokenGroups().find((item) => item.date === date);
+    const stocks = Array.isArray(group?.stocks) ? group.stocks : [];
+    const byCode = new Map(stocks.map((stock) => [String(stock.code), stock]));
+    const saved = Array.isArray(state.orders?.[date]) ? state.orders[date] : [];
+    const ordered = [];
+    const seen = new Set();
+    for (const code of saved) {
+      const key = String(code);
+      if (!seen.has(key) && byCode.has(key)) {
+        ordered.push(byCode.get(key));
+        seen.add(key);
+      }
+    }
+    for (const stock of stocks) {
+      const key = String(stock.code);
+      if (!seen.has(key)) {
+        ordered.push(stock);
+        seen.add(key);
+      }
+    }
+    return ordered;
+  }
+
+  function moveBrokenStock(date, code, direction) {
+    const order = brokenStockOrder(date).map((stock) => String(stock.code));
+    const index = order.indexOf(String(code));
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    state.orders = state.orders && typeof state.orders === "object" ? state.orders : {};
+    state.orders[date] = order;
+    persist();
+  }
+
+  function shortDate(date) {
+    return date ? date.slice(5).replace("-", ".") : "—";
+  }
+
+  function renderBrokenStockRows(date, stocks) {
+    if (!stocks.length) {
+      const tradingDates = Array.isArray(DYNAMIC_DATA?.tradingDates) ? DYNAMIC_DATA.tradingDates : [];
+      const latest = tradingDates[tradingDates.length - 1];
+      const message = date === latest
+        ? "今天上板的股票还没有断板，后续断板后会进入这一组；上板日满 5 个交易日后自动移出。"
+        : "这一组暂时没有断板股票。";
+      return `<div class="pool-empty"><strong>${shortDate(date)} 上板暂无断板</strong><p>${message}</p></div>`;
+    }
+    return `
+      <div class="pool-table broken-table">
+        <div class="pool-table-head broken-head">
+          <span>排序</span><span>股票</span><span>上板高度</span><span>上板价 / 当日涨幅</span><span>最新价 / 涨跌</span><span>板块</span><span>断板日</span><span>操作</span>
+        </div>
+        ${stocks.map((stock, index) => `
+          <article class="pool-row broken-row" data-broken-row="${escapeHtml(stock.code)}">
+            <div class="broken-order">
+              <button type="button" data-broken-move="up" data-broken-date="${escapeHtml(date)}" data-broken-code="${escapeHtml(stock.code)}" ${index === 0 ? "disabled" : ""} aria-label="上移">↑</button>
+              <button type="button" data-broken-move="down" data-broken-date="${escapeHtml(date)}" data-broken-code="${escapeHtml(stock.code)}" ${index === stocks.length - 1 ? "disabled" : ""} aria-label="下移">↓</button>
+            </div>
+            <div class="pool-stock-name">
+              <button type="button" data-pool-open-stock="${escapeHtml(stock.name)}">
+                <strong>${escapeHtml(stock.name)}</strong><code>${escapeHtml(stock.code)}</code>
+              </button>
+            </div>
+            <div><span class="pool-status is-broken">${Number(stock.boardHeight) || "—"}板断板</span></div>
+            <div class="pool-quote">
+              <strong>${stock.price == null ? "—" : escapeHtml(stock.price)}</strong>
+              <small>${escapeHtml(percent(stock.changePercent))}</small>
+            </div>
+            <div class="pool-quote">
+              <strong>${stock.currentPrice == null ? "—" : escapeHtml(stock.currentPrice)}</strong>
+              <small>${escapeHtml(percent(stock.currentChangePercent))}</small>
+            </div>
+            <div class="pool-tags"><span>${escapeHtml(stock.sector || "—")}</span></div>
+            <div class="pool-quote">
+              <strong>${shortDate(stock.breakDate)}</strong>
+              <small>上板 ${shortDate(stock.lastLimitUpDate)}</small>
+            </div>
+            <div class="pool-row-actions">
+              <button type="button" data-pool-open-stock="${escapeHtml(stock.name)}">详情</button>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderBrokenPool() {
+    const groups = dynamicBrokenGroups();
+    if (!groups.length) {
+      return `
+        <section class="pool-main-head">
+          <div><span class="eyebrow">BROKEN BOARD POOL</span><h2>断板股票池</h2><p>按最后上板日分组，只保留最近 5 个交易日；上板日满 5 个交易日后自动移出。</p></div>
+        </section>
+        <div class="pool-empty"><strong>暂无断板数据</strong><p>等待下一次涨停/炸板池数据更新。</p></div>
+      `;
+    }
+    if (!selectedBrokenDate || !groups.some((group) => group.date === selectedBrokenDate)) {
+      const firstWithStocks = groups.find((group) => group.stocks?.length);
+      selectedBrokenDate = (firstWithStocks || groups[0]).date;
+    }
+    const selectedGroup = groups.find((group) => group.date === selectedBrokenDate) || groups[0];
+    const stocks = brokenStockOrder(selectedGroup.date);
+    const total = groups.reduce((sum, group) => sum + (group.stocks?.length || 0), 0);
+    return `
+      <section class="pool-main-head">
+        <div>
+          <span class="eyebrow">BROKEN BOARD POOL</span>
+          <h2>断板股票池</h2>
+          <p>按最后上板日分组，只保留最近 5 个交易日；上板日满 5 个交易日后自动移出。每组可手动调序。</p>
+        </div>
+        <div class="pool-head-stats">
+          <div><strong>${total}</strong><span>断板股票</span></div>
+          <div><strong>${groups.length}</strong><span>交易日分组</span></div>
+        </div>
+      </section>
+      <div class="pool-broken-tabs" role="tablist" aria-label="最近五个交易日的上板分组">
+        ${groups.map((group) => `
+          <button type="button" class="pool-broken-tab ${group.date === selectedGroup.date ? "is-active" : ""} ${group.stocks?.length ? "" : "is-empty"}" data-broken-date="${escapeHtml(group.date)}">
+            <strong>${shortDate(group.date)} 上板</strong>
+            <span>${group.stocks?.length || 0} 只断板</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="pool-broken-group-head">
+        <div><strong>${shortDate(selectedGroup.date)} 上板</strong><span>${stocks.length} 只已断板</span></div>
+        <small>上板日 ${selectedGroup.date} · 满 5 个交易日后从本池移出</small>
+      </div>
+      ${renderBrokenStockRows(selectedGroup.date, stocks)}
+    `;
+  }
+
+  function renderTenDayPool() {
+    const data = DYNAMIC_DATA?.tenDayGainers;
+    const rows = Array.isArray(data?.top) ? data.top.slice(0, 10) : [];
+    const start = data?.startDate ? shortDate(data.startDate) : "—";
+    const end = data?.asOf ? shortDate(data.asOf) : "—";
+    return `
+      <section class="pool-main-head">
+        <div>
+          <span class="eyebrow">10-DAY GAINERS</span>
+          <h2>10日涨幅前十</h2>
+          <p>近 10 个交易日（${start}–${end}）涨幅居前，已剔除 ST、北交所及上市不足 10 个交易日的新股。</p>
+        </div>
+        <div class="pool-head-stats">
+          <div><strong>${rows.length}</strong><span>榜单</span></div>
+          <div><strong>${Number(data?.eligibleStocks || 0) || "—"}</strong><span>有效样本</span></div>
+        </div>
+      </section>
+      ${rows.length ? `
+        <div class="pool-table ten-day-table">
+          <div class="pool-table-head ten-day-head">
+            <span>排名</span><span>股票</span><span>10日涨幅</span><span>区间</span><span>最新价</span><span>当日涨跌</span><span>操作</span>
+          </div>
+          ${rows.map((row, index) => `
+            <article class="pool-row ten-day-row" data-ten-day-code="${escapeHtml(row.code)}">
+              <div class="pool-rank">${index + 1}</div>
+              <div class="pool-stock-name">
+                <button type="button" data-pool-open-stock="${escapeHtml(row.name)}">
+                  <strong>${escapeHtml(row.name)}</strong><code>${escapeHtml(row.code)}</code>
+                </button>
+              </div>
+              <div class="pool-quote"><strong class="is-up">${escapeHtml(percent(row.gain))}</strong></div>
+              <div class="pool-quote">
+                <strong>${shortDate(row.startDate)}–${shortDate(row.endDate)}</strong>
+                <small>${escapeHtml(row.startClose ?? "—")} → ${escapeHtml(row.endClose ?? "—")}</small>
+              </div>
+              <div class="pool-quote"><strong>${escapeHtml(row.endClose ?? "—")}</strong></div>
+              <div class="pool-quote"><strong class="${Number(row.changePercent) > 0 ? "is-up" : Number(row.changePercent) < 0 ? "is-down" : ""}">${escapeHtml(percent(row.changePercent))}</strong></div>
+              <div class="pool-row-actions"><button type="button" data-pool-open-stock="${escapeHtml(row.name)}">详情</button></div>
+            </article>
+          `).join("")}
+        </div>
+      ` : '<div class="pool-empty"><strong>暂无 10 日涨幅数据</strong><p>等待下一次行情数据更新。</p></div>'}
+    `;
+  }
+
   function renderSuggestions(pool) {
     const market = currentMarketStocks();
     const marketThree = [...market.values()].filter((stock) => Number(stock.boardHeight) === 3);
@@ -164343,6 +167948,17 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
           </form>
         </section>
         <section>
+          <header><span>DYNAMIC POOLS</span><strong>动态股票池</strong></header>
+          <div class="pool-list">
+            <button type="button" class="${selectedId === "dynamic:broken" ? "is-active" : ""}" data-pool-select="dynamic:broken">
+              <span>断板股票池</span><small>5日</small>
+            </button>
+            <button type="button" class="${selectedId === "dynamic:ten-day" ? "is-active" : ""}" data-pool-select="dynamic:ten-day">
+              <span>10日涨幅前十</span><small>10只</small>
+            </button>
+          </div>
+        </section>
+        <section>
           <header><span>MODEL POOLS</span><strong>模型股票池</strong></header>
           <div class="pool-list">
             ${systemItems.map(([id, label]) => `
@@ -164371,16 +167987,23 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
   }
 
   function renderSyncBar() {
+    const syncDisabled = IS_FILE_PREVIEW ? " disabled" : "";
     return `
       <section class="pools-sync-bar">
         <div class="pools-sync-copy">
           <strong>线上加密同步</strong>
-          <span>${state.sync.enabled ? "已启用。输入同步口令后可拉取或推送；本机修改会在本次打开期间自动推送。" : "未启用。股票池以密文保存到线上，Worker 看不到同步口令和明文。"}</span>
+          <span>${
+            IS_FILE_PREVIEW
+              ? "离线预览中不可连接线上同步；可继续导出/导入 JSON。请从线上 GitHub Pages 使用加密同步。"
+              : state.sync.enabled
+                ? "已启用。输入同步口令后可拉取或推送；本机修改会在本次打开期间自动推送。"
+                : "未启用。股票池以密文保存到线上，Worker 看不到同步口令和明文。"
+          }</span>
         </div>
         <div class="pools-sync-controls">
-          <input id="poolsSyncPassword" type="password" autocomplete="off" placeholder="同步口令">
-          <button type="button" data-pools-sync="push">${state.sync.enabled ? "立即同步" : "启用并同步"}</button>
-          <button type="button" data-pools-sync="pull">从线上恢复</button>
+          <input id="poolsSyncPassword" type="password" autocomplete="off" placeholder="同步口令"${syncDisabled}>
+          <button type="button" data-pools-sync="push"${syncDisabled}>${state.sync.enabled ? "立即同步" : "启用并同步"}</button>
+          <button type="button" data-pools-sync="pull"${syncDisabled}>从线上恢复</button>
           ${state.sync.enabled ? '<button type="button" data-pools-sync="disable">停止同步</button>' : ""}
           <button type="button" data-pools-export>导出 JSON</button>
           <label class="pools-import-label">导入 JSON<input id="poolsImportFile" type="file" accept="application/json,.json"></label>
@@ -164392,7 +168015,11 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
 
   function render() {
     let content = "";
-    if (selectedId.startsWith("model:")) {
+    if (selectedId === "dynamic:broken") {
+      content = renderBrokenPool();
+    } else if (selectedId === "dynamic:ten-day") {
+      content = renderTenDayPool();
+    } else if (selectedId.startsWith("model:")) {
       content = renderModelPool(selectedId);
     } else if (selectedId.startsWith("user:")) {
       const model = findUserModel(selectedId);
@@ -164462,6 +168089,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
       version: 1,
       pools: state.pools,
       models: state.models,
+      orders: state.orders || {},
       updatedAt: new Date().toISOString()
     }));
     const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain);
@@ -164486,6 +168114,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
   }
 
   async function pushOnline() {
+    if (IS_FILE_PREVIEW) throw new Error("离线文件不能连接线上同步，请使用 JSON 导入/导出");
     if (!SYNC_API || SYNC_API === "/pools") throw new Error("线上同步接口未配置");
     const identity = await ensureSyncKey();
     setSyncStatus("正在加密并同步…");
@@ -164504,6 +168133,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
   }
 
   async function pullOnline() {
+    if (IS_FILE_PREVIEW) throw new Error("离线文件不能连接线上同步，请使用 JSON 导入/导出");
     if (!SYNC_API || SYNC_API === "/pools") throw new Error("线上同步接口未配置");
     const identity = await ensureSyncKey();
     setSyncStatus("正在从线上恢复…");
@@ -164515,6 +168145,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
     if (!Array.isArray(restored.pools)) throw new Error("线上数据格式不正确");
     state.pools = restored.pools;
     state.models = Array.isArray(restored.models) ? restored.models : [];
+    state.orders = restored.orders && typeof restored.orders === "object" ? restored.orders : {};
     state.sync = { enabled: true, syncId: identity.syncId };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     selectedId = state.pools[0]?.id || DEFAULT_POOL_ID;
@@ -164523,7 +168154,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
   }
 
   function exportJson() {
-    const payload = JSON.stringify({ version: 1, pools: state.pools, models: state.models }, null, 2);
+    const payload = JSON.stringify({ version: 1, pools: state.pools, models: state.models, orders: state.orders || {} }, null, 2);
     const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -164540,6 +168171,7 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
       if (!Array.isArray(payload.pools)) throw new Error("文件中没有有效股票池");
       state.pools = payload.pools;
       state.models = Array.isArray(payload.models) ? payload.models : [];
+      state.orders = payload.orders && typeof payload.orders === "object" ? payload.orders : {};
       selectedId = state.pools[0]?.id || DEFAULT_POOL_ID;
       persist();
       setSyncStatus("已导入股票池 JSON。", "success");
@@ -164652,6 +168284,21 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
       render();
       return;
     }
+    const brokenMove = event.target.closest("[data-broken-move]");
+    if (brokenMove) {
+      moveBrokenStock(
+        brokenMove.dataset.brokenDate,
+        brokenMove.dataset.brokenCode,
+        brokenMove.dataset.brokenMove === "up" ? -1 : 1
+      );
+      return;
+    }
+    const brokenDate = event.target.closest("[data-broken-date]");
+    if (brokenDate) {
+      selectedBrokenDate = brokenDate.dataset.brokenDate;
+      render();
+      return;
+    }
     const openStock = event.target.closest("[data-pool-open-stock]");
     if (openStock) {
       window.PanEyeStockHub?.open(openStock.dataset.poolOpenStock, { source: "pools" });
@@ -164686,6 +168333,10 @@ window.POOL_MODEL_DATA = {"version":1,"generatedFrom":{"reviewDays":32,"firstDat
     }
     const syncAction = event.target.closest("[data-pools-sync]");
     if (syncAction) {
+      if (IS_FILE_PREVIEW) {
+        setSyncStatus("离线文件不能连接线上同步，请使用 JSON 导入/导出。", "error");
+        return;
+      }
       const action = syncAction.dataset.poolsSync;
       if (action === "disable") {
         state.sync = { enabled: false, syncId: "" };

@@ -1,5 +1,5 @@
 name = "pan-eye-refresh-api"
-main = "src/index.js"
+main = "src/production.js"
 compatibility_date = "2026-10-29"
 
 [vars]

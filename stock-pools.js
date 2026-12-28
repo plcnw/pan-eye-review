@@ -10,10 +10,13 @@
 
   const STORAGE_KEY = "pan-eye-stock-pools-v1";
   const SYNC_API = `${String(window.PAN_EYE_REFRESH_API || "").replace(/\/+$/, "")}/pools`;
+  const IS_FILE_PREVIEW = window.location.protocol === "file:";
   const MODEL_DATA = window.POOL_MODEL_DATA || { events: [], generatedFrom: {} };
+  const DYNAMIC_DATA = window.STOCK_POOL_DATA || null;
   const DEFAULT_POOL_ID = "my-three";
   let state = loadState();
-  let selectedId = DEFAULT_POOL_ID;
+  let selectedId = "dynamic:broken";
+  let selectedBrokenDate = null;
   let syncKey = null;
   let syncTimer = null;
 
@@ -31,6 +34,7 @@
         }
       ],
       models: [],
+      orders: {},
       sync: { enabled: false, syncId: "" }
     };
   }
@@ -43,6 +47,7 @@
         saved.pools.unshift(defaultState().pools[0]);
       }
       saved.models = Array.isArray(saved.models) ? saved.models : [];
+      saved.orders = saved.orders && typeof saved.orders === "object" ? saved.orders : {};
       saved.sync = saved.sync && typeof saved.sync === "object"
         ? { enabled: Boolean(saved.sync.enabled), syncId: String(saved.sync.syncId || "") }
         : { enabled: false, syncId: "" };
@@ -73,7 +78,7 @@
   }
 
   function normalizeKey(value) {
-    return String(value || "").replace(/\s+/g, "").toUpperCase();
+    return String(value || "").normalize("NFKC").replace(/\s+/g, "").toUpperCase();
   }
 
   function uid(prefix) {
@@ -322,6 +327,187 @@
     `;
   }
 
+  function dynamicBrokenGroups() {
+    return Array.isArray(DYNAMIC_DATA?.brokenGroups) ? DYNAMIC_DATA.brokenGroups : [];
+  }
+
+  function brokenStockOrder(date) {
+    const group = dynamicBrokenGroups().find((item) => item.date === date);
+    const stocks = Array.isArray(group?.stocks) ? group.stocks : [];
+    const byCode = new Map(stocks.map((stock) => [String(stock.code), stock]));
+    const saved = Array.isArray(state.orders?.[date]) ? state.orders[date] : [];
+    const ordered = [];
+    const seen = new Set();
+    for (const code of saved) {
+      const key = String(code);
+      if (!seen.has(key) && byCode.has(key)) {
+        ordered.push(byCode.get(key));
+        seen.add(key);
+      }
+    }
+    for (const stock of stocks) {
+      const key = String(stock.code);
+      if (!seen.has(key)) {
+        ordered.push(stock);
+        seen.add(key);
+      }
+    }
+    return ordered;
+  }
+
+  function moveBrokenStock(date, code, direction) {
+    const order = brokenStockOrder(date).map((stock) => String(stock.code));
+    const index = order.indexOf(String(code));
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    state.orders = state.orders && typeof state.orders === "object" ? state.orders : {};
+    state.orders[date] = order;
+    persist();
+  }
+
+  function shortDate(date) {
+    return date ? date.slice(5).replace("-", ".") : "—";
+  }
+
+  function renderBrokenStockRows(date, stocks) {
+    if (!stocks.length) {
+      const tradingDates = Array.isArray(DYNAMIC_DATA?.tradingDates) ? DYNAMIC_DATA.tradingDates : [];
+      const latest = tradingDates[tradingDates.length - 1];
+      const message = date === latest
+        ? "今天上板的股票还没有断板，后续断板后会进入这一组；上板日满 5 个交易日后自动移出。"
+        : "这一组暂时没有断板股票。";
+      return `<div class="pool-empty"><strong>${shortDate(date)} 上板暂无断板</strong><p>${message}</p></div>`;
+    }
+    return `
+      <div class="pool-table broken-table">
+        <div class="pool-table-head broken-head">
+          <span>排序</span><span>股票</span><span>上板高度</span><span>上板价 / 当日涨幅</span><span>最新价 / 涨跌</span><span>板块</span><span>断板日</span><span>操作</span>
+        </div>
+        ${stocks.map((stock, index) => `
+          <article class="pool-row broken-row" data-broken-row="${escapeHtml(stock.code)}">
+            <div class="broken-order">
+              <button type="button" data-broken-move="up" data-broken-date="${escapeHtml(date)}" data-broken-code="${escapeHtml(stock.code)}" ${index === 0 ? "disabled" : ""} aria-label="上移">↑</button>
+              <button type="button" data-broken-move="down" data-broken-date="${escapeHtml(date)}" data-broken-code="${escapeHtml(stock.code)}" ${index === stocks.length - 1 ? "disabled" : ""} aria-label="下移">↓</button>
+            </div>
+            <div class="pool-stock-name">
+              <button type="button" data-pool-open-stock="${escapeHtml(stock.name)}">
+                <strong>${escapeHtml(stock.name)}</strong><code>${escapeHtml(stock.code)}</code>
+              </button>
+            </div>
+            <div><span class="pool-status is-broken">${Number(stock.boardHeight) || "—"}板断板</span></div>
+            <div class="pool-quote">
+              <strong>${stock.price == null ? "—" : escapeHtml(stock.price)}</strong>
+              <small>${escapeHtml(percent(stock.changePercent))}</small>
+            </div>
+            <div class="pool-quote">
+              <strong>${stock.currentPrice == null ? "—" : escapeHtml(stock.currentPrice)}</strong>
+              <small>${escapeHtml(percent(stock.currentChangePercent))}</small>
+            </div>
+            <div class="pool-tags"><span>${escapeHtml(stock.sector || "—")}</span></div>
+            <div class="pool-quote">
+              <strong>${shortDate(stock.breakDate)}</strong>
+              <small>上板 ${shortDate(stock.lastLimitUpDate)}</small>
+            </div>
+            <div class="pool-row-actions">
+              <button type="button" data-pool-open-stock="${escapeHtml(stock.name)}">详情</button>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderBrokenPool() {
+    const groups = dynamicBrokenGroups();
+    if (!groups.length) {
+      return `
+        <section class="pool-main-head">
+          <div><span class="eyebrow">BROKEN BOARD POOL</span><h2>断板股票池</h2><p>按最后上板日分组，只保留最近 5 个交易日；上板日满 5 个交易日后自动移出。</p></div>
+        </section>
+        <div class="pool-empty"><strong>暂无断板数据</strong><p>等待下一次涨停/炸板池数据更新。</p></div>
+      `;
+    }
+    if (!selectedBrokenDate || !groups.some((group) => group.date === selectedBrokenDate)) {
+      const firstWithStocks = groups.find((group) => group.stocks?.length);
+      selectedBrokenDate = (firstWithStocks || groups[0]).date;
+    }
+    const selectedGroup = groups.find((group) => group.date === selectedBrokenDate) || groups[0];
+    const stocks = brokenStockOrder(selectedGroup.date);
+    const total = groups.reduce((sum, group) => sum + (group.stocks?.length || 0), 0);
+    return `
+      <section class="pool-main-head">
+        <div>
+          <span class="eyebrow">BROKEN BOARD POOL</span>
+          <h2>断板股票池</h2>
+          <p>按最后上板日分组，只保留最近 5 个交易日；上板日满 5 个交易日后自动移出。每组可手动调序。</p>
+        </div>
+        <div class="pool-head-stats">
+          <div><strong>${total}</strong><span>断板股票</span></div>
+          <div><strong>${groups.length}</strong><span>交易日分组</span></div>
+        </div>
+      </section>
+      <div class="pool-broken-tabs" role="tablist" aria-label="最近五个交易日的上板分组">
+        ${groups.map((group) => `
+          <button type="button" class="pool-broken-tab ${group.date === selectedGroup.date ? "is-active" : ""} ${group.stocks?.length ? "" : "is-empty"}" data-broken-date="${escapeHtml(group.date)}">
+            <strong>${shortDate(group.date)} 上板</strong>
+            <span>${group.stocks?.length || 0} 只断板</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="pool-broken-group-head">
+        <div><strong>${shortDate(selectedGroup.date)} 上板</strong><span>${stocks.length} 只已断板</span></div>
+        <small>上板日 ${selectedGroup.date} · 满 5 个交易日后从本池移出</small>
+      </div>
+      ${renderBrokenStockRows(selectedGroup.date, stocks)}
+    `;
+  }
+
+  function renderTenDayPool() {
+    const data = DYNAMIC_DATA?.tenDayGainers;
+    const rows = Array.isArray(data?.top) ? data.top.slice(0, 10) : [];
+    const start = data?.startDate ? shortDate(data.startDate) : "—";
+    const end = data?.asOf ? shortDate(data.asOf) : "—";
+    return `
+      <section class="pool-main-head">
+        <div>
+          <span class="eyebrow">10-DAY GAINERS</span>
+          <h2>10日涨幅前十</h2>
+          <p>近 10 个交易日（${start}–${end}）涨幅居前，已剔除 ST、北交所及上市不足 10 个交易日的新股。</p>
+        </div>
+        <div class="pool-head-stats">
+          <div><strong>${rows.length}</strong><span>榜单</span></div>
+          <div><strong>${Number(data?.eligibleStocks || 0) || "—"}</strong><span>有效样本</span></div>
+        </div>
+      </section>
+      ${rows.length ? `
+        <div class="pool-table ten-day-table">
+          <div class="pool-table-head ten-day-head">
+            <span>排名</span><span>股票</span><span>10日涨幅</span><span>区间</span><span>最新价</span><span>当日涨跌</span><span>操作</span>
+          </div>
+          ${rows.map((row, index) => `
+            <article class="pool-row ten-day-row" data-ten-day-code="${escapeHtml(row.code)}">
+              <div class="pool-rank">${index + 1}</div>
+              <div class="pool-stock-name">
+                <button type="button" data-pool-open-stock="${escapeHtml(row.name)}">
+                  <strong>${escapeHtml(row.name)}</strong><code>${escapeHtml(row.code)}</code>
+                </button>
+              </div>
+              <div class="pool-quote"><strong class="is-up">${escapeHtml(percent(row.gain))}</strong></div>
+              <div class="pool-quote">
+                <strong>${shortDate(row.startDate)}–${shortDate(row.endDate)}</strong>
+                <small>${escapeHtml(row.startClose ?? "—")} → ${escapeHtml(row.endClose ?? "—")}</small>
+              </div>
+              <div class="pool-quote"><strong>${escapeHtml(row.endClose ?? "—")}</strong></div>
+              <div class="pool-quote"><strong class="${Number(row.changePercent) > 0 ? "is-up" : Number(row.changePercent) < 0 ? "is-down" : ""}">${escapeHtml(percent(row.changePercent))}</strong></div>
+              <div class="pool-row-actions"><button type="button" data-pool-open-stock="${escapeHtml(row.name)}">详情</button></div>
+            </article>
+          `).join("")}
+        </div>
+      ` : '<div class="pool-empty"><strong>暂无 10 日涨幅数据</strong><p>等待下一次行情数据更新。</p></div>'}
+    `;
+  }
+
   function renderSuggestions(pool) {
     const market = currentMarketStocks();
     const marketThree = [...market.values()].filter((stock) => Number(stock.boardHeight) === 3);
@@ -475,6 +661,17 @@
           </form>
         </section>
         <section>
+          <header><span>DYNAMIC POOLS</span><strong>动态股票池</strong></header>
+          <div class="pool-list">
+            <button type="button" class="${selectedId === "dynamic:broken" ? "is-active" : ""}" data-pool-select="dynamic:broken">
+              <span>断板股票池</span><small>5日</small>
+            </button>
+            <button type="button" class="${selectedId === "dynamic:ten-day" ? "is-active" : ""}" data-pool-select="dynamic:ten-day">
+              <span>10日涨幅前十</span><small>10只</small>
+            </button>
+          </div>
+        </section>
+        <section>
           <header><span>MODEL POOLS</span><strong>模型股票池</strong></header>
           <div class="pool-list">
             ${systemItems.map(([id, label]) => `
@@ -503,16 +700,23 @@
   }
 
   function renderSyncBar() {
+    const syncDisabled = IS_FILE_PREVIEW ? " disabled" : "";
     return `
       <section class="pools-sync-bar">
         <div class="pools-sync-copy">
           <strong>线上加密同步</strong>
-          <span>${state.sync.enabled ? "已启用。输入同步口令后可拉取或推送；本机修改会在本次打开期间自动推送。" : "未启用。股票池以密文保存到线上，Worker 看不到同步口令和明文。"}</span>
+          <span>${
+            IS_FILE_PREVIEW
+              ? "离线预览中不可连接线上同步；可继续导出/导入 JSON。请从线上 GitHub Pages 使用加密同步。"
+              : state.sync.enabled
+                ? "已启用。输入同步口令后可拉取或推送；本机修改会在本次打开期间自动推送。"
+                : "未启用。股票池以密文保存到线上，Worker 看不到同步口令和明文。"
+          }</span>
         </div>
         <div class="pools-sync-controls">
-          <input id="poolsSyncPassword" type="password" autocomplete="off" placeholder="同步口令">
-          <button type="button" data-pools-sync="push">${state.sync.enabled ? "立即同步" : "启用并同步"}</button>
-          <button type="button" data-pools-sync="pull">从线上恢复</button>
+          <input id="poolsSyncPassword" type="password" autocomplete="off" placeholder="同步口令"${syncDisabled}>
+          <button type="button" data-pools-sync="push"${syncDisabled}>${state.sync.enabled ? "立即同步" : "启用并同步"}</button>
+          <button type="button" data-pools-sync="pull"${syncDisabled}>从线上恢复</button>
           ${state.sync.enabled ? '<button type="button" data-pools-sync="disable">停止同步</button>' : ""}
           <button type="button" data-pools-export>导出 JSON</button>
           <label class="pools-import-label">导入 JSON<input id="poolsImportFile" type="file" accept="application/json,.json"></label>
@@ -524,7 +728,11 @@
 
   function render() {
     let content = "";
-    if (selectedId.startsWith("model:")) {
+    if (selectedId === "dynamic:broken") {
+      content = renderBrokenPool();
+    } else if (selectedId === "dynamic:ten-day") {
+      content = renderTenDayPool();
+    } else if (selectedId.startsWith("model:")) {
       content = renderModelPool(selectedId);
     } else if (selectedId.startsWith("user:")) {
       const model = findUserModel(selectedId);
@@ -594,6 +802,7 @@
       version: 1,
       pools: state.pools,
       models: state.models,
+      orders: state.orders || {},
       updatedAt: new Date().toISOString()
     }));
     const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain);
@@ -618,6 +827,7 @@
   }
 
   async function pushOnline() {
+    if (IS_FILE_PREVIEW) throw new Error("离线文件不能连接线上同步，请使用 JSON 导入/导出");
     if (!SYNC_API || SYNC_API === "/pools") throw new Error("线上同步接口未配置");
     const identity = await ensureSyncKey();
     setSyncStatus("正在加密并同步…");
@@ -636,6 +846,7 @@
   }
 
   async function pullOnline() {
+    if (IS_FILE_PREVIEW) throw new Error("离线文件不能连接线上同步，请使用 JSON 导入/导出");
     if (!SYNC_API || SYNC_API === "/pools") throw new Error("线上同步接口未配置");
     const identity = await ensureSyncKey();
     setSyncStatus("正在从线上恢复…");
@@ -647,6 +858,7 @@
     if (!Array.isArray(restored.pools)) throw new Error("线上数据格式不正确");
     state.pools = restored.pools;
     state.models = Array.isArray(restored.models) ? restored.models : [];
+    state.orders = restored.orders && typeof restored.orders === "object" ? restored.orders : {};
     state.sync = { enabled: true, syncId: identity.syncId };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     selectedId = state.pools[0]?.id || DEFAULT_POOL_ID;
@@ -655,7 +867,7 @@
   }
 
   function exportJson() {
-    const payload = JSON.stringify({ version: 1, pools: state.pools, models: state.models }, null, 2);
+    const payload = JSON.stringify({ version: 1, pools: state.pools, models: state.models, orders: state.orders || {} }, null, 2);
     const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -672,6 +884,7 @@
       if (!Array.isArray(payload.pools)) throw new Error("文件中没有有效股票池");
       state.pools = payload.pools;
       state.models = Array.isArray(payload.models) ? payload.models : [];
+      state.orders = payload.orders && typeof payload.orders === "object" ? payload.orders : {};
       selectedId = state.pools[0]?.id || DEFAULT_POOL_ID;
       persist();
       setSyncStatus("已导入股票池 JSON。", "success");
@@ -784,6 +997,21 @@
       render();
       return;
     }
+    const brokenMove = event.target.closest("[data-broken-move]");
+    if (brokenMove) {
+      moveBrokenStock(
+        brokenMove.dataset.brokenDate,
+        brokenMove.dataset.brokenCode,
+        brokenMove.dataset.brokenMove === "up" ? -1 : 1
+      );
+      return;
+    }
+    const brokenDate = event.target.closest("[data-broken-date]");
+    if (brokenDate) {
+      selectedBrokenDate = brokenDate.dataset.brokenDate;
+      render();
+      return;
+    }
     const openStock = event.target.closest("[data-pool-open-stock]");
     if (openStock) {
       window.PanEyeStockHub?.open(openStock.dataset.poolOpenStock, { source: "pools" });
@@ -818,6 +1046,10 @@
     }
     const syncAction = event.target.closest("[data-pools-sync]");
     if (syncAction) {
+      if (IS_FILE_PREVIEW) {
+        setSyncStatus("离线文件不能连接线上同步，请使用 JSON 导入/导出。", "error");
+        return;
+      }
       const action = syncAction.dataset.poolsSync;
       if (action === "disable") {
         state.sync = { enabled: false, syncId: "" };
