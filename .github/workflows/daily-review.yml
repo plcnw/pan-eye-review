@@ -124,6 +124,7 @@ jobs:
             sector-data.js \
             strong-weak-data.js \
             pool-model-data.js \
+            stock-pools-data.js \
             refresh-config.js
           if ! git diff --cached --quiet; then
             git commit -m "data: add daily review $TRIAL_DATE"

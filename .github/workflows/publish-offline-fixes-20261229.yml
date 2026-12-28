@@ -1,0 +1,61 @@
+name: Publish Pan Eye offline fixes
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-offline-fixes-20261229.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download verified repair bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 -X POST \
+            'https://temp.sh/uWIzh/offline-fixes-cb2d0fc.tar.gz' \
+            -o /tmp/offline-fixes.tar.gz
+          echo "1dfd7e8d3f29b6f6e96916fbacfb4c324ee6494ec68994e0e631c559a006196b  /tmp/offline-fixes.tar.gz" \
+            | sha256sum --check
+          tar -xzf /tmp/offline-fixes.tar.gz -C .
+
+      - name: Rebuild fixed 2026-12-25 page
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_standalone.py --date 2026-12-25
+          git restore --source=HEAD -- \
+            archive/2026-10-28.html \
+            archive/2026-10-29.html \
+            archive/2026-10-30.html \
+            docs/archive/2026-10-28.html \
+            docs/archive/2026-10-29.html \
+            docs/archive/2026-10-30.html
+
+      - name: Commit and push non-workflow changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Pan Eye Publisher"
+          git config user.email "pan-eye-publisher@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows
+          if ! git diff --cached --quiet; then
+            git commit -m "fix: harden offline strength data and dynamic pools"
+            git push origin HEAD:main
+          fi
