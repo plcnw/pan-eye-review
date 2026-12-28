@@ -1,105 +1,174 @@
 window.SECTOR_DATA = {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "market": {
-    "limitUpCount": 35,
-    "firstBoardCount": 17,
-    "maxHeight": 4,
-    "articleCoveredLimitUps": 24
+    "limitUpCount": 67,
+    "firstBoardCount": 38,
+    "maxHeight": 3,
+    "articleCoveredLimitUps": 44
   },
   "ladderFunnel": [
     {
       "from": "1板",
       "to": "2板",
-      "base": 54,
-      "promoted": 4,
-      "rate": 7.41
+      "base": 17,
+      "promoted": 5,
+      "rate": 29.41
     },
     {
       "from": "2板",
       "to": "3板",
-      "base": 7,
-      "promoted": 2,
-      "rate": 28.57
+      "base": 4,
+      "promoted": 1,
+      "rate": 25.0
     },
     {
       "from": "3板",
       "to": "4板",
+      "base": 2,
+      "promoted": 0,
+      "rate": 0.0
+    },
+    {
+      "from": "4板",
+      "to": "5板",
       "base": 1,
-      "promoted": 1,
-      "rate": 100.0
+      "promoted": 0,
+      "rate": 0.0
     }
   ],
   "sectors": [
     {
-      "id": "chip_counter",
-      "name": "芯片对抗",
-      "stage": "启动",
-      "count": 5,
-      "firstBoardCount": 5,
+      "id": "lithium_pv_new_energy",
+      "name": "锂电光伏新能源",
+      "stage": "发酵",
+      "count": 10,
+      "firstBoardCount": 10,
       "maxHeight": 1,
-      "tone": "weak",
-      "members": [
-        "东方嘉盛",
-        "梅雁吉祥",
-        "盛和资源",
-        "五矿发展",
-        "华宏科技"
-      ],
-      "evidence": "盘前新闻刺激，不太认，反而炸了多；从选股风格是稀土更保守一些，芯片没反应；日内认可度低，但是自强自立事件不会证伪，只能是迂回路线趋势为主。",
-      "nextWatch": "观察一字板助攻方向；观察现有连板溢价表态情况；观察指数是否止跌。"
-    },
-    {
-      "id": "cyber_security",
-      "name": "网络安全",
-      "stage": "分歧",
-      "count": 6,
-      "firstBoardCount": 6,
-      "maxHeight": 3,
       "tone": "mixed",
       "members": [
-        "海量数据",
-        "榕基软件",
-        "启明星辰",
-        "安妮股份",
-        "浙江东方",
-        "格尔软件"
+        "乐凯胶片",
+        "福莱蒽特",
+        "时代万恒",
+        "滨海能源",
+        "东尼电子",
+        "石大胜华",
+        "坤彩科技",
+        "万里石",
+        "大金重工",
+        "银龙股份"
       ],
-      "evidence": "这周表现挺另类，周一过年一样，周二0涨停，目前还在抱团走势中；今日拉升数据股，但这数据股经常干吊车尾的活；格尔软件还在撑场面，还没放弃的信号，但是周一无溢价，估计做着也没意思；持续性角度看，现抱团大本营，但是打地鼠也不好打，也得等时机平铺首板才行。",
-      "nextWatch": "观察恒宝高溢价表态；观察海量数据是否给高溢价；观察天融信是否低位反卡。"
+      "evidence": "1一字板引流成功，上午有发酵。2实际认可度有限，盘中多次被冲击。3实际认可度有限，三峡没人要。4除了护盘，找不到其他意义。5持续性角度看，得主导短线情绪才行，起码今天没有做到。需要一字板接着续强引流，增加辨识度。",
+      "nextWatch": "需要一字板接着续强引流，增加辨识度；观察是否主导短线情绪。"
     },
     {
-      "id": "lithium",
-      "name": "锂电池",
-      "stage": "启动",
-      "count": 4,
-      "firstBoardCount": 4,
+      "id": "robot",
+      "name": "机器人",
+      "stage": "分歧",
+      "count": 3,
+      "firstBoardCount": 3,
+      "maxHeight": 1,
+      "tone": "mixed",
+      "members": [
+        "秦川机床",
+        "日发精机",
+        "远信工业"
+      ],
+      "evidence": "1秦川断板高开，发酵。2秦川自己也是烂板，发酵有限。3鸿图粤宏远没人要，无法给与评价。4山东中化没反应，日发也难说能救九阳。",
+      "nextWatch": "观察秦川机床断板高开后的发酵持续性，以及日发精机能否带动九阳。"
+    },
+    {
+      "id": "compute_hardware",
+      "name": "算力硬件",
+      "stage": "轮动",
+      "count": 11,
+      "firstBoardCount": 11,
       "maxHeight": 1,
       "tone": "weak",
       "members": [
-        "龙蟠科技",
-        "金龙羽",
-        "科恒股份",
-        "维科技术"
+        "法尔胜",
+        "浙江众成",
+        "山东玻纤",
+        "泰坦股份",
+        "中京电子",
+        "宏和科技",
+        "通鼎互联",
+        "永鼎股份",
+        "科新发展",
+        "海星股份",
+        "长进光子"
       ],
-      "evidence": "有发酵，但是不认，午后几乎无存在感；挖掘都不认真，没法比较预期，只能等溢价表态。",
-      "nextWatch": "等溢价表态。"
+      "evidence": "1要么跌多，抽一下。2要么跌多了，连板给与持续性，这点要长飞等大屁股配合才行。3持续性角度看，基本面和逻辑面没有发生任何变化，大开大合的概率很低。如果机构要争排名，不如元旦后拉升更好一些。不排除机构拿先手，那也得有业绩做逻辑支撑才行，今天的个股没看到业绩好的。",
+      "nextWatch": "需要长飞等大屁股配合，且需有业绩做逻辑支撑；观察机构是否拿先手。"
+    },
+    {
+      "id": "nuclear_power",
+      "name": "核电电力",
+      "stage": "启动",
+      "count": 6,
+      "firstBoardCount": 6,
+      "maxHeight": 1,
+      "tone": "mixed",
+      "members": [
+        "兰石重装",
+        "杭州热电",
+        "锡装股份",
+        "海陆重工",
+        "申科股份",
+        "万里石"
+      ],
+      "evidence": "1不排除新能源的量能外溢。2从选股标准，应该是第一条。",
+      "nextWatch": "观察新能源量能外溢是否持续，按选股标准第一条跟踪。"
+    },
+    {
+      "id": "chemical",
+      "name": "化工",
+      "stage": "分歧",
+      "count": 2,
+      "firstBoardCount": 2,
+      "maxHeight": 1,
+      "tone": "weak",
+      "members": [
+        "坤彩科技",
+        "善水科技"
+      ],
+      "evidence": "1持续性不明，因为中化不做。",
+      "nextWatch": "持续性不明，观察中化是否参与。"
+    },
+    {
+      "id": "fujian",
+      "name": "福建",
+      "stage": "轮动",
+      "count": 2,
+      "firstBoardCount": 2,
+      "maxHeight": 1,
+      "tone": "rotation",
+      "members": [
+        "欣贺股份",
+        "万里石"
+      ],
+      "evidence": "1安妮+荣基需要。2理论上是工具人为主。",
+      "nextWatch": "理论上是工具人为主，观察安妮股份、榕基软件是否需要。"
     },
     {
       "id": "single",
       "name": "其余形式独苗",
       "stage": "轮动",
-      "count": 3,
-      "firstBoardCount": 2,
+      "count": 7,
+      "firstBoardCount": 7,
       "maxHeight": 1,
       "tone": "rotation",
       "members": [
-        "海欣食品",
-        "峨眉山",
-        "凯恩股份"
+        "天地源",
+        "石药景峰",
+        "国光电器",
+        "万向德农",
+        "立航科技",
+        "正川股份",
+        "神州信息"
       ],
-      "evidence": "海欣食品，峨眉山需要消费小弟，但是福建鱼好像带动性不如前几天的凯撒好使；凯恩股份，造纸，K，应该和昨天的造纸差不多意义。",
-      "nextWatch": "观察消费小弟带动性及造纸方向延续性。"
+      "evidence": "1独苗无特殊挖掘，均指引指示用。",
+      "nextWatch": "独苗无特殊挖掘，均指引指示用。"
     }
   ],
-  "capturedAt": "2026-12-26T00:49:10+08:00"
+  "capturedAt": "2026-12-29T01:58:55+08:00"
 };
