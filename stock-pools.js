@@ -473,7 +473,7 @@
         <div>
           <span class="eyebrow">10-DAY GAINERS</span>
           <h2>10日涨幅前十</h2>
-          <p>近 10 个交易日（${start}–${end}）涨幅居前，已剔除 ST、北交所及上市不足 10 个交易日的新股。</p>
+          <p>在近 10 个交易日（${start}–${end}）曾进入涨停池的个股中涨幅居前，已剔除 ST、北交所及上市不足 10 个交易日的新股。</p>
         </div>
         <div class="pool-head-stats">
           <div><strong>${rows.length}</strong><span>榜单</span></div>

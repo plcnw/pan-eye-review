@@ -16,10 +16,6 @@ UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
 )
-SINA_LIST = (
-    "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-    "Market_Center.getHQNodeData"
-)
 SINA_KLINE = (
     "https://quotes.sina.cn/cn/api/openapi.php/"
     "CN_MarketDataService.getKLineData"
@@ -53,44 +49,48 @@ def fetch_json(url: str, referer: str = "https://finance.sina.com.cn/") -> dict:
     raise RuntimeError(f"请求失败：{url}") from last_error
 
 
-def fetch_universe() -> list[dict]:
-    rows: list[dict] = []
-    for page in range(1, 80):
-        params = {
-            "page": page,
-            "num": 100,
-            "sort": "symbol",
-            "asc": 1,
-            "node": "hs_a",
-            "symbol": "",
-            "_s_r_a": "page",
-        }
-        url = f"{SINA_LIST}?{urllib.parse.urlencode(params)}"
-        request = urllib.request.Request(
-            url,
-            headers={"User-Agent": UA, "Referer": "https://finance.sina.com.cn/"},
-        )
-        last_error: Exception | None = None
-        payload = None
-        for attempt in range(3):
-            try:
-                with urllib.request.urlopen(request, timeout=30) as response:
-                    payload = json.loads(response.read().decode("utf-8"))
-                break
-            except Exception as exc:  # noqa: BLE001
-                last_error = exc
-                time.sleep(0.3 * (attempt + 1))
-        if payload is None:
-            raise RuntimeError(f"股票列表第 {page} 页抓取失败：{last_error}")
-        if not isinstance(payload, list) or not payload:
-            break
-        rows.extend(payload)
-        if len(payload) < 100:
-            break
-    dedup = {str(row.get("code")): row for row in rows if row.get("code")}
-    if len(dedup) < 4000:
-        raise RuntimeError(f"股票列表覆盖不足：仅抓取到 {len(dedup)} 只")
-    return list(dedup.values())
+def sina_symbol(code: str) -> str:
+    if code.startswith(("4", "8", "92")):
+        return "bj" + code
+    if code.startswith(("6", "9")):
+        return "sh" + code
+    return "sz" + code
+
+
+def pool_candidates(
+    root: Path, dates: list[str], names: dict[str, str]
+) -> list[dict]:
+    by_date: dict[str, dict] = {}
+    for path in sorted((root / "data" / "strong-weak" / "pools").glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for date, value in (payload.get("pools") or {}).items():
+            by_date[date] = value
+    missing = [date for date in dates if date not in by_date]
+    if missing:
+        raise RuntimeError("缺少连板/涨停池数据：" + "、".join(missing))
+
+    candidates: dict[str, dict] = {}
+    for date in dates:
+        for item in (by_date[date].get("limitUp") or []):
+            code = str(item.get("code") or "")
+            if not code:
+                continue
+            name = canonical_name(names.get(code) or item.get("name"))
+            if (
+                not name
+                or "ST" in name.upper()
+                or code.startswith(("4", "8", "92"))
+            ):
+                continue
+            candidates.setdefault(
+                code,
+                {
+                    "code": code,
+                    "name": name,
+                    "symbol": sina_symbol(code),
+                },
+            )
+    return list(candidates.values())
 
 
 def fetch_bars(stock: dict, as_of: str, start_date: str) -> dict | None:
@@ -177,11 +177,19 @@ def main() -> None:
     window = history_dates[-11:]
     start_date, as_of = window[0], window[-1]
 
-    universe = fetch_universe()
-    names = {
-        str(item.get("code")): canonical_name(item.get("name"))
-        for item in universe
-    }
+    names_path = root / "data" / "stock-pools" / "sina-names.json"
+    names = (
+        {
+            str(code): canonical_name(name)
+            for code, name in json.loads(names_path.read_text(encoding="utf-8")).items()
+        }
+        if names_path.exists()
+        else {}
+    )
+    universe = pool_candidates(root, window, names)
+    if len(universe) < 20:
+        raise RuntimeError(f"涨停池候选过少：仅 {len(universe)} 只")
+    names.update({item["code"]: item["name"] for item in universe})
     results: list[dict] = []
     failures = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as executor:
@@ -215,6 +223,9 @@ def main() -> None:
         "asOf": as_of,
         "startDate": start_date,
         "windowSessions": 10,
+        "universe": "近 10 个交易日涨停池去重",
+        "poolLookbackDates": window,
+        "poolCandidateStocks": len(universe),
         "exclusions": ["ST", "北交所", "上市不足10个交易日"],
         "totalStocks": len(universe),
         "eligibleStocks": len(results),
@@ -228,7 +239,8 @@ def main() -> None:
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    (root / "data" / "stock-pools" / "sina-names.json").write_text(
+    names_path.parent.mkdir(parents=True, exist_ok=True)
+    names_path.write_text(
         json.dumps(names, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
