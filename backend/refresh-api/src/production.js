@@ -5,6 +5,7 @@ const DEFAULT_ORIGINS = [
   "https://plcnw.github.io",
   "http://127.0.0.1:4173",
   "http://localhost:4173",
+  "null",
 ];
 
 function allowedOrigins(env) {
@@ -12,7 +13,9 @@ function allowedOrigins(env) {
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
-  return configured.length ? configured : DEFAULT_ORIGINS;
+  return configured.length
+    ? [...new Set([...configured, "null"])]
+    : DEFAULT_ORIGINS;
 }
 
 function corsHeaders(request, env) {
@@ -221,30 +224,58 @@ async function handlePools(request, env, cors, url) {
     return jsonResponse({ error: "method_not_allowed" }, 405, cors);
   }
 
-  let envelope;
+  let payload;
   try {
-    envelope = await request.json();
+    payload = await request.json();
   } catch {
     return jsonResponse({ error: "invalid_json" }, 400, cors);
   }
   if (
-    !envelope ||
-    envelope.version !== 1 ||
-    envelope.algorithm !== "AES-GCM" ||
-    typeof envelope.iv !== "string" ||
-    typeof envelope.ciphertext !== "string" ||
-    envelope.ciphertext.length > 500000
+    payload?.version === 2 &&
+    payload.plaintext === true &&
+    Array.isArray(payload.pools)
   ) {
-    return jsonResponse({ error: "invalid_encrypted_pool_payload" }, 400, cors);
+    const serialized = JSON.stringify({
+      version: 2,
+      plaintext: true,
+      pools: payload.pools,
+      models: Array.isArray(payload.models) ? payload.models : [],
+      modelPool:
+        payload.modelPool && typeof payload.modelPool === "object"
+          ? payload.modelPool
+          : { stocks: [] },
+      orders:
+        payload.orders && typeof payload.orders === "object"
+          ? payload.orders
+          : {},
+      updatedAt: payload.updatedAt || new Date().toISOString(),
+      savedAt: new Date().toISOString(),
+    });
+    if (serialized.length > 500000) {
+      return jsonResponse({ error: "plain_pool_payload_too_large" }, 413, cors);
+    }
+    await env.PAN_EYE_POOLS.put(storageKey, serialized);
+    return jsonResponse({ saved: true, plaintext: true }, 200, cors);
   }
 
-  const serialized = JSON.stringify({
-    version: 1,
-    algorithm: "AES-GCM",
-    iv: envelope.iv,
-    ciphertext: envelope.ciphertext,
-    savedAt: new Date().toISOString(),
-  });
-  await env.PAN_EYE_POOLS.put(storageKey, serialized);
-  return jsonResponse({ saved: true }, 200, cors);
+  // 兼容旧版仍在使用 AES-GCM 的客户端。
+  if (
+    payload?.version === 1 &&
+    payload.algorithm === "AES-GCM" &&
+    typeof payload.iv === "string" &&
+    typeof payload.ciphertext === "string" &&
+    payload.ciphertext.length <= 500000
+  ) {
+    const serialized = JSON.stringify({
+      version: 1,
+      algorithm: "AES-GCM",
+      iv: payload.iv,
+      ciphertext: payload.ciphertext,
+      savedAt: new Date().toISOString(),
+    });
+    await env.PAN_EYE_POOLS.put(storageKey, serialized);
+    return jsonResponse({ saved: true }, 200, cors);
+  }
+
+  return jsonResponse({ error: "invalid_pool_payload" }, 400, cors);
 }

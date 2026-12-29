@@ -117,7 +117,13 @@ def main() -> None:
     if all(path.exists() for path in required):
         run(scripts / "normalize_review.py", "--date", args.date, "--root", str(root))
     run(scripts / "build_review_data.py", "--date", args.date, "--root", str(root))
-    run(scripts / "build_standalone.py", "--date", args.date)
+    run(
+        scripts / "inject_singlefile_data.py",
+        "--date",
+        args.date,
+        "--root",
+        str(root),
+    )
 
     print(f"每日复盘生成完成：{args.date}")
 
