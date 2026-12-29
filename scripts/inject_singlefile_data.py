@@ -74,7 +74,8 @@ def main() -> None:
         pattern = re.compile(
             rf"<script>\s*window\.{re.escape(variable)}\s*=\s*[\s\S]*?\s*</script>"
         )
-        document, count = pattern.subn(replacement, document, count=1)
+        # 使用函数替换，避免 re.sub 把 JSON 中的 \n 等转义再次解释成真实换行。
+        document, count = pattern.subn(lambda _match: replacement, document, count=1)
         if count != 1:
             raise RuntimeError(f"模板中未唯一找到 {variable} 数据块")
 
