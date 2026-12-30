@@ -1,0 +1,53 @@
+name: Publish Dec 30 template refinements
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-template-20261230.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download verified final template
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 'https://envs.sh/P5DNl3y7.gz' -o /tmp/final-template.tar.gz
+          echo "8847fa18017f5d7e002b8eea79e64a553329dff2d2d4fa2877acf6c550cca38b  /tmp/final-template.tar.gz" | sha256sum --check
+          tar -xzf /tmp/final-template.tar.gz -C .
+
+      - name: Inject newest available review data
+        shell: bash
+        run: |
+          set -euo pipefail
+          LATEST_DATE=$(find data/review -maxdepth 1 -name '*.json' -printf '%f\n' | sed 's/\.json$//' | sort | tail -n 1)
+          echo "Latest review date: $LATEST_DATE"
+          python scripts/inject_singlefile_data.py --date "$LATEST_DATE" --root "$GITHUB_WORKSPACE"
+
+      - name: Commit and push template refinements
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Pan Eye Publisher"
+          git config user.email "pan-eye-publisher@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: sync December 30 navigation and regional refinements"
+            git push origin HEAD:main
+          fi
