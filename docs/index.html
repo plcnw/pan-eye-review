@@ -3,11 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  /* 离线单文件加固：file:// 打开时若浏览器禁用本地存储，用内存存储兜底，避免初始化抛错白屏；同时标记离线模式供功能降级 */
+  (function () {
+    window.__PAN_EYE_OFFLINE__ = window.location.protocol === "file:";
+    try {
+      var testKey = "__pan_eye_storage_test__";
+      window.localStorage.setItem(testKey, "1");
+      window.localStorage.removeItem(testKey);
+    } catch (error) {
+      var memoryStore = {};
+      var memoryStorage = {
+        getItem: function (key) { return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null; },
+        setItem: function (key, value) { memoryStore[key] = String(value); },
+        removeItem: function (key) { delete memoryStore[key]; },
+        clear: function () { memoryStore = {}; },
+        key: function (index) { return Object.keys(memoryStore)[index] || null; },
+        get length() { return Object.keys(memoryStore).length; }
+      };
+      try {
+        Object.defineProperty(window, "localStorage", { value: memoryStorage, configurable: true, writable: true });
+      } catch (defineError) {
+        window.localStorage = memoryStorage;
+      }
+    }
+  })();
+  </script>
   <meta name="theme-color" content="#f2ede3">
   <meta name="description" content="盘眼短线复盘工作台，以原文保留、场景复原和次日验证为核心。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>盘眼 · 短线复盘工作台</title>
+  <title>盘眼 · 短线复盘工作台（离线版 · 数据至 2026-12-29）</title>
   <style>
 :root {
   color-scheme: dark;
@@ -9938,6 +9964,43 @@ body.daily-review .atlas-history {
   text-align: right;
 }
 
+/* 导入面板默认完全收起、不占空间；展开导入编辑器或出现错误提示时才显示 */
+.atlas-daily-import-panel {
+  display: none;
+}
+
+.atlas-daily-import-panel:has(.daily-import-grid:not([hidden])) {
+  display: block;
+}
+
+/* 编辑器折叠但出现错误：无卡片外壳的轻量红色一行 */
+.atlas-daily-import-panel:has(.daily-status.error):not(:has(.daily-import-grid:not([hidden]))) {
+  display: block;
+  padding: 0 2px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 普通成功/恢复提示不展示；仅错误信息可见 */
+.atlas-daily-import-panel .daily-status {
+  display: none;
+}
+
+.atlas-daily-import-panel .daily-status.error {
+  display: block;
+}
+
+.atlas-daily-import-panel:has(.daily-status.error):not(:has(.daily-import-grid:not([hidden]))) .daily-status {
+  margin-top: 0;
+}
+
+/* 板块发酵页：按要求移除顶部市场统计排与“昨日→今日晋级”卡片；保留 DOM 供脚本渲染，避免中断板块强度 */
+#view-sector #sectorSummary,
+#view-sector .funnel-panel {
+  display: none !important;
+}
+
 .atlas-daily-import-panel .daily-import-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.65fr);
@@ -10135,6 +10198,39 @@ body.daily-review .atlas-history {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+.daily-board-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.daily-board-tag.is-first {
+  color: var(--muted);
+  background: rgba(82, 65, 46, 0.06);
+}
+
+.daily-board-tag.is-multi {
+  color: var(--red-deep);
+  background: var(--red-soft);
+  border-color: rgba(170, 67, 41, 0.28);
+}
+
+.daily-board-tag.is-unknown {
+  color: rgba(118, 111, 102, 0.6);
+  background: transparent;
+  border-style: dashed;
+  font-weight: 400;
 }
 
 .daily-theme-chip {
@@ -13490,6 +13586,15 @@ input[type="search"]:focus {
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23aa4329'/%3E%3Crect x='7.5' y='7.5' width='49' height='49' rx='10' fill='none' stroke='%23fffaf0' stroke-opacity='.45'/%3E%3Ctext x='32' y='44' font-family='Songti SC,SimSun,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fffaf0'%3E%E7%9B%98%3C/text%3E%3C/svg%3E">
   <!-- 离线版：移除本地不存在的 favicon / manifest 相对引用，避免离线 404 -->
+  <!-- 离线版：浮层状态提示允许换行，避免长文案被继承的 nowrap 挤出弹层 -->
+  <style id="pan-eye-offline-style">
+    #refreshStatus,
+    #cloudSyncStatus {
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
 <body>
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -13514,24 +13619,20 @@ input[type="search"]:focus {
           <span class="nav-index">02</span>
           <span>全市场初筛</span>
         </button>
-        <button class="nav-item" type="button" data-view="sector">
-          <span class="nav-index">03</span>
-          <span>板块发酵</span>
-        </button>
         <button class="nav-item" type="button" data-view="opportunities">
-          <span class="nav-index">04</span>
+          <span class="nav-index">03</span>
           <span>机会推演</span>
         </button>
         <button class="nav-item" type="button" data-view="atlas-history">
-          <span class="nav-index">05</span>
+          <span class="nav-index">04</span>
           <span>历史周期</span>
         </button>
         <button class="nav-item" type="button" data-view="atlas-daily">
-          <span class="nav-index">06</span>
+          <span class="nav-index">05</span>
           <span>当日地域</span>
         </button>
         <button class="nav-item" type="button" data-view="pools">
-          <span class="nav-index">07</span>
+          <span class="nav-index">06</span>
           <span>股票池</span>
         </button>
       </nav>
@@ -13563,6 +13664,7 @@ input[type="search"]:focus {
         <div class="topbar-center">
         <div class="view-tabs" role="tablist" aria-label="复盘视图">
           <button class="view-tab is-active" id="tab-today" type="button" role="tab" aria-selected="true" aria-controls="view-today" data-view="today">复盘总览</button>
+          <button class="view-tab" id="tab-sector" type="button" role="tab" aria-selected="false" aria-controls="view-sector" data-view="sector">板块发酵</button>
           <button class="view-tab" id="tab-article" type="button" role="tab" aria-selected="false" aria-controls="view-article" data-view="article">原文脉络</button>
           <button class="view-tab" id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="view-questions" data-view="questions">思考与观察</button>
         </div>
@@ -13643,7 +13745,6 @@ input[type="search"]:focus {
             <span class="eyebrow">TODAY'S STRUCTURE</span>
             <h2>梯队与气质</h2>
           </div>
-          <p>每只股票只有一个统一身份。点击股票，可展开原帖对它的全部相关表述。</p>
         </div>
 
         <div class="structure-layout">
@@ -13751,7 +13852,7 @@ input[type="search"]:focus {
         <section class="sector-panel">
           <header class="panel-heading">
             <div>
-              <span class="panel-index">02</span>
+              <span class="panel-index">01</span>
               <h3>板块强度</h3>
             </div>
             <span class="panel-count">按文章涨停宽度排序</span>
@@ -14154,18 +14255,6 @@ input[type="search"]:focus {
 
         <div class="atlas-daily-content" id="daily-region-panel" hidden aria-label="当日涨停地域分类">
           <section class="review-panel atlas-daily-import-panel">
-            <header class="panel-heading">
-              <div>
-                <span class="panel-index">01</span>
-                <h3>导入当日涨停</h3>
-              </div>
-              <span class="atlas-daily-head-actions">
-                <small class="entry-tip">粘贴同花顺列表，或导入 CSV / TSV；按股票名称或代码自动匹配地域与题材</small>
-                <button class="atlas-action-btn is-primary" id="daily-sync-screen-btn" type="button" onclick="syncScreenStocksToDaily()">同步初筛股票</button>
-                <button class="controls-btn" id="daily-reimport-btn" type="button" onclick="toggleDailyImportEditor()" hidden>重新导入</button>
-              </span>
-            </header>
-
             <div class="daily-import-grid">
               <textarea class="daily-textarea" id="daily-region-input"
                 placeholder="可直接粘贴同花顺复制的涨停列表。&#10;支持：股票名称每行一只；或代码、名称、地区、题材等列。"></textarea>
@@ -14197,10 +14286,13 @@ input[type="search"]:focus {
             <section class="review-panel atlas-daily-regions-panel">
               <header class="panel-heading">
                 <div>
-                  <span class="panel-index">02</span>
+                  <span class="panel-index">01</span>
                   <h3>地域热度</h3>
                 </div>
-                <span class="panel-count">点击地区切换右侧股票</span>
+                <span class="atlas-daily-head-actions">
+                  <button class="atlas-action-btn is-primary" id="daily-sync-screen-btn" type="button" onclick="syncScreenStocksToDaily()">同步初筛股票</button>
+                  <button class="controls-btn" id="daily-reimport-btn" type="button" onclick="toggleDailyImportEditor()" hidden>重新导入</button>
+                </span>
               </header>
               <div class="daily-region-grid" id="daily-region-grid"></div>
             </section>
@@ -14208,10 +14300,9 @@ input[type="search"]:focus {
             <section class="review-panel atlas-daily-stocks-panel daily-stock-section" id="daily-stock-section" hidden>
               <header class="panel-heading">
                 <div>
-                  <span class="panel-index">03</span>
+                  <span class="panel-index">02</span>
                   <h3 class="daily-stock-heading" id="daily-stock-heading"></h3>
                 </div>
-                <span class="panel-count">点击股票查看档案 · 题材可调整</span>
               </header>
               <div class="daily-stock-table-wrap">
                 <table class="daily-stock-table">
@@ -306091,7 +306182,7 @@ function setText(selector, value) {
   if (element) element.textContent = value;
 }
 
-document.title = `${review.meta.title} · 盘眼`;
+document.title = `${review.meta.title} · 盘眼${window.__PAN_EYE_OFFLINE__ ? "（离线版）" : ""}`;
 setText("#breadcrumbDate", review.meta.date.replaceAll("-", "."));
 setText("#sidebarPublishedAt", `${review.meta.publishedAt} · ${review.meta.author}`);
 setText("#headerDate", `${review.meta.date.replaceAll("-", ".")} · 收盘复盘`);
@@ -306339,6 +306430,13 @@ $$("[data-refresh-scope]").forEach((button) => {
     const scope = button.dataset.refreshScope;
     const targetDate = scope === "all" ? shanghaiDate() : review.meta.date;
     if (!refreshApiBase) {
+      if (window.__PAN_EYE_OFFLINE__) {
+        setRefreshStatus(
+          "离线单文件为内置快照（数据截至 2026-12-29 收盘），无法在线刷新；如需最新复盘，请联网打开线上版或重新下载离线文件。",
+          "error"
+        );
+        return;
+      }
       window.open(
         "https://github.com/plcnw/pan-eye-review/actions/workflows/daily-review.yml",
         "_blank",
@@ -306478,7 +306576,7 @@ function applyAtlasHeader(state = lastAtlasState) {
   setText("#syncTitle", mode === "daily" ? "当日名单本地保存" : "历史周期已载入");
   setText("#sidebarPublishedAt", mode === "daily" ? "地区 · 题材 · 个股档案" : "连板 · 二波 · 情绪周期");
   setText("#reviewSummary", summary);
-  document.title = `${title} · 盘眼`;
+  document.title = `${title} · 盘眼${window.__PAN_EYE_OFFLINE__ ? "（离线版）" : ""}`;
 }
 
 function switchView(viewName) {
@@ -306504,7 +306602,7 @@ function switchView(viewName) {
   });
 
   $$(".nav-item").forEach((item) => {
-    const parentView = ["article", "questions"].includes(viewName)
+    const parentView = ["article", "questions", "sector"].includes(viewName)
       ? "today"
       : viewName;
     item.classList.toggle("is-active", item.dataset.view === parentView);
@@ -306514,7 +306612,7 @@ function switchView(viewName) {
   if (activeView) {
     activeView.scrollIntoView({
       block: "start",
-      behavior: ["screen", "sector", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
+      behavior: ["screen", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
         ? "auto"
         : "smooth"
     });
@@ -306522,7 +306620,7 @@ function switchView(viewName) {
 
   document.body.classList.toggle(
     "is-module-view",
-    ["screen", "sector", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
+    ["screen", "opportunities", "atlas-history", "atlas-daily", "pools"].includes(viewName)
   );
   document.body.classList.toggle("is-atlas-view", Boolean(atlasMode));
   document.body.classList.toggle("is-screen-view", viewName === "screen");
@@ -306554,19 +306652,6 @@ function switchView(viewName) {
       `${screenSnapshot.marketCount} 只 · ${screenSnapshot.capturedAt.slice(5, 10)}`
     );
     setText("#reviewSummary", "");
-  } else if (viewName === "sector" && sectorSnapshot) {
-    setText("#pageTitle", "板块发酵");
-    setText("#headerDate", `${review.meta.date.replaceAll("-", ".")} · 板块结构`);
-    setText("#publishedAt", `${review.meta.publishedAt} 收盘数据`);
-    setText("#syncTitle", "板块数据已同步");
-    setText(
-      "#sidebarPublishedAt",
-      `${sectorSnapshot.sectors.length} 个板块 · 日内收盘`
-    );
-    setText(
-      "#reviewSummary",
-      `涨停 ${sectorSnapshot.market.limitUpCount} 只，最高 ${sectorSnapshot.market.maxHeight} 板；航天宽度第一，消费高度第一。`
-    );
   } else if (viewName === "opportunities") {
     setText("#pageTitle", "机会推演");
     setText("#headerDate", "市场事件 · 个人交易路径");
@@ -310519,6 +310604,10 @@ function setReviewMode(mode, persist = true) {
   }
   renderStats();
   if (currentReviewMode === 'history') render();
+  const atlasHeading = document.querySelector('#view-atlas .atlas-heading');
+  const atlasMetrics = document.querySelector('#view-atlas .atlas-metrics');
+  if (atlasHeading) atlasHeading.hidden = currentReviewMode === 'daily';
+  if (atlasMetrics) atlasMetrics.hidden = currentReviewMode === 'daily';
   const atlasTitle = document.getElementById('atlasViewTitle');
   const atlasSummary = document.getElementById('atlasViewSummary');
   if (atlasTitle) atlasTitle.textContent = currentReviewMode === 'daily' ? '当日涨停地域分布' : '连板周期档案';
@@ -311035,7 +311124,7 @@ function applyDailyRegionImport() {
   setDailyImportEditor(false);
   status.classList.remove('error');
   const unmatched = stocks.length - matchedCount;
-  status.textContent = `已导入 ${stocks.length} 只，自动匹配 ${matchedCount} 只${unmatched ? `，${unmatched} 只未匹配到个股库（沿用导入列）` : ''}。点击地区查看对应股票。`;
+  status.textContent = `已导入 ${stocks.length} 只，点击地区查看。${unmatched ? `其中 ${unmatched} 只未匹配到个股库，沿用导入列。` : ''}`;
   renderDailyRegionPanel();
   if (currentReviewMode === 'daily') renderStats();
 }
@@ -311068,7 +311157,7 @@ function syncScreenStocksToDaily() {
   if (textarea) textarea.value = '';
   setDailyImportEditor(false);
   status.classList.remove('error');
-  status.textContent = `已从全市场初筛同步 ${stocks.length} 只，识别地域 ${matchedCount} 只。点击地区查看对应股票。`;
+  status.textContent = `已同步 ${stocks.length} 只，点击地区查看。`;
   renderDailyRegionPanel();
   if (currentReviewMode === 'daily') renderStats();
 }
@@ -311472,6 +311561,36 @@ function openDailyStockDetail(stockId) {
   });
 }
 
+function buildDailyBoardHeightMap() {
+  const map = new Map();
+  const put = (key, height) => {
+    if (key == null || height == null) return;
+    const value = Number(height);
+    if (!Number.isFinite(value)) return;
+    const normalized = normalizeStockKey(String(key));
+    if (normalized && !map.has(normalized)) map.set(normalized, value);
+  };
+  (window.SCREEN_DATA?.candidates || []).forEach(stock => {
+    put(stock.code, stock.boardHeight);
+    put(stock.name, stock.boardHeight);
+  });
+  (window.REVIEW_DATA?.ladder || []).forEach(level => {
+    (level.stocks || []).forEach(stock => {
+      put(stock.code, level.level);
+      put(stock.name, level.level);
+    });
+  });
+  return map;
+}
+
+function getDailyBoardTag(stock, boardMap) {
+  const height = boardMap.get(normalizeStockKey(String(stock.code || '')))
+    ?? boardMap.get(normalizeStockKey(String(stock.name || '')));
+  if (height == null) return { text: '—', cls: 'is-unknown' };
+  if (height <= 1) return { text: '首板', cls: 'is-first' };
+  return { text: `${height}连板`, cls: 'is-multi' };
+}
+
 function renderDailyRegionPanel() {
   const grid = document.getElementById('daily-region-grid');
   const section = document.getElementById('daily-stock-section');
@@ -311490,7 +311609,7 @@ function renderDailyRegionPanel() {
     return;
   }
   setDailyImportEditor(false);
-  if (status && !status.textContent) status.textContent = `已恢复本机保存的 ${dailyRegionStocks.length} 只当日涨停，点击地区查看对应股票。`;
+  if (status && !status.textContent) status.textContent = `已恢复本机保存的 ${dailyRegionStocks.length} 只。`;
 
   const counts = new Map();
   dailyRegionStocks.forEach(stock => counts.set(stock.region, (counts.get(stock.region) || 0) + 1));
@@ -311509,12 +311628,15 @@ function renderDailyRegionPanel() {
 
   const stocks = dailyRegionStocks
     .filter(stock => stock.region === selectedDailyRegion);
+  const boardMap = buildDailyBoardHeightMap();
   heading.textContent = `${selectedDailyRegion} · ${stocks.length} 只涨停`;
   const themeCatalog = collectDailyThemeCatalog();
   const datalist = document.getElementById('daily-theme-catalog');
   if (datalist) datalist.innerHTML = themeCatalog.map(item => `<option value="${escapeHtml(item.theme)}"></option>`).join('');
   stockGrid.innerHTML = stocks.map(stock => {
     const isPickerOpen = editingDailyThemeId === stock.id;
+    const board = getDailyBoardTag(stock, boardMap);
+    const boardTag = `<span class="daily-board-tag ${board.cls}">${escapeHtml(board.text)}</span>`;
     const themeChips = stock.themes.map(theme => `
       <span class="daily-theme-chip" draggable="true"
         ondragstart="onDailyThemeDragStart(event, '${escapeHtml(stock.id)}', this.dataset.theme)"
@@ -311528,7 +311650,7 @@ function renderDailyRegionPanel() {
       </span>`).join('');
     return `
     <tr>
-      <td><button class="stock-name-link daily-stock-link" type="button" onclick="openDailyStockDetail('${escapeHtml(stock.id)}')">${escapeHtml(stock.name)}</button></td>
+      <td><button class="stock-name-link daily-stock-link" type="button" onclick="openDailyStockDetail('${escapeHtml(stock.id)}')">${escapeHtml(stock.name)}</button>${boardTag}</td>
       <td>
         <div class="daily-theme-cell">
           <span class="daily-stock-themes">${themeChips}</span>
@@ -314503,7 +314625,7 @@ window.STOCK_POOL_DATA = {
     } catch {}
     render();
     document.dispatchEvent(new CustomEvent("pan-eye:pools-changed"));
-    if (state.sync?.enabled && state.sync?.syncId) {
+    if (state.sync?.enabled && state.sync?.syncId && !window.__PAN_EYE_OFFLINE__) {
       window.clearTimeout(syncTimer);
       syncTimer = window.setTimeout(() => pushPlainSync(true).catch(() => {}), 450);
     }
@@ -314692,6 +314814,19 @@ window.STOCK_POOL_DATA = {
       </div>
     `;
     actions.prepend(control);
+    if (window.__PAN_EYE_OFFLINE__) {
+      const offlineNote = document.createElement("p");
+      offlineNote.className = "cloud-sync-warning";
+      offlineNote.style.borderLeft = "3px solid #aa4329";
+      offlineNote.style.paddingLeft = "8px";
+      offlineNote.textContent = "当前为本地离线版：云端上传/拉取不可用，股票池仅保存在本浏览器；可使用下方「导出 JSON」备份、「导入 JSON」恢复。";
+      const cloudWarning = control.querySelector(".cloud-sync-warning");
+      if (cloudWarning) cloudWarning.after(offlineNote);
+      control.querySelectorAll('[data-cloud-sync="push"],[data-cloud-sync="pull"],#cloudSyncCode').forEach((element) => {
+        element.disabled = true;
+      });
+      setCloudSyncStatus("离线模式：云同步已停用，本地数据不受影响。");
+    }
     const trigger = control.querySelector("#cloudSyncTrigger");
     const popover = control.querySelector("#cloudSyncPopover");
     trigger.addEventListener("click", () => {
