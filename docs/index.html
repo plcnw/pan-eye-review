@@ -306316,8 +306316,7 @@ const calendarPopover = $("#calendarPopover");
 const refreshButton = $("#refreshButton");
 const refreshPopover = $("#refreshPopover");
 const refreshStatus = $("#refreshStatus");
-// Worker 的 GitHub 触发令牌当前不可用；刷新按钮直接打开 GitHub Actions，避免假提交。
-const refreshApiBase = "";
+const refreshApiBase = String(window.PAN_EYE_REFRESH_API || "").replace(/\/+$/, "");
 // 单文件离线版没有随附 archive/ 目录，只启用当前日期，避免跳到不存在的本地历史页。
 const availableDates = window.location.protocol === "file:"
   ? [review.meta.date]
