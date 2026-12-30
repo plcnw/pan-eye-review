@@ -84,6 +84,23 @@ window.STOCK_POOL_DATA = {
           "currentChangePercent": -9.97
         },
         {
+          "code": "000837",
+          "market": 0,
+          "secid": "0.000837",
+          "name": "秦川机床",
+          "price": 16.08,
+          "changePercent": 9.986320495605469,
+          "boardHeight": 2,
+          "firstSealTime": 105000,
+          "lastSealTime": 143233,
+          "brokenCount": 22,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 15.26,
+          "currentChangePercent": -5.1
+        },
+        {
           "code": "002491",
           "market": 0,
           "secid": "0.002491",
@@ -203,6 +220,40 @@ window.STOCK_POOL_DATA = {
           "currentChangePercent": -2.99
         },
         {
+          "code": "688060",
+          "market": 1,
+          "secid": "1.688060",
+          "name": "云涌科技",
+          "price": 37.13,
+          "changePercent": 20.0064640045166,
+          "boardHeight": 1,
+          "firstSealTime": 104240,
+          "lastSealTime": 104240,
+          "brokenCount": 0,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 38.0,
+          "currentChangePercent": 2.34
+        },
+        {
+          "code": "601579",
+          "market": 1,
+          "secid": "1.601579",
+          "name": "会稽山",
+          "price": 23.42,
+          "changePercent": 10.0046968460083,
+          "boardHeight": 1,
+          "firstSealTime": 141112,
+          "lastSealTime": 141112,
+          "brokenCount": 0,
+          "sector": "非白酒",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 22.14,
+          "currentChangePercent": -5.47
+        },
+        {
           "code": "002708",
           "market": 0,
           "secid": "0.002708",
@@ -320,6 +371,23 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-30",
           "currentPrice": 10.36,
           "currentChangePercent": -5.04
+        },
+        {
+          "code": "600444",
+          "market": 1,
+          "secid": "1.600444",
+          "name": "国机通用",
+          "price": 15.24,
+          "changePercent": 10.036101341247559,
+          "boardHeight": 1,
+          "firstSealTime": 144454,
+          "lastSealTime": 144454,
+          "brokenCount": 0,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 15.9,
+          "currentChangePercent": 4.33
         },
         {
           "code": "003004",
@@ -482,8 +550,8 @@ window.STOCK_POOL_DATA = {
           "price": 21.08,
           "changePercent": 10.02087688446045,
           "boardHeight": 1,
-          "firstSealTime": 131444,
-          "lastSealTime": 133526,
+          "firstSealTime": 130009,
+          "lastSealTime": 132215,
           "brokenCount": 1,
           "sector": "IT服务Ⅱ",
           "lastLimitUpDate": "2026-12-29",
@@ -524,6 +592,23 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-30",
           "currentPrice": 13.04,
           "currentChangePercent": -2.32
+        },
+        {
+          "code": "002396",
+          "market": 0,
+          "secid": "0.002396",
+          "name": "星网锐捷",
+          "price": 26.29,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 95612,
+          "lastSealTime": 101806,
+          "brokenCount": 1,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 27.76,
+          "currentChangePercent": 5.59
         },
         {
           "code": "300996",
@@ -1226,23 +1311,6 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-29",
           "currentPrice": 18.0,
           "currentChangePercent": 1.58
-        },
-        {
-          "code": "000837",
-          "market": 0,
-          "secid": "0.000837",
-          "name": "秦川机床",
-          "price": 14.62,
-          "changePercent": 10.007524490356445,
-          "boardHeight": 1,
-          "firstSealTime": 93012,
-          "lastSealTime": 105557,
-          "brokenCount": 9,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-28",
-          "breakDate": "2026-12-29",
-          "currentPrice": 15.26,
-          "currentChangePercent": -5.1
         },
         {
           "code": "603261",
@@ -2326,7 +2394,7 @@ window.STOCK_POOL_DATA = {
       ]
     }
   ],
-  "brokenCount": 135,
+  "brokenCount": 139,
   "tenDayGainers": {
     "asOf": "2026-12-30",
     "startDate": "2026-12-16",
@@ -2345,14 +2413,14 @@ window.STOCK_POOL_DATA = {
       "2026-12-29",
       "2026-12-30"
     ],
-    "poolCandidateStocks": 347,
+    "poolCandidateStocks": 350,
     "exclusions": [
       "ST",
       "北交所",
       "上市不足10个交易日"
     ],
-    "totalStocks": 347,
-    "eligibleStocks": 346,
+    "totalStocks": 350,
+    "eligibleStocks": 349,
     "failures": 1,
     "top": [
       {
@@ -2496,7 +2564,7 @@ window.STOCK_POOL_DATA = {
         "rank": 10
       }
     ],
-    "fetchedAt": "2026-12-31T01:26:59+08:00"
+    "fetchedAt": "2026-12-31T01:53:14+08:00"
   },
   "sources": {
     "broken": "东方财富涨停/炸板池，按最后上板日分组；最新交易日未继续涨停视为断板",

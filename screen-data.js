@@ -1,6 +1,6 @@
 window.SCREEN_DATA = {
   "date": "2026-12-30",
-  "capturedAt": "2026-12-31T01:26:20+08:00",
+  "capturedAt": "2026-12-31T01:52:31+08:00",
   "source": "新浪 A 股行情与腾讯历史日线",
   "marketCount": 5584,
   "limitUpCount": 57,
@@ -229,6 +229,21 @@ window.SCREEN_DATA = {
       "historySource": "cached"
     },
     {
+      "symbol": "sz301053",
+      "code": "301053",
+      "name": "远信工业",
+      "price": 28.42,
+      "changePercent": 19.512,
+      "turnoverRate": 17.59731,
+      "amount": 588599479.0,
+      "floatMarketCapYi": 35.02,
+      "totalMarketCapYi": 37.48,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 19.5,
+      "historySource": "live"
+    },
+    {
       "symbol": "sz002482",
       "code": "002482",
       "name": "广田集团",
@@ -362,6 +377,21 @@ window.SCREEN_DATA = {
       "boardHeight": 1,
       "limitThreshold": 9.5,
       "historySource": "cached"
+    },
+    {
+      "symbol": "sh603876",
+      "code": "603876",
+      "name": "鼎胜新材",
+      "price": 12.27,
+      "changePercent": 10.045,
+      "turnoverRate": 4.93403,
+      "amount": 553178537.0,
+      "floatMarketCapYi": 114.02,
+      "totalMarketCapYi": 114.02,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "live"
     },
     {
       "symbol": "sz000695",
@@ -677,32 +707,6 @@ window.SCREEN_DATA = {
       "boardHeight": 1,
       "limitThreshold": 9.5,
       "historySource": "cached"
-    },
-    {
-      "symbol": "sz301053",
-      "code": "301053",
-      "name": "远信工业",
-      "price": 28.42,
-      "changePercent": 19.512,
-      "turnoverRate": 17.59731,
-      "amount": 588599479.0,
-      "floatMarketCapYi": 35.02,
-      "totalMarketCapYi": 37.48,
-      "lookbackDays": 0,
-      "boardHeight": null
-    },
-    {
-      "symbol": "sh603876",
-      "code": "603876",
-      "name": "鼎胜新材",
-      "price": 12.27,
-      "changePercent": 10.045,
-      "turnoverRate": 4.93403,
-      "amount": 553178537.0,
-      "floatMarketCapYi": 114.02,
-      "totalMarketCapYi": 114.02,
-      "lookbackDays": 0,
-      "boardHeight": null
     }
   ],
   "hardExcluded": [],
@@ -828,8 +832,5 @@ window.SCREEN_DATA = {
       "historySource": "cached"
     }
   ],
-  "failures": [
-    "鼎胜新材: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603876,day,,,520,qfq",
-    "远信工业: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301053,day,,,520,qfq"
-  ]
+  "failures": []
 };

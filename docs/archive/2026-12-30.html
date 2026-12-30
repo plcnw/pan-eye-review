@@ -17345,7 +17345,7 @@ window.REVIEW_DATA = {
   <script>
 window.MARKET_DATA = {
   "date": "2026-12-30",
-  "capturedAt": "2026-12-31T01:24:30+08:00",
+  "capturedAt": "2026-12-31T01:50:53+08:00",
   "source": "东方财富公开行情接口",
   "note": "免费行情快照；主力资金字段未使用，市值单位为亿元。",
   "indices": [
@@ -18440,9 +18440,9 @@ window.MARKET_DATA = {
   ],
   "unmatched": [
     "鼎盛新材",
+    "中字头",
     "锂电池",
     "荣基",
-    "中字头",
     "亚泰"
   ]
 };
@@ -18450,7 +18450,7 @@ window.MARKET_DATA = {
   <script>
 window.HISTORY_DATA = {
   "date": "2026-12-30",
-  "capturedAt": "2026-12-31T01:24:40+08:00",
+  "capturedAt": "2026-12-31T01:51:02+08:00",
   "source": "腾讯历史日线（前复权）",
   "method": "仅保存历史日线，用于 K 线和连板高度计算。",
   "stocks": [
@@ -248196,7 +248196,7 @@ window.HISTORY_DATA = {
   <script>
 window.SCREEN_DATA = {
   "date": "2026-12-30",
-  "capturedAt": "2026-12-31T01:26:20+08:00",
+  "capturedAt": "2026-12-31T01:52:31+08:00",
   "source": "新浪 A 股行情与腾讯历史日线",
   "marketCount": 5584,
   "limitUpCount": 57,
@@ -248425,6 +248425,21 @@ window.SCREEN_DATA = {
       "historySource": "cached"
     },
     {
+      "symbol": "sz301053",
+      "code": "301053",
+      "name": "远信工业",
+      "price": 28.42,
+      "changePercent": 19.512,
+      "turnoverRate": 17.59731,
+      "amount": 588599479.0,
+      "floatMarketCapYi": 35.02,
+      "totalMarketCapYi": 37.48,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 19.5,
+      "historySource": "live"
+    },
+    {
       "symbol": "sz002482",
       "code": "002482",
       "name": "广田集团",
@@ -248558,6 +248573,21 @@ window.SCREEN_DATA = {
       "boardHeight": 1,
       "limitThreshold": 9.5,
       "historySource": "cached"
+    },
+    {
+      "symbol": "sh603876",
+      "code": "603876",
+      "name": "鼎胜新材",
+      "price": 12.27,
+      "changePercent": 10.045,
+      "turnoverRate": 4.93403,
+      "amount": 553178537.0,
+      "floatMarketCapYi": 114.02,
+      "totalMarketCapYi": 114.02,
+      "lookbackDays": 520,
+      "boardHeight": 1,
+      "limitThreshold": 9.5,
+      "historySource": "live"
     },
     {
       "symbol": "sz000695",
@@ -248873,32 +248903,6 @@ window.SCREEN_DATA = {
       "boardHeight": 1,
       "limitThreshold": 9.5,
       "historySource": "cached"
-    },
-    {
-      "symbol": "sz301053",
-      "code": "301053",
-      "name": "远信工业",
-      "price": 28.42,
-      "changePercent": 19.512,
-      "turnoverRate": 17.59731,
-      "amount": 588599479.0,
-      "floatMarketCapYi": 35.02,
-      "totalMarketCapYi": 37.48,
-      "lookbackDays": 0,
-      "boardHeight": null
-    },
-    {
-      "symbol": "sh603876",
-      "code": "603876",
-      "name": "鼎胜新材",
-      "price": 12.27,
-      "changePercent": 10.045,
-      "turnoverRate": 4.93403,
-      "amount": 553178537.0,
-      "floatMarketCapYi": 114.02,
-      "totalMarketCapYi": 114.02,
-      "lookbackDays": 0,
-      "boardHeight": null
     }
   ],
   "hardExcluded": [],
@@ -249024,10 +249028,7 @@ window.SCREEN_DATA = {
       "historySource": "cached"
     }
   ],
-  "failures": [
-    "鼎胜新材: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh603876,day,,,520,qfq",
-    "远信工业: 请求失败：https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz301053,day,,,520,qfq"
-  ]
+  "failures": []
 };
   </script>
   <script>
@@ -249189,7 +249190,7 @@ window.PAN_EYE_REFRESH_API =
 window.STRONG_WEAK_DATA = {
   "version": 1,
   "asOf": "2026-12-30",
-  "generatedAt": "2026-12-30T17:26:23.880Z",
+  "generatedAt": "2026-12-30T17:52:34.452Z",
   "source": "东方财富公开涨停池、炸板池与腾讯前复权日线",
   "methodology": {
     "sessions": 15,
@@ -249215,15 +249216,15 @@ window.STRONG_WEAK_DATA = {
     "date": "2026-12-30",
     "priorDate": "2026-12-29",
     "yesterdayLimitUpPerformance": {
-      "value": -1.66,
+      "value": -1.25,
       "sampleCount": 60,
       "missingCount": 0,
       "expectedCount": 60,
       "coverage": 1,
       "ready": true,
-      "upCount": 17,
+      "upCount": 20,
       "flatCount": 1,
-      "downCount": 42
+      "downCount": 39
     },
     "yesterdayBrokenPerformance": {
       "value": -3.6,
@@ -249246,7 +249247,7 @@ window.STRONG_WEAK_DATA = {
       "rollingReady": true,
       "ready": true
     },
-    "rollingLimitUpPerformance": 0.66,
+    "rollingLimitUpPerformance": 0.74,
     "checks": {
       "limitUpTrend": true,
       "limitUpBrokenRatio": false,
@@ -249876,15 +249877,15 @@ window.STRONG_WEAK_DATA = {
       "date": "2026-12-30",
       "priorDate": "2026-12-29",
       "yesterdayLimitUpPerformance": {
-        "value": -1.66,
+        "value": -1.25,
         "sampleCount": 60,
         "missingCount": 0,
         "expectedCount": 60,
         "coverage": 1,
         "ready": true,
-        "upCount": 17,
+        "upCount": 20,
         "flatCount": 1,
-        "downCount": 42
+        "downCount": 39
       },
       "yesterdayBrokenPerformance": {
         "value": -3.6,
@@ -249907,7 +249908,7 @@ window.STRONG_WEAK_DATA = {
         "rollingReady": true,
         "ready": true
       },
-      "rollingLimitUpPerformance": 0.66,
+      "rollingLimitUpPerformance": 0.74,
       "checks": {
         "limitUpTrend": true,
         "limitUpBrokenRatio": false,
@@ -250229,6 +250230,24 @@ function shanghaiDate() {
   return `${value.year}-${value.month}-${value.day}`;
 }
 
+function shanghaiReviewDate() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  const candidate = new Date(`${value.year}-${value.month}-${value.day}T00:00:00Z`);
+  if (Number(value.hour) < 17) candidate.setUTCDate(candidate.getUTCDate() - 1);
+  const weekday = candidate.getUTCDay();
+  if (weekday === 6) candidate.setUTCDate(candidate.getUTCDate() - 1);
+  else if (weekday === 0) candidate.setUTCDate(candidate.getUTCDate() - 2);
+  return candidate.toISOString().slice(0, 10);
+}
+
 function renderCalendar() {
   const monthDate = new Date(calendarYear, calendarMonth - 1, 1);
   const daysInMonth = new Date(calendarYear, calendarMonth, 0).getDate();
@@ -250320,7 +250339,8 @@ window.addEventListener("resize", () => {
 $$("[data-refresh-scope]").forEach((button) => {
   button.addEventListener("click", async () => {
     const scope = button.dataset.refreshScope;
-    const targetDate = scope === "all" ? shanghaiDate() : review.meta.date;
+    const targetDate = scope === "all" ? shanghaiReviewDate() : review.meta.date;
+    const requestDate = scope === "all" ? "" : targetDate;
     if (!refreshApiBase) {
       if (window.__PAN_EYE_OFFLINE__) {
         setRefreshStatus(
@@ -250346,7 +250366,7 @@ $$("[data-refresh-scope]").forEach((button) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           scope,
-          date: targetDate
+          date: requestDate
         })
       });
       const result = await response.json().catch(() => ({}));
@@ -256353,6 +256373,23 @@ window.STOCK_POOL_DATA = {
           "currentChangePercent": -9.97
         },
         {
+          "code": "000837",
+          "market": 0,
+          "secid": "0.000837",
+          "name": "秦川机床",
+          "price": 16.08,
+          "changePercent": 9.986320495605469,
+          "boardHeight": 2,
+          "firstSealTime": 105000,
+          "lastSealTime": 143233,
+          "brokenCount": 22,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 15.26,
+          "currentChangePercent": -5.1
+        },
+        {
           "code": "002491",
           "market": 0,
           "secid": "0.002491",
@@ -256472,6 +256509,40 @@ window.STOCK_POOL_DATA = {
           "currentChangePercent": -2.99
         },
         {
+          "code": "688060",
+          "market": 1,
+          "secid": "1.688060",
+          "name": "云涌科技",
+          "price": 37.13,
+          "changePercent": 20.0064640045166,
+          "boardHeight": 1,
+          "firstSealTime": 104240,
+          "lastSealTime": 104240,
+          "brokenCount": 0,
+          "sector": "计算机设",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 38.0,
+          "currentChangePercent": 2.34
+        },
+        {
+          "code": "601579",
+          "market": 1,
+          "secid": "1.601579",
+          "name": "会稽山",
+          "price": 23.42,
+          "changePercent": 10.0046968460083,
+          "boardHeight": 1,
+          "firstSealTime": 141112,
+          "lastSealTime": 141112,
+          "brokenCount": 0,
+          "sector": "非白酒",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 22.14,
+          "currentChangePercent": -5.47
+        },
+        {
           "code": "002708",
           "market": 0,
           "secid": "0.002708",
@@ -256589,6 +256660,23 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-30",
           "currentPrice": 10.36,
           "currentChangePercent": -5.04
+        },
+        {
+          "code": "600444",
+          "market": 1,
+          "secid": "1.600444",
+          "name": "国机通用",
+          "price": 15.24,
+          "changePercent": 10.036101341247559,
+          "boardHeight": 1,
+          "firstSealTime": 144454,
+          "lastSealTime": 144454,
+          "brokenCount": 0,
+          "sector": "专用设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 15.9,
+          "currentChangePercent": 4.33
         },
         {
           "code": "003004",
@@ -256751,8 +256839,8 @@ window.STOCK_POOL_DATA = {
           "price": 21.08,
           "changePercent": 10.02087688446045,
           "boardHeight": 1,
-          "firstSealTime": 131444,
-          "lastSealTime": 133526,
+          "firstSealTime": 130009,
+          "lastSealTime": 132215,
           "brokenCount": 1,
           "sector": "IT服务Ⅱ",
           "lastLimitUpDate": "2026-12-29",
@@ -256793,6 +256881,23 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-30",
           "currentPrice": 13.04,
           "currentChangePercent": -2.32
+        },
+        {
+          "code": "002396",
+          "market": 0,
+          "secid": "0.002396",
+          "name": "星网锐捷",
+          "price": 26.29,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 95612,
+          "lastSealTime": 101806,
+          "brokenCount": 1,
+          "sector": "通信设备",
+          "lastLimitUpDate": "2026-12-29",
+          "breakDate": "2026-12-30",
+          "currentPrice": 27.76,
+          "currentChangePercent": 5.59
         },
         {
           "code": "300996",
@@ -257495,23 +257600,6 @@ window.STOCK_POOL_DATA = {
           "breakDate": "2026-12-29",
           "currentPrice": 18.0,
           "currentChangePercent": 1.58
-        },
-        {
-          "code": "000837",
-          "market": 0,
-          "secid": "0.000837",
-          "name": "秦川机床",
-          "price": 14.62,
-          "changePercent": 10.007524490356445,
-          "boardHeight": 1,
-          "firstSealTime": 93012,
-          "lastSealTime": 105557,
-          "brokenCount": 9,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-28",
-          "breakDate": "2026-12-29",
-          "currentPrice": 15.26,
-          "currentChangePercent": -5.1
         },
         {
           "code": "603261",
@@ -258595,7 +258683,7 @@ window.STOCK_POOL_DATA = {
       ]
     }
   ],
-  "brokenCount": 135,
+  "brokenCount": 139,
   "tenDayGainers": {
     "asOf": "2026-12-30",
     "startDate": "2026-12-16",
@@ -258614,14 +258702,14 @@ window.STOCK_POOL_DATA = {
       "2026-12-29",
       "2026-12-30"
     ],
-    "poolCandidateStocks": 347,
+    "poolCandidateStocks": 350,
     "exclusions": [
       "ST",
       "北交所",
       "上市不足10个交易日"
     ],
-    "totalStocks": 347,
-    "eligibleStocks": 346,
+    "totalStocks": 350,
+    "eligibleStocks": 349,
     "failures": 1,
     "top": [
       {
@@ -258765,7 +258853,7 @@ window.STOCK_POOL_DATA = {
         "rank": 10
       }
     ],
-    "fetchedAt": "2026-12-31T01:26:59+08:00"
+    "fetchedAt": "2026-12-31T01:53:14+08:00"
   },
   "sources": {
     "broken": "东方财富涨停/炸板池，按最后上板日分组；最新交易日未继续涨停视为断板",

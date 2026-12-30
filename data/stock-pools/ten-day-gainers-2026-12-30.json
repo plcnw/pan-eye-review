@@ -16,14 +16,14 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "poolCandidateStocks": 347,
+  "poolCandidateStocks": 350,
   "exclusions": [
     "ST",
     "北交所",
     "上市不足10个交易日"
   ],
-  "totalStocks": 347,
-  "eligibleStocks": 346,
+  "totalStocks": 350,
+  "eligibleStocks": 349,
   "failures": 1,
   "top": [
     {
@@ -167,5 +167,5 @@
       "rank": 10
     }
   ],
-  "fetchedAt": "2026-12-31T01:26:59+08:00"
+  "fetchedAt": "2026-12-31T01:53:14+08:00"
 }

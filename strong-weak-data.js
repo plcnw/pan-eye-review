@@ -1,7 +1,7 @@
 window.STRONG_WEAK_DATA = {
   "version": 1,
   "asOf": "2026-12-30",
-  "generatedAt": "2026-12-30T17:26:23.880Z",
+  "generatedAt": "2026-12-30T17:52:34.452Z",
   "source": "东方财富公开涨停池、炸板池与腾讯前复权日线",
   "methodology": {
     "sessions": 15,
@@ -27,15 +27,15 @@ window.STRONG_WEAK_DATA = {
     "date": "2026-12-30",
     "priorDate": "2026-12-29",
     "yesterdayLimitUpPerformance": {
-      "value": -1.66,
+      "value": -1.25,
       "sampleCount": 60,
       "missingCount": 0,
       "expectedCount": 60,
       "coverage": 1,
       "ready": true,
-      "upCount": 17,
+      "upCount": 20,
       "flatCount": 1,
-      "downCount": 42
+      "downCount": 39
     },
     "yesterdayBrokenPerformance": {
       "value": -3.6,
@@ -58,7 +58,7 @@ window.STRONG_WEAK_DATA = {
       "rollingReady": true,
       "ready": true
     },
-    "rollingLimitUpPerformance": 0.66,
+    "rollingLimitUpPerformance": 0.74,
     "checks": {
       "limitUpTrend": true,
       "limitUpBrokenRatio": false,
@@ -688,15 +688,15 @@ window.STRONG_WEAK_DATA = {
       "date": "2026-12-30",
       "priorDate": "2026-12-29",
       "yesterdayLimitUpPerformance": {
-        "value": -1.66,
+        "value": -1.25,
         "sampleCount": 60,
         "missingCount": 0,
         "expectedCount": 60,
         "coverage": 1,
         "ready": true,
-        "upCount": 17,
+        "upCount": 20,
         "flatCount": 1,
-        "downCount": 42
+        "downCount": 39
       },
       "yesterdayBrokenPerformance": {
         "value": -3.6,
@@ -719,7 +719,7 @@ window.STRONG_WEAK_DATA = {
         "rollingReady": true,
         "ready": true
       },
-      "rollingLimitUpPerformance": 0.66,
+      "rollingLimitUpPerformance": 0.74,
       "checks": {
         "limitUpTrend": true,
         "limitUpBrokenRatio": false,
