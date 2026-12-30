@@ -1,7 +1,7 @@
 window.STRONG_WEAK_DATA = {
   "version": 1,
-  "asOf": "2026-12-29",
-  "generatedAt": "2026-12-29T17:33:09.818Z",
+  "asOf": "2026-12-30",
+  "generatedAt": "2026-12-30T17:26:23.880Z",
   "source": "东方财富公开涨停池、炸板池与腾讯前复权日线",
   "methodology": {
     "sessions": 15,
@@ -24,33 +24,33 @@ window.STRONG_WEAK_DATA = {
     ]
   },
   "current": {
-    "date": "2026-12-29",
-    "priorDate": "2026-12-28",
+    "date": "2026-12-30",
+    "priorDate": "2026-12-29",
     "yesterdayLimitUpPerformance": {
-      "value": 2.85,
-      "sampleCount": 44,
+      "value": -1.66,
+      "sampleCount": 60,
       "missingCount": 0,
-      "expectedCount": 44,
+      "expectedCount": 60,
       "coverage": 1,
       "ready": true,
-      "upCount": 30,
+      "upCount": 17,
       "flatCount": 1,
-      "downCount": 13
+      "downCount": 42
     },
     "yesterdayBrokenPerformance": {
-      "value": 2.06,
-      "sampleCount": 16,
+      "value": -3.6,
+      "sampleCount": 15,
       "missingCount": 0,
-      "expectedCount": 16,
+      "expectedCount": 15,
       "coverage": 1,
       "ready": true,
-      "upCount": 9,
+      "upCount": 4,
       "flatCount": 0,
-      "downCount": 7
+      "downCount": 11
     },
-    "limitUpCount": 60,
-    "brokenCount": 15,
-    "limitUpBrokenRatio": 4,
+    "limitUpCount": 41,
+    "brokenCount": 18,
+    "limitUpBrokenRatio": 2.28,
     "dataQuality": {
       "limitUpReady": true,
       "ratioReady": true,
@@ -58,60 +58,16 @@ window.STRONG_WEAK_DATA = {
       "rollingReady": true,
       "ready": true
     },
-    "rollingLimitUpPerformance": 1.28,
+    "rollingLimitUpPerformance": 0.66,
     "checks": {
       "limitUpTrend": true,
       "limitUpBrokenRatio": false,
-      "brokenPerformance": false
+      "brokenPerformance": true
     },
-    "riskCount": 1,
-    "status": "leaning-strong"
+    "riskCount": 2,
+    "status": "leaning-weak"
   },
   "history": [
-    {
-      "date": "2026-12-09",
-      "priorDate": "2026-12-08",
-      "yesterdayLimitUpPerformance": {
-        "value": 0.87,
-        "sampleCount": 108,
-        "missingCount": 0,
-        "upCount": 48,
-        "flatCount": 1,
-        "downCount": 59,
-        "expectedCount": 108,
-        "coverage": 1,
-        "ready": true
-      },
-      "yesterdayBrokenPerformance": {
-        "value": -2.01,
-        "sampleCount": 25,
-        "missingCount": 0,
-        "upCount": 3,
-        "flatCount": 0,
-        "downCount": 22,
-        "expectedCount": 25,
-        "coverage": 1,
-        "ready": true
-      },
-      "limitUpCount": 53,
-      "brokenCount": 21,
-      "limitUpBrokenRatio": 2.52,
-      "rollingLimitUpPerformance": null,
-      "checks": {
-        "limitUpTrend": false,
-        "limitUpBrokenRatio": false,
-        "brokenPerformance": true
-      },
-      "riskCount": 1,
-      "status": "unknown",
-      "dataQuality": {
-        "limitUpReady": true,
-        "ratioReady": true,
-        "brokenReady": true,
-        "rollingReady": false,
-        "ready": false
-      }
-    },
     {
       "date": "2026-12-10",
       "priorDate": "2026-12-09",
@@ -272,20 +228,20 @@ window.STRONG_WEAK_DATA = {
       "limitUpCount": 40,
       "brokenCount": 28,
       "limitUpBrokenRatio": 1.43,
-      "rollingLimitUpPerformance": 1.8,
+      "rollingLimitUpPerformance": null,
       "checks": {
-        "limitUpTrend": true,
+        "limitUpTrend": false,
         "limitUpBrokenRatio": true,
         "brokenPerformance": true
       },
-      "riskCount": 3,
-      "status": "weak",
+      "riskCount": 2,
+      "status": "unknown",
       "dataQuality": {
         "limitUpReady": true,
         "ratioReady": true,
         "brokenReady": true,
-        "rollingReady": true,
-        "ready": true
+        "rollingReady": false,
+        "ready": false
       }
     },
     {
@@ -727,6 +683,50 @@ window.STRONG_WEAK_DATA = {
       },
       "riskCount": 1,
       "status": "leaning-strong"
+    },
+    {
+      "date": "2026-12-30",
+      "priorDate": "2026-12-29",
+      "yesterdayLimitUpPerformance": {
+        "value": -1.66,
+        "sampleCount": 60,
+        "missingCount": 0,
+        "expectedCount": 60,
+        "coverage": 1,
+        "ready": true,
+        "upCount": 17,
+        "flatCount": 1,
+        "downCount": 42
+      },
+      "yesterdayBrokenPerformance": {
+        "value": -3.6,
+        "sampleCount": 15,
+        "missingCount": 0,
+        "expectedCount": 15,
+        "coverage": 1,
+        "ready": true,
+        "upCount": 4,
+        "flatCount": 0,
+        "downCount": 11
+      },
+      "limitUpCount": 41,
+      "brokenCount": 18,
+      "limitUpBrokenRatio": 2.28,
+      "dataQuality": {
+        "limitUpReady": true,
+        "ratioReady": true,
+        "brokenReady": true,
+        "rollingReady": true,
+        "ready": true
+      },
+      "rollingLimitUpPerformance": 0.66,
+      "checks": {
+        "limitUpTrend": true,
+        "limitUpBrokenRatio": false,
+        "brokenPerformance": true
+      },
+      "riskCount": 2,
+      "status": "leaning-weak"
     }
   ]
 };
