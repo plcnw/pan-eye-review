@@ -1,6 +1,6 @@
 window.HISTORY_DATA = {
   "date": "2026-12-31",
-  "capturedAt": "2026-12-31T17:28:03+08:00",
+  "capturedAt": "2026-12-31T18:22:59+08:00",
   "source": "腾讯历史日线（前复权）",
   "method": "仅保存历史日线，用于 K 线和连板高度计算。",
   "stocks": [

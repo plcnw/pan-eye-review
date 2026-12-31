@@ -1,6 +1,6 @@
 window.SCREEN_DATA = {
   "date": "2026-12-31",
-  "capturedAt": "2026-12-31T17:29:22+08:00",
+  "capturedAt": "2026-12-31T18:24:46+08:00",
   "source": "新浪 A 股行情与腾讯历史日线",
   "marketCount": 5586,
   "limitUpCount": 110,
