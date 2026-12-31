@@ -1,37 +1,450 @@
 window.STOCK_POOL_DATA = {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "tradingDates": [
-    "2026-12-24",
     "2026-12-25",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
   "brokenGroups": [
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "stocks": []
+    },
+    {
+      "date": "2026-12-30",
+      "stocks": [
+        {
+          "code": "600665",
+          "market": 1,
+          "secid": "1.600665",
+          "name": "天地源",
+          "price": 3.07,
+          "changePercent": 10.035842895507812,
+          "boardHeight": 3,
+          "firstSealTime": 92501,
+          "lastSealTime": 92501,
+          "brokenCount": 0,
+          "sector": "房地产开",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 3.3,
+          "currentChangePercent": 7.49
+        },
+        {
+          "code": "000590",
+          "market": 0,
+          "secid": "0.000590",
+          "name": "古汉医药",
+          "price": 8.07,
+          "changePercent": 9.945504188537598,
+          "boardHeight": 2,
+          "firstSealTime": 93000,
+          "lastSealTime": 93000,
+          "brokenCount": 0,
+          "sector": "中药Ⅱ",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 7.26,
+          "currentChangePercent": -10.04
+        },
+        {
+          "code": "002439",
+          "market": 0,
+          "secid": "0.002439",
+          "name": "启明星辰",
+          "price": 21.3,
+          "changePercent": 10.020661354064941,
+          "boardHeight": 2,
+          "firstSealTime": 94857,
+          "lastSealTime": 133024,
+          "brokenCount": 7,
+          "sector": "软件开发",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 22.82,
+          "currentChangePercent": 7.14
+        },
+        {
+          "code": "300779",
+          "market": 0,
+          "secid": "0.300779",
+          "name": "惠城环保",
+          "price": 32.39,
+          "changePercent": 20.007410049438477,
+          "boardHeight": 2,
+          "firstSealTime": 93006,
+          "lastSealTime": 93033,
+          "brokenCount": 1,
+          "sector": "环境治理",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 30.51,
+          "currentChangePercent": -5.8
+        },
+        {
+          "code": "000402",
+          "market": 0,
+          "secid": "0.000402",
+          "name": "金 融 街",
+          "price": 1.85,
+          "changePercent": 10.119048118591309,
+          "boardHeight": 2,
+          "firstSealTime": 92500,
+          "lastSealTime": 92500,
+          "brokenCount": 0,
+          "sector": "房地产开",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 1.68,
+          "currentChangePercent": -9.19
+        },
+        {
+          "code": "002543",
+          "market": 0,
+          "secid": "0.002543",
+          "name": "万和电气",
+          "price": 6.57,
+          "changePercent": 10.050251007080078,
+          "boardHeight": 1,
+          "firstSealTime": 92500,
+          "lastSealTime": 94200,
+          "brokenCount": 1,
+          "sector": "厨卫电器",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 6.21,
+          "currentChangePercent": -5.48
+        },
+        {
+          "code": "002221",
+          "market": 0,
+          "secid": "0.002221",
+          "name": "东华能源",
+          "price": 2.95,
+          "changePercent": 10.074626922607422,
+          "boardHeight": 1,
+          "firstSealTime": 130418,
+          "lastSealTime": 130418,
+          "brokenCount": 0,
+          "sector": "炼化及贸",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 2.69,
+          "currentChangePercent": -8.81
+        },
+        {
+          "code": "002805",
+          "market": 0,
+          "secid": "0.002805",
+          "name": "丰元股份",
+          "price": 13.45,
+          "changePercent": 9.975469589233398,
+          "boardHeight": 1,
+          "firstSealTime": 111506,
+          "lastSealTime": 111506,
+          "brokenCount": 0,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 13.63,
+          "currentChangePercent": 1.34
+        },
+        {
+          "code": "600881",
+          "market": 1,
+          "secid": "1.600881",
+          "name": "亚泰集团",
+          "price": 1.3,
+          "changePercent": 10.169490814208984,
+          "boardHeight": 1,
+          "firstSealTime": 93002,
+          "lastSealTime": 93002,
+          "brokenCount": 0,
+          "sector": "综合Ⅱ",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 1.27,
+          "currentChangePercent": -2.31
+        },
+        {
+          "code": "002105",
+          "market": 0,
+          "secid": "0.002105",
+          "name": "信隆健康",
+          "price": 5.05,
+          "changePercent": 10.0217866897583,
+          "boardHeight": 1,
+          "firstSealTime": 95736,
+          "lastSealTime": 95736,
+          "brokenCount": 0,
+          "sector": "摩托车及",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 4.68,
+          "currentChangePercent": -7.33
+        },
+        {
+          "code": "000688",
+          "market": 0,
+          "secid": "0.000688",
+          "name": "国城矿业",
+          "price": 19.7,
+          "changePercent": 9.994416236877441,
+          "boardHeight": 1,
+          "firstSealTime": 132657,
+          "lastSealTime": 133003,
+          "brokenCount": 1,
+          "sector": "小金属",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 19.95,
+          "currentChangePercent": 1.27
+        },
+        {
+          "code": "000839",
+          "market": 0,
+          "secid": "0.000839",
+          "name": "国安股份",
+          "price": 2.6,
+          "changePercent": 10.169490814208984,
+          "boardHeight": 1,
+          "firstSealTime": 94651,
+          "lastSealTime": 130400,
+          "brokenCount": 1,
+          "sector": "通信服务",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 2.6,
+          "currentChangePercent": 0.0
+        },
+        {
+          "code": "001306",
+          "market": 0,
+          "secid": "0.001306",
+          "name": "夏厦精密",
+          "price": 71.28,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 110818,
+          "lastSealTime": 110818,
+          "brokenCount": 0,
+          "sector": "通用设备",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 74.8,
+          "currentChangePercent": 4.94
+        },
+        {
+          "code": "002482",
+          "market": 0,
+          "secid": "0.002482",
+          "name": "广田集团",
+          "price": 1.27,
+          "changePercent": 10.434782028198242,
+          "boardHeight": 1,
+          "firstSealTime": 92500,
+          "lastSealTime": 133433,
+          "brokenCount": 2,
+          "sector": "装修装饰",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 1.22,
+          "currentChangePercent": -3.94
+        },
+        {
+          "code": "002812",
+          "market": 0,
+          "secid": "0.002812",
+          "name": "恩捷股份",
+          "price": 43.29,
+          "changePercent": 10.012706756591797,
+          "boardHeight": 1,
+          "firstSealTime": 131903,
+          "lastSealTime": 131903,
+          "brokenCount": 0,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 43.38,
+          "currentChangePercent": 0.21
+        },
+        {
+          "code": "002474",
+          "market": 0,
+          "secid": "0.002474",
+          "name": "榕基软件",
+          "price": 7.6,
+          "changePercent": 9.985527992248535,
+          "boardHeight": 1,
+          "firstSealTime": 93006,
+          "lastSealTime": 130021,
+          "brokenCount": 4,
+          "sector": "IT服务Ⅱ",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 7.84,
+          "currentChangePercent": 3.16
+        },
+        {
+          "code": "603103",
+          "market": 1,
+          "secid": "1.603103",
+          "name": "横店影视",
+          "price": 19.5,
+          "changePercent": 9.98307991027832,
+          "boardHeight": 1,
+          "firstSealTime": 133538,
+          "lastSealTime": 141450,
+          "brokenCount": 1,
+          "sector": "影视院线",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 20.0,
+          "currentChangePercent": 2.56
+        },
+        {
+          "code": "605318",
+          "market": 1,
+          "secid": "1.605318",
+          "name": "法狮龙",
+          "price": 94.2,
+          "changePercent": 9.995328903198242,
+          "boardHeight": 1,
+          "firstSealTime": 130026,
+          "lastSealTime": 130026,
+          "brokenCount": 0,
+          "sector": "装修建材",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 103.2,
+          "currentChangePercent": 9.55
+        },
+        {
+          "code": "301292",
+          "market": 0,
+          "secid": "0.301292",
+          "name": "海科新源",
+          "price": 45.32,
+          "changePercent": 19.989410400390625,
+          "boardHeight": 1,
+          "firstSealTime": 102645,
+          "lastSealTime": 111203,
+          "brokenCount": 2,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 44.1,
+          "currentChangePercent": -2.69
+        },
+        {
+          "code": "000020",
+          "market": 0,
+          "secid": "0.000020",
+          "name": "深华发A",
+          "price": 9.65,
+          "changePercent": 10.034207344055176,
+          "boardHeight": 1,
+          "firstSealTime": 132012,
+          "lastSealTime": 132012,
+          "brokenCount": 0,
+          "sector": "光学光电",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 10.54,
+          "currentChangePercent": 9.22
+        },
+        {
+          "code": "000695",
+          "market": 0,
+          "secid": "0.000695",
+          "name": "滨海能源",
+          "price": 11.4,
+          "changePercent": 10.038609504699707,
+          "boardHeight": 1,
+          "firstSealTime": 130539,
+          "lastSealTime": 140433,
+          "brokenCount": 5,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 11.15,
+          "currentChangePercent": -2.19
+        },
+        {
+          "code": "603026",
+          "market": 1,
+          "secid": "1.603026",
+          "name": "石大胜华",
+          "price": 48.35,
+          "changePercent": 10.01137638092041,
+          "boardHeight": 1,
+          "firstSealTime": 112407,
+          "lastSealTime": 112407,
+          "brokenCount": 0,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 48.94,
+          "currentChangePercent": 1.22
+        },
+        {
+          "code": "002972",
+          "market": 0,
+          "secid": "0.002972",
+          "name": "科安达",
+          "price": 10.95,
+          "changePercent": 10.050251007080078,
+          "boardHeight": 1,
+          "firstSealTime": 100709,
+          "lastSealTime": 100709,
+          "brokenCount": 0,
+          "sector": "轨交设备",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 11.05,
+          "currentChangePercent": 0.91
+        },
+        {
+          "code": "002378",
+          "market": 0,
+          "secid": "0.002378",
+          "name": "章源钨业",
+          "price": 16.7,
+          "changePercent": 10.013175010681152,
+          "boardHeight": 1,
+          "firstSealTime": 131748,
+          "lastSealTime": 131748,
+          "brokenCount": 0,
+          "sector": "小金属",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 17.16,
+          "currentChangePercent": 2.75
+        },
+        {
+          "code": "603906",
+          "market": 1,
+          "secid": "1.603906",
+          "name": "龙蟠科技",
+          "price": 17.05,
+          "changePercent": 10,
+          "boardHeight": 1,
+          "firstSealTime": 111149,
+          "lastSealTime": 111149,
+          "brokenCount": 0,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-30",
+          "breakDate": "2026-12-31",
+          "currentPrice": 17.26,
+          "currentChangePercent": 1.23
+        }
+      ]
     },
     {
       "date": "2026-12-29",
       "stocks": [
-        {
-          "code": "002212",
-          "market": 0,
-          "secid": "0.002212",
-          "name": "天融信",
-          "price": 10.25,
-          "changePercent": 9.978541374206543,
-          "boardHeight": 4,
-          "firstSealTime": 93739,
-          "lastSealTime": 93739,
-          "brokenCount": 0,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 10.43,
-          "currentChangePercent": 1.76
-        },
         {
           "code": "603169",
           "market": 1,
@@ -46,8 +459,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 6.96,
-          "currentChangePercent": 0.72
+          "currentPrice": 7.11,
+          "currentChangePercent": 2.16
         },
         {
           "code": "002520",
@@ -63,8 +476,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 8.28,
-          "currentChangePercent": -5.05
+          "currentPrice": 8.47,
+          "currentChangePercent": 2.29
         },
         {
           "code": "003016",
@@ -80,8 +493,8 @@ window.STOCK_POOL_DATA = {
           "sector": "服装家纺",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 6.23,
-          "currentChangePercent": -9.97
+          "currentPrice": 5.61,
+          "currentChangePercent": -9.95
         },
         {
           "code": "000837",
@@ -97,8 +510,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 15.26,
-          "currentChangePercent": -5.1
+          "currentPrice": 15.29,
+          "currentChangePercent": 0.2
         },
         {
           "code": "002491",
@@ -114,8 +527,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 13.26,
-          "currentChangePercent": -2.07
+          "currentPrice": 13.51,
+          "currentChangePercent": 1.89
         },
         {
           "code": "605179",
@@ -131,8 +544,8 @@ window.STOCK_POOL_DATA = {
           "sector": "饮料乳品",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 24.03,
-          "currentChangePercent": -7.75
+          "currentPrice": 23.93,
+          "currentChangePercent": -0.42
         },
         {
           "code": "002819",
@@ -148,8 +561,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 21.78,
-          "currentChangePercent": 0.0
+          "currentPrice": 22.98,
+          "currentChangePercent": 5.51
         },
         {
           "code": "601858",
@@ -165,8 +578,8 @@ window.STOCK_POOL_DATA = {
           "sector": "出版",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 18.12,
-          "currentChangePercent": -1.41
+          "currentPrice": 18.43,
+          "currentChangePercent": 1.71
         },
         {
           "code": "000066",
@@ -182,8 +595,8 @@ window.STOCK_POOL_DATA = {
           "sector": "计算机设",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 12.98,
-          "currentChangePercent": -2.55
+          "currentPrice": 13.86,
+          "currentChangePercent": 6.78
         },
         {
           "code": "002989",
@@ -199,8 +612,8 @@ window.STOCK_POOL_DATA = {
           "sector": "装修装饰",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 16.53,
-          "currentChangePercent": -3.05
+          "currentPrice": 16.27,
+          "currentChangePercent": -1.57
         },
         {
           "code": "002657",
@@ -216,8 +629,8 @@ window.STOCK_POOL_DATA = {
           "sector": "IT服务Ⅱ",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 15.26,
-          "currentChangePercent": -2.99
+          "currentPrice": 15.87,
+          "currentChangePercent": 4.0
         },
         {
           "code": "688060",
@@ -233,8 +646,8 @@ window.STOCK_POOL_DATA = {
           "sector": "计算机设",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 38.0,
-          "currentChangePercent": 2.34
+          "currentPrice": 40.6,
+          "currentChangePercent": 6.84
         },
         {
           "code": "601579",
@@ -250,8 +663,8 @@ window.STOCK_POOL_DATA = {
           "sector": "非白酒",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 22.14,
-          "currentChangePercent": -5.47
+          "currentPrice": 22.53,
+          "currentChangePercent": 1.76
         },
         {
           "code": "002708",
@@ -267,8 +680,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 30.83,
-          "currentChangePercent": 1.48
+          "currentPrice": 33.5,
+          "currentChangePercent": 8.66
         },
         {
           "code": "002072",
@@ -284,8 +697,8 @@ window.STOCK_POOL_DATA = {
           "sector": "贸易Ⅱ",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 4.96,
-          "currentChangePercent": -4.43
+          "currentPrice": 4.86,
+          "currentChangePercent": -2.02
         },
         {
           "code": "605288",
@@ -301,8 +714,8 @@ window.STOCK_POOL_DATA = {
           "sector": "自动化设",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 60.86,
-          "currentChangePercent": -3.93
+          "currentPrice": 62.87,
+          "currentChangePercent": 3.3
         },
         {
           "code": "603370",
@@ -318,8 +731,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电机Ⅱ",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 27.83,
-          "currentChangePercent": -9.99
+          "currentPrice": 26.95,
+          "currentChangePercent": -3.16
         },
         {
           "code": "002553",
@@ -335,25 +748,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 14.77,
-          "currentChangePercent": -9.99
-        },
-        {
-          "code": "603052",
-          "market": 1,
-          "secid": "1.603052",
-          "name": "可川科技",
-          "price": 30.27,
-          "changePercent": 9.992733001708984,
-          "boardHeight": 1,
-          "firstSealTime": 93050,
-          "lastSealTime": 93050,
-          "brokenCount": 0,
-          "sector": "消费电子",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 28.6,
-          "currentChangePercent": -5.52
+          "currentPrice": 14.82,
+          "currentChangePercent": 0.34
         },
         {
           "code": "605188",
@@ -369,8 +765,8 @@ window.STOCK_POOL_DATA = {
           "sector": "一般零售",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 10.36,
-          "currentChangePercent": -5.04
+          "currentPrice": 10.18,
+          "currentChangePercent": -1.74
         },
         {
           "code": "600444",
@@ -386,8 +782,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 15.9,
-          "currentChangePercent": 4.33
+          "currentPrice": 15.53,
+          "currentChangePercent": -2.33
         },
         {
           "code": "003004",
@@ -403,8 +799,8 @@ window.STOCK_POOL_DATA = {
           "sector": "计算机设",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 36.95,
-          "currentChangePercent": -9.99
+          "currentPrice": 38.42,
+          "currentChangePercent": 3.98
         },
         {
           "code": "002935",
@@ -420,42 +816,8 @@ window.STOCK_POOL_DATA = {
           "sector": "军工电子",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 16.25,
-          "currentChangePercent": 4.23
-        },
-        {
-          "code": "688561",
-          "market": 1,
-          "secid": "1.688561",
-          "name": "奇安信",
-          "price": 37.62,
-          "changePercent": 20,
-          "boardHeight": 1,
-          "firstSealTime": 94103,
-          "lastSealTime": 141745,
-          "brokenCount": 4,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 39.54,
-          "currentChangePercent": 5.1
-        },
-        {
-          "code": "002048",
-          "market": 0,
-          "secid": "0.002048",
-          "name": "宁波华翔",
-          "price": 21.31,
-          "changePercent": 10.015487670898438,
-          "boardHeight": 1,
-          "firstSealTime": 95118,
-          "lastSealTime": 95118,
-          "brokenCount": 0,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 20.78,
-          "currentChangePercent": -2.49
+          "currentPrice": 16.72,
+          "currentChangePercent": 2.89
         },
         {
           "code": "603065",
@@ -471,8 +833,8 @@ window.STOCK_POOL_DATA = {
           "sector": "化学制品",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 10.6,
-          "currentChangePercent": -2.84
+          "currentPrice": 10.55,
+          "currentChangePercent": -0.47
         },
         {
           "code": "000888",
@@ -488,8 +850,8 @@ window.STOCK_POOL_DATA = {
           "sector": "旅游及景",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 21.53,
-          "currentChangePercent": -7.91
+          "currentPrice": 23.28,
+          "currentChangePercent": 8.13
         },
         {
           "code": "003023",
@@ -505,59 +867,8 @@ window.STOCK_POOL_DATA = {
           "sector": "小家电",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 20.51,
-          "currentChangePercent": -4.16
-        },
-        {
-          "code": "003033",
-          "market": 0,
-          "secid": "0.003033",
-          "name": "征和工业",
-          "price": 87.45,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 144700,
-          "lastSealTime": 144700,
-          "brokenCount": 0,
-          "sector": "摩托车及",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 84.91,
-          "currentChangePercent": -2.9
-        },
-        {
-          "code": "603496",
-          "market": 1,
-          "secid": "1.603496",
-          "name": "恒为科技",
-          "price": 21.29,
-          "changePercent": 10.025839805603027,
-          "boardHeight": 1,
-          "firstSealTime": 102855,
-          "lastSealTime": 103801,
-          "brokenCount": 1,
-          "sector": "计算机设",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 21.35,
-          "currentChangePercent": 0.28
-        },
-        {
-          "code": "605398",
-          "market": 1,
-          "secid": "1.605398",
-          "name": "新炬网络",
-          "price": 21.08,
-          "changePercent": 10.02087688446045,
-          "boardHeight": 1,
-          "firstSealTime": 130009,
-          "lastSealTime": 132215,
-          "brokenCount": 1,
-          "sector": "IT服务Ⅱ",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 20.9,
-          "currentChangePercent": -0.85
+          "currentPrice": 20.82,
+          "currentChangePercent": 1.51
         },
         {
           "code": "002593",
@@ -573,8 +884,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 3.82,
-          "currentChangePercent": -2.3
+          "currentPrice": 3.73,
+          "currentChangePercent": -2.36
         },
         {
           "code": "002829",
@@ -590,8 +901,8 @@ window.STOCK_POOL_DATA = {
           "sector": "航天装备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 13.04,
-          "currentChangePercent": -2.32
+          "currentPrice": 13.26,
+          "currentChangePercent": 1.69
         },
         {
           "code": "002396",
@@ -607,8 +918,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 27.76,
-          "currentChangePercent": 5.59
+          "currentPrice": 29.98,
+          "currentChangePercent": 8.0
         },
         {
           "code": "300996",
@@ -624,8 +935,8 @@ window.STOCK_POOL_DATA = {
           "sector": "软件开发",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 11.53,
-          "currentChangePercent": -0.43
+          "currentPrice": 12.21,
+          "currentChangePercent": 5.9
         },
         {
           "code": "600706",
@@ -641,8 +952,8 @@ window.STOCK_POOL_DATA = {
           "sector": "旅游及景",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 6.12,
-          "currentChangePercent": -1.61
+          "currentPrice": 6.03,
+          "currentChangePercent": -1.47
         },
         {
           "code": "688244",
@@ -658,8 +969,8 @@ window.STOCK_POOL_DATA = {
           "sector": "软件开发",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 15.9,
-          "currentChangePercent": -16.62
+          "currentPrice": 18.55,
+          "currentChangePercent": 16.67
         },
         {
           "code": "002583",
@@ -675,8 +986,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 9.21,
-          "currentChangePercent": -7.34
+          "currentPrice": 9.45,
+          "currentChangePercent": 2.61
         },
         {
           "code": "000032",
@@ -692,8 +1003,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专业工程",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 11.53,
-          "currentChangePercent": -2.37
+          "currentPrice": 11.99,
+          "currentChangePercent": 3.99
         },
         {
           "code": "301288",
@@ -709,8 +1020,8 @@ window.STOCK_POOL_DATA = {
           "sector": "环保设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 20.44,
-          "currentChangePercent": -3.13
+          "currentPrice": 20.32,
+          "currentChangePercent": -0.59
         },
         {
           "code": "300521",
@@ -726,8 +1037,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 18.83,
-          "currentChangePercent": -4.51
+          "currentPrice": 20.44,
+          "currentChangePercent": 8.55
         },
         {
           "code": "002735",
@@ -743,25 +1054,8 @@ window.STOCK_POOL_DATA = {
           "sector": "包装印刷",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 10.86,
-          "currentChangePercent": 0.93
-        },
-        {
-          "code": "688651",
-          "market": 1,
-          "secid": "1.688651",
-          "name": "盛邦安全",
-          "price": 36.84,
-          "changePercent": 20,
-          "boardHeight": 1,
-          "firstSealTime": 142240,
-          "lastSealTime": 142240,
-          "brokenCount": 0,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 35.9,
-          "currentChangePercent": -2.55
+          "currentPrice": 11.1,
+          "currentChangePercent": 2.21
         },
         {
           "code": "603166",
@@ -777,8 +1071,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 12.36,
-          "currentChangePercent": -4.19
+          "currentPrice": 12.7,
+          "currentChangePercent": 2.75
         },
         {
           "code": "600271",
@@ -794,8 +1088,8 @@ window.STOCK_POOL_DATA = {
           "sector": "IT服务Ⅱ",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 7.25,
-          "currentChangePercent": -5.35
+          "currentPrice": 7.71,
+          "currentChangePercent": 6.34
         },
         {
           "code": "000795",
@@ -811,8 +1105,8 @@ window.STOCK_POOL_DATA = {
           "sector": "金属新材",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 11.55,
-          "currentChangePercent": -1.2
+          "currentPrice": 10.97,
+          "currentChangePercent": -5.02
         },
         {
           "code": "000721",
@@ -828,25 +1122,8 @@ window.STOCK_POOL_DATA = {
           "sector": "酒店餐饮",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 8.68,
-          "currentChangePercent": 0.12
-        },
-        {
-          "code": "002197",
-          "market": 0,
-          "secid": "0.002197",
-          "name": "证通电子",
-          "price": 8.58,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 101203,
-          "lastSealTime": 101203,
-          "brokenCount": 0,
-          "sector": "IT服务Ⅱ",
-          "lastLimitUpDate": "2026-12-29",
-          "breakDate": "2026-12-30",
-          "currentPrice": 7.85,
-          "currentChangePercent": -8.51
+          "currentPrice": 8.08,
+          "currentChangePercent": -6.91
         },
         {
           "code": "603270",
@@ -862,8 +1139,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 32.54,
-          "currentChangePercent": -9.99
+          "currentPrice": 34.45,
+          "currentChangePercent": 5.87
         },
         {
           "code": "603926",
@@ -879,8 +1156,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
-          "currentPrice": 29.76,
-          "currentChangePercent": -6.15
+          "currentPrice": 31.88,
+          "currentChangePercent": 7.12
         },
         {
           "code": "603897",
@@ -897,7 +1174,7 @@ window.STOCK_POOL_DATA = {
           "lastLimitUpDate": "2026-12-29",
           "breakDate": "2026-12-30",
           "currentPrice": 27.19,
-          "currentChangePercent": 2.03
+          "currentChangePercent": 0.0
         }
       ]
     },
@@ -918,8 +1195,8 @@ window.STOCK_POOL_DATA = {
           "sector": "环境治理",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 15.02,
-          "currentChangePercent": -1.18
+          "currentPrice": 14.43,
+          "currentChangePercent": -3.93
         },
         {
           "code": "002235",
@@ -935,8 +1212,8 @@ window.STOCK_POOL_DATA = {
           "sector": "造纸",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 8.33,
-          "currentChangePercent": 3.61
+          "currentPrice": 8.02,
+          "currentChangePercent": -3.72
         },
         {
           "code": "600120",
@@ -952,8 +1229,8 @@ window.STOCK_POOL_DATA = {
           "sector": "多元金融",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 4.96,
-          "currentChangePercent": -5.88
+          "currentPrice": 5.05,
+          "currentChangePercent": 1.81
         },
         {
           "code": "002785",
@@ -969,8 +1246,8 @@ window.STOCK_POOL_DATA = {
           "sector": "装修建材",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 29.66,
-          "currentChangePercent": -1.53
+          "currentPrice": 29.72,
+          "currentChangePercent": 0.2
         },
         {
           "code": "603595",
@@ -986,8 +1263,8 @@ window.STOCK_POOL_DATA = {
           "sector": "消费电子",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 30.23,
-          "currentChangePercent": -4.18
+          "currentPrice": 30.49,
+          "currentChangePercent": 0.86
         },
         {
           "code": "002579",
@@ -1003,25 +1280,8 @@ window.STOCK_POOL_DATA = {
           "sector": "元件",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 13.08,
-          "currentChangePercent": -6.1
-        },
-        {
-          "code": "600135",
-          "market": 1,
-          "secid": "1.600135",
-          "name": "乐凯胶片",
-          "price": 7.14,
-          "changePercent": 10.01540756225586,
-          "boardHeight": 1,
-          "firstSealTime": 92500,
-          "lastSealTime": 92500,
-          "brokenCount": 0,
-          "sector": "塑料",
-          "lastLimitUpDate": "2026-12-28",
-          "breakDate": "2026-12-29",
-          "currentPrice": 6.84,
-          "currentChangePercent": -10.0
+          "currentPrice": 13.2,
+          "currentChangePercent": 0.92
         },
         {
           "code": "301190",
@@ -1037,8 +1297,8 @@ window.STOCK_POOL_DATA = {
           "sector": "化学原料",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 30.12,
-          "currentChangePercent": -5.07
+          "currentPrice": 29.2,
+          "currentChangePercent": -3.05
         },
         {
           "code": "002045",
@@ -1054,8 +1314,8 @@ window.STOCK_POOL_DATA = {
           "sector": "消费电子",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 11.48,
-          "currentChangePercent": -9.32
+          "currentPrice": 10.53,
+          "currentChangePercent": -8.28
         },
         {
           "code": "603826",
@@ -1071,8 +1331,8 @@ window.STOCK_POOL_DATA = {
           "sector": "非金属材",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 11.39,
-          "currentChangePercent": -2.57
+          "currentPrice": 11.27,
+          "currentChangePercent": -1.05
         },
         {
           "code": "002487",
@@ -1088,8 +1348,8 @@ window.STOCK_POOL_DATA = {
           "sector": "风电设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 24.82,
-          "currentChangePercent": -4.02
+          "currentPrice": 25.23,
+          "currentChangePercent": 1.65
         },
         {
           "code": "603256",
@@ -1105,8 +1365,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电子化学",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 62.79,
-          "currentChangePercent": -1.23
+          "currentPrice": 63.14,
+          "currentChangePercent": 0.56
         },
         {
           "code": "605006",
@@ -1122,8 +1382,25 @@ window.STOCK_POOL_DATA = {
           "sector": "玻璃玻纤",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 10.79,
-          "currentChangePercent": -2.62
+          "currentPrice": 10.45,
+          "currentChangePercent": -3.15
+        },
+        {
+          "code": "600241",
+          "market": 1,
+          "secid": "1.600241",
+          "name": "时代万恒",
+          "price": 7.33,
+          "changePercent": 10.060060501098633,
+          "boardHeight": 1,
+          "firstSealTime": 93118,
+          "lastSealTime": 93306,
+          "brokenCount": 2,
+          "sector": "电池",
+          "lastLimitUpDate": "2026-12-28",
+          "breakDate": "2026-12-29",
+          "currentPrice": 8.15,
+          "currentChangePercent": 6.82
         },
         {
           "code": "605011",
@@ -1140,7 +1417,7 @@ window.STOCK_POOL_DATA = {
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
           "currentPrice": 15.47,
-          "currentChangePercent": -2.95
+          "currentChangePercent": 0.0
         },
         {
           "code": "603976",
@@ -1156,8 +1433,8 @@ window.STOCK_POOL_DATA = {
           "sector": "医疗器械",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 21.17,
-          "currentChangePercent": -9.18
+          "currentPrice": 21.3,
+          "currentChangePercent": 0.61
         },
         {
           "code": "600105",
@@ -1173,25 +1450,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 20.03,
-          "currentChangePercent": -3.98
-        },
-        {
-          "code": "000890",
-          "market": 0,
-          "secid": "0.000890",
-          "name": "法尔胜",
-          "price": 3.78,
-          "changePercent": 9.883721351623535,
-          "boardHeight": 1,
-          "firstSealTime": 93503,
-          "lastSealTime": 93503,
-          "brokenCount": 0,
-          "sector": "环保设备",
-          "lastLimitUpDate": "2026-12-28",
-          "breakDate": "2026-12-29",
-          "currentPrice": 3.49,
-          "currentChangePercent": -5.93
+          "currentPrice": 20.13,
+          "currentChangePercent": 0.5
         },
         {
           "code": "003036",
@@ -1207,8 +1467,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 23.17,
-          "currentChangePercent": -5.24
+          "currentPrice": 23.16,
+          "currentChangePercent": -0.04
         },
         {
           "code": "002522",
@@ -1224,8 +1484,8 @@ window.STOCK_POOL_DATA = {
           "sector": "塑料",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 4.63,
-          "currentChangePercent": -3.14
+          "currentPrice": 4.62,
+          "currentChangePercent": -0.22
         },
         {
           "code": "603115",
@@ -1241,8 +1501,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电子化学",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 34.47,
-          "currentChangePercent": -2.52
+          "currentPrice": 35.83,
+          "currentChangePercent": 3.95
         },
         {
           "code": "002255",
@@ -1259,7 +1519,7 @@ window.STOCK_POOL_DATA = {
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
           "currentPrice": 7.68,
-          "currentChangePercent": 0.66
+          "currentChangePercent": 0.0
         },
         {
           "code": "002633",
@@ -1275,8 +1535,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 13.13,
-          "currentChangePercent": -1.8
+          "currentPrice": 13.56,
+          "currentChangePercent": 3.27
         },
         {
           "code": "000555",
@@ -1292,8 +1552,8 @@ window.STOCK_POOL_DATA = {
           "sector": "IT服务Ⅱ",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 14.02,
-          "currentChangePercent": -4.88
+          "currentPrice": 15.0,
+          "currentChangePercent": 6.99
         },
         {
           "code": "600234",
@@ -1309,8 +1569,8 @@ window.STOCK_POOL_DATA = {
           "sector": "装修装饰",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 18.0,
-          "currentChangePercent": 1.58
+          "currentPrice": 18.5,
+          "currentChangePercent": 2.78
         },
         {
           "code": "603261",
@@ -1326,8 +1586,8 @@ window.STOCK_POOL_DATA = {
           "sector": "航空装备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 41.84,
-          "currentChangePercent": -10.0
+          "currentPrice": 41.03,
+          "currentChangePercent": -1.94
         },
         {
           "code": "301053",
@@ -1343,8 +1603,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 28.42,
-          "currentChangePercent": 19.51
+          "currentPrice": 26.3,
+          "currentChangePercent": -7.46
         },
         {
           "code": "603969",
@@ -1360,8 +1620,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通用设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 5.77,
-          "currentChangePercent": -5.25
+          "currentPrice": 5.52,
+          "currentChangePercent": -4.33
         },
         {
           "code": "001332",
@@ -1377,8 +1637,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 24.7,
-          "currentChangePercent": 6.6
+          "currentPrice": 23.38,
+          "currentChangePercent": -5.34
         },
         {
           "code": "688635",
@@ -1394,8 +1654,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-28",
           "breakDate": "2026-12-29",
-          "currentPrice": 160.0,
-          "currentChangePercent": -3.07
+          "currentPrice": 157.67,
+          "currentChangePercent": -1.46
         }
       ]
     },
@@ -1416,8 +1676,8 @@ window.STOCK_POOL_DATA = {
           "sector": "汽车零部",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 8.91,
-          "currentChangePercent": -10.0
+          "currentPrice": 8.54,
+          "currentChangePercent": -4.15
         },
         {
           "code": "002104",
@@ -1433,8 +1693,8 @@ window.STOCK_POOL_DATA = {
           "sector": "通信设备",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 11.69,
-          "currentChangePercent": -8.53
+          "currentPrice": 12.25,
+          "currentChangePercent": 4.79
         },
         {
           "code": "603221",
@@ -1450,8 +1710,8 @@ window.STOCK_POOL_DATA = {
           "sector": "家居用品",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 16.28,
-          "currentChangePercent": -10.01
+          "currentPrice": 14.68,
+          "currentChangePercent": -9.83
         },
         {
           "code": "600293",
@@ -1467,8 +1727,8 @@ window.STOCK_POOL_DATA = {
           "sector": "玻璃玻纤",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 3.33,
-          "currentChangePercent": -2.92
+          "currentPrice": 3.15,
+          "currentChangePercent": -5.41
         },
         {
           "code": "600579",
@@ -1484,8 +1744,8 @@ window.STOCK_POOL_DATA = {
           "sector": "专用设备",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 7.6,
-          "currentChangePercent": 5.26
+          "currentPrice": 7.23,
+          "currentChangePercent": -4.87
         },
         {
           "code": "000985",
@@ -1501,8 +1761,8 @@ window.STOCK_POOL_DATA = {
           "sector": "炼化及贸",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 14.28,
-          "currentChangePercent": -8.46
+          "currentPrice": 14.2,
+          "currentChangePercent": -0.56
         },
         {
           "code": "002889",
@@ -1518,8 +1778,8 @@ window.STOCK_POOL_DATA = {
           "sector": "物流",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 14.61,
-          "currentChangePercent": -9.98
+          "currentPrice": 14.87,
+          "currentChangePercent": 1.78
         },
         {
           "code": "600058",
@@ -1535,8 +1795,8 @@ window.STOCK_POOL_DATA = {
           "sector": "贸易Ⅱ",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 8.12,
-          "currentChangePercent": -1.58
+          "currentPrice": 8.06,
+          "currentChangePercent": -0.74
         },
         {
           "code": "002012",
@@ -1552,25 +1812,8 @@ window.STOCK_POOL_DATA = {
           "sector": "造纸",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 5.29,
-          "currentChangePercent": -8.16
-        },
-        {
-          "code": "603232",
-          "market": 1,
-          "secid": "1.603232",
-          "name": "格尔软件",
-          "price": 24.62,
-          "changePercent": 10.008935928344727,
-          "boardHeight": 1,
-          "firstSealTime": 143012,
-          "lastSealTime": 143012,
-          "brokenCount": 0,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-25",
-          "breakDate": "2026-12-28",
-          "currentPrice": 25.62,
-          "currentChangePercent": -3.47
+          "currentPrice": 5.24,
+          "currentChangePercent": -0.95
         },
         {
           "code": "600868",
@@ -1586,8 +1829,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电力",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 2.55,
-          "currentChangePercent": -8.6
+          "currentPrice": 2.54,
+          "currentChangePercent": -0.39
         },
         {
           "code": "002702",
@@ -1603,25 +1846,8 @@ window.STOCK_POOL_DATA = {
           "sector": "食品加工",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 4.67,
-          "currentChangePercent": -9.67
-        },
-        {
-          "code": "603138",
-          "market": 1,
-          "secid": "1.603138",
-          "name": "海量数据",
-          "price": 14.33,
-          "changePercent": 9.97697639465332,
-          "boardHeight": 1,
-          "firstSealTime": 93107,
-          "lastSealTime": 93837,
-          "brokenCount": 1,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-25",
-          "breakDate": "2026-12-28",
-          "currentPrice": 15.83,
-          "currentChangePercent": 1.47
+          "currentPrice": 4.6,
+          "currentChangePercent": -1.5
         },
         {
           "code": "600392",
@@ -1637,8 +1863,8 @@ window.STOCK_POOL_DATA = {
           "sector": "小金属",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 17.41,
-          "currentChangePercent": 5.64
+          "currentPrice": 17.77,
+          "currentChangePercent": 2.07
         },
         {
           "code": "300340",
@@ -1654,8 +1880,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电池",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 9.7,
-          "currentChangePercent": 12.79
+          "currentPrice": 9.82,
+          "currentChangePercent": 1.24
         },
         {
           "code": "600152",
@@ -1671,8 +1897,8 @@ window.STOCK_POOL_DATA = {
           "sector": "电池",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 7.12,
-          "currentChangePercent": 4.71
+          "currentPrice": 6.82,
+          "currentChangePercent": -4.21
         },
         {
           "code": "002882",
@@ -1688,720 +1914,19 @@ window.STOCK_POOL_DATA = {
           "sector": "电网设备",
           "lastLimitUpDate": "2026-12-25",
           "breakDate": "2026-12-28",
-          "currentPrice": 21.87,
-          "currentChangePercent": 4.14
-        }
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "stocks": [
-        {
-          "code": "002017",
-          "market": 0,
-          "secid": "0.002017",
-          "name": "东信和平",
-          "price": 20.88,
-          "changePercent": 10.010537147521973,
-          "boardHeight": 2,
-          "firstSealTime": 95836,
-          "lastSealTime": 105003,
-          "brokenCount": 3,
-          "sector": "通信设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 21.15,
-          "currentChangePercent": -0.09
-        },
-        {
-          "code": "002086",
-          "market": 0,
-          "secid": "0.002086",
-          "name": "东方海洋",
-          "price": 7.61,
-          "changePercent": 9.971098899841309,
-          "boardHeight": 2,
-          "firstSealTime": 140200,
-          "lastSealTime": 144627,
-          "brokenCount": 3,
-          "sector": "农产品加",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 6.11,
-          "currentChangePercent": -10.01
-        },
-        {
-          "code": "603122",
-          "market": 0,
-          "secid": "0.603122",
-          "name": "合富中国",
-          "price": 12.06,
-          "changePercent": 10.03649616241455,
-          "boardHeight": 2,
-          "firstSealTime": 93420,
-          "lastSealTime": 93420,
-          "brokenCount": 0,
-          "sector": "医药商业",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 10.56,
-          "currentChangePercent": -9.97
-        },
-        {
-          "code": "600114",
-          "market": 1,
-          "secid": "1.600114",
-          "name": "东睦股份",
-          "price": 23.09,
-          "changePercent": 10.00476360321045,
-          "boardHeight": 1,
-          "firstSealTime": 100838,
-          "lastSealTime": 132044,
-          "brokenCount": 1,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 20.89,
-          "currentChangePercent": -5.3
-        },
-        {
-          "code": "603135",
-          "market": 1,
-          "secid": "1.603135",
-          "name": "中重科技",
-          "price": 10.38,
-          "changePercent": 9.957627296447754,
-          "boardHeight": 1,
-          "firstSealTime": 104532,
-          "lastSealTime": 140305,
-          "brokenCount": 4,
-          "sector": "专用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 9.3,
-          "currentChangePercent": -6.81
-        },
-        {
-          "code": "600571",
-          "market": 1,
-          "secid": "1.600571",
-          "name": "信雅达",
-          "price": 12.69,
-          "changePercent": 9.965337753295898,
-          "boardHeight": 1,
-          "firstSealTime": 142231,
-          "lastSealTime": 142231,
-          "brokenCount": 0,
-          "sector": "软件开发",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 11.63,
-          "currentChangePercent": -5.37
-        },
-        {
-          "code": "603009",
-          "market": 0,
-          "secid": "0.603009",
-          "name": "北特科技",
-          "price": 79.21,
-          "changePercent": 9.998611450195312,
-          "boardHeight": 1,
-          "firstSealTime": 102303,
-          "lastSealTime": 103857,
-          "brokenCount": 2,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 77.59,
-          "currentChangePercent": -3.4
-        },
-        {
-          "code": "601777",
-          "market": 1,
-          "secid": "1.601777",
-          "name": "千里科技",
-          "price": 6.82,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 93004,
-          "lastSealTime": 93004,
-          "brokenCount": 0,
-          "sector": "乘用车",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 6.19,
-          "currentChangePercent": 2.82
-        },
-        {
-          "code": "603112",
-          "market": 1,
-          "secid": "1.603112",
-          "name": "华翔股份",
-          "price": 25.77,
-          "changePercent": 9.98719596862793,
-          "boardHeight": 1,
-          "firstSealTime": 102611,
-          "lastSealTime": 102717,
-          "brokenCount": 1,
-          "sector": "家电零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 28.84,
-          "currentChangePercent": 1.44
-        },
-        {
-          "code": "688265",
-          "market": 1,
-          "secid": "1.688265",
-          "name": "南模生物",
-          "price": 47.56,
-          "changePercent": 20.010093688964844,
-          "boardHeight": 1,
-          "firstSealTime": 134302,
-          "lastSealTime": 134302,
-          "brokenCount": 0,
-          "sector": "医疗服务",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 52.88,
-          "currentChangePercent": 4.69
-        },
-        {
-          "code": "002232",
-          "market": 0,
-          "secid": "0.002232",
-          "name": "启明信息",
-          "price": 14.7,
-          "changePercent": 10.029940605163574,
-          "boardHeight": 1,
-          "firstSealTime": 112827,
-          "lastSealTime": 112827,
-          "brokenCount": 0,
-          "sector": "IT服务Ⅱ",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 16.36,
-          "currentChangePercent": 4.87
-        },
-        {
-          "code": "603915",
-          "market": 1,
-          "secid": "1.603915",
-          "name": "国茂股份",
-          "price": 79.21,
-          "changePercent": 9.998611450195312,
-          "boardHeight": 1,
-          "firstSealTime": 102303,
-          "lastSealTime": 103857,
-          "brokenCount": 2,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 17.3,
-          "currentChangePercent": -4.53
-        },
-        {
-          "code": "002872",
-          "market": 0,
-          "secid": "0.002872",
-          "name": "天圣制药",
-          "price": 7.82,
-          "changePercent": 9.98593521118164,
-          "boardHeight": 1,
-          "firstSealTime": 144224,
-          "lastSealTime": 145642,
-          "brokenCount": 1,
-          "sector": "化学制药",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 6.86,
-          "currentChangePercent": -8.9
-        },
-        {
-          "code": "002681",
-          "market": 0,
-          "secid": "0.002681",
-          "name": "奋达科技",
-          "price": 5.41,
-          "changePercent": 9.959349632263184,
-          "boardHeight": 1,
-          "firstSealTime": 104612,
-          "lastSealTime": 104612,
-          "brokenCount": 0,
-          "sector": "消费电子",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 3.73,
-          "currentChangePercent": -5.33
-        },
-        {
-          "code": "002292",
-          "market": 0,
-          "secid": "0.002292",
-          "name": "奥飞娱乐",
-          "price": 8.53,
-          "changePercent": 10.064516067504883,
-          "boardHeight": 1,
-          "firstSealTime": 93351,
-          "lastSealTime": 93351,
-          "brokenCount": 0,
-          "sector": "文娱用品",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 8.1,
-          "currentChangePercent": -3.91
-        },
-        {
-          "code": "002164",
-          "market": 0,
-          "secid": "0.002164",
-          "name": "宁波东力",
-          "price": 25.53,
-          "changePercent": 9.995691299438477,
-          "boardHeight": 1,
-          "firstSealTime": 100015,
-          "lastSealTime": 101412,
-          "brokenCount": 2,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 25.98,
-          "currentChangePercent": 0.35
-        },
-        {
-          "code": "002903",
-          "market": 0,
-          "secid": "0.002903",
-          "name": "宇环数控",
-          "price": 21.36,
-          "changePercent": 9.989701271057129,
-          "boardHeight": 1,
-          "firstSealTime": 93333,
-          "lastSealTime": 93333,
-          "brokenCount": 0,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 20.03,
-          "currentChangePercent": -10.02
-        },
-        {
-          "code": "603106",
-          "market": 1,
-          "secid": "1.603106",
-          "name": "恒银科技",
-          "price": 37.26,
-          "changePercent": 10.008857727050781,
-          "boardHeight": 1,
-          "firstSealTime": 93038,
-          "lastSealTime": 103735,
-          "brokenCount": 3,
-          "sector": "造纸",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 7.65,
-          "currentChangePercent": 4.65
-        },
-        {
-          "code": "301550",
-          "market": 0,
-          "secid": "0.301550",
-          "name": "斯菱智驱",
-          "price": 138.92,
-          "changePercent": 19.996543884277344,
-          "boardHeight": 1,
-          "firstSealTime": 101227,
-          "lastSealTime": 102106,
-          "brokenCount": 2,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 136.15,
-          "currentChangePercent": 0.31
-        },
-        {
-          "code": "603755",
-          "market": 1,
-          "secid": "1.603755",
-          "name": "日辰股份",
-          "price": 88.2,
-          "changePercent": 20,
-          "boardHeight": 1,
-          "firstSealTime": 100703,
-          "lastSealTime": 100839,
-          "brokenCount": 1,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 28.29,
-          "currentChangePercent": -7.73
-        },
-        {
-          "code": "001339",
-          "market": 0,
-          "secid": "0.001339",
-          "name": "智微智能",
-          "price": 56.9,
-          "changePercent": 9.994200706481934,
-          "boardHeight": 1,
-          "firstSealTime": 94803,
-          "lastSealTime": 131906,
-          "brokenCount": 8,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 64.68,
-          "currentChangePercent": 0.17
-        },
-        {
-          "code": "603337",
-          "market": 1,
-          "secid": "1.603337",
-          "name": "杰克科技",
-          "price": 46.22,
-          "changePercent": 9.995241165161133,
-          "boardHeight": 1,
-          "firstSealTime": 95615,
-          "lastSealTime": 132121,
-          "brokenCount": 2,
-          "sector": "专用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 44.55,
-          "currentChangePercent": -3.15
-        },
-        {
-          "code": "603662",
-          "market": 1,
-          "secid": "1.603662",
-          "name": "柯力传感",
-          "price": 67.98,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 133013,
-          "lastSealTime": 133013,
-          "brokenCount": 0,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 58.92,
-          "currentChangePercent": -5.14
-        },
-        {
-          "code": "003040",
-          "market": 0,
-          "secid": "0.003040",
-          "name": "楚天龙",
-          "price": 31,
-          "changePercent": 10.007097244262695,
-          "boardHeight": 1,
-          "firstSealTime": 93718,
-          "lastSealTime": 93718,
-          "brokenCount": 0,
-          "sector": "通信设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 13.38,
-          "currentChangePercent": -7.02
-        },
-        {
-          "code": "000700",
-          "market": 0,
-          "secid": "0.000700",
-          "name": "模塑科技",
-          "price": 21.45,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 102512,
-          "lastSealTime": 111409,
-          "brokenCount": 1,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 18.5,
-          "currentChangePercent": -10.02
-        },
-        {
-          "code": "002326",
-          "market": 0,
-          "secid": "0.002326",
-          "name": "永太科技",
-          "price": 6.28,
-          "changePercent": 9.982486724853516,
-          "boardHeight": 1,
-          "firstSealTime": 93427,
-          "lastSealTime": 93427,
-          "brokenCount": 0,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 12.74,
-          "currentChangePercent": 0.47
-        },
-        {
-          "code": "000847",
-          "market": 0,
-          "secid": "0.000847",
-          "name": "泰尔股份",
-          "price": 6.28,
-          "changePercent": 9.982486724853516,
-          "boardHeight": 1,
-          "firstSealTime": 93427,
-          "lastSealTime": 93427,
-          "brokenCount": 0,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25"
-        },
-        {
-          "code": "002724",
-          "market": 0,
-          "secid": "0.002724",
-          "name": "海洋王",
-          "price": 13.86,
-          "changePercent": 10,
-          "boardHeight": 1,
-          "firstSealTime": 132412,
-          "lastSealTime": 144203,
-          "brokenCount": 4,
-          "sector": "照明设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 10.71,
-          "currentChangePercent": -10.0
-        },
-        {
-          "code": "002172",
-          "market": 0,
-          "secid": "0.002172",
-          "name": "澳洋健康",
-          "price": 5.34,
-          "changePercent": 10.103093147277832,
-          "boardHeight": 1,
-          "firstSealTime": 132145,
-          "lastSealTime": 132145,
-          "brokenCount": 0,
-          "sector": "医疗服务",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 4.14,
-          "currentChangePercent": -7.59
-        },
-        {
-          "code": "600721",
-          "market": 1,
-          "secid": "1.600721",
-          "name": "百花医药",
-          "price": 9.01,
-          "changePercent": 10.01220989227295,
-          "boardHeight": 1,
-          "firstSealTime": 100908,
-          "lastSealTime": 130211,
-          "brokenCount": 1,
-          "sector": "医疗服务",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 7.83,
-          "currentChangePercent": -10.0
-        },
-        {
-          "code": "603626",
-          "market": 1,
-          "secid": "1.603626",
-          "name": "科森科技",
-          "price": 31.34,
-          "changePercent": 10.003510475158691,
-          "boardHeight": 1,
-          "firstSealTime": 94113,
-          "lastSealTime": 130022,
-          "brokenCount": 1,
-          "sector": "消费电子",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 29.9,
-          "currentChangePercent": -1.64
-        },
-        {
-          "code": "301160",
-          "market": 0,
-          "secid": "0.301160",
-          "name": "翔楼新材",
-          "price": 36.42,
-          "changePercent": 20,
-          "boardHeight": 1,
-          "firstSealTime": 102615,
-          "lastSealTime": 130130,
-          "brokenCount": 4,
-          "sector": "通用设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 35.18,
-          "currentChangePercent": -6.39
-        },
-        {
-          "code": "001326",
-          "market": 0,
-          "secid": "0.001326",
-          "name": "联域股份",
-          "price": 63.88,
-          "changePercent": 10.005166053771973,
-          "boardHeight": 1,
-          "firstSealTime": 93154,
-          "lastSealTime": 93539,
-          "brokenCount": 2,
-          "sector": "照明设备",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 61.92,
-          "currentChangePercent": -5.38
-        },
-        {
-          "code": "603580",
-          "market": 1,
-          "secid": "1.603580",
-          "name": "艾艾精工",
-          "price": 45.07,
-          "changePercent": 10.007322311401367,
-          "boardHeight": 1,
-          "firstSealTime": 110741,
-          "lastSealTime": 110741,
-          "brokenCount": 0,
-          "sector": "塑料",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 38.17,
-          "currentChangePercent": -5.66
-        },
-        {
-          "code": "603028",
-          "market": 1,
-          "secid": "1.603028",
-          "name": "赛福天",
-          "price": 29.52,
-          "changePercent": 9.98509693145752,
-          "boardHeight": 1,
-          "firstSealTime": 93739,
-          "lastSealTime": 93739,
-          "brokenCount": 0,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 5.3,
-          "currentChangePercent": -6.85
-        },
-        {
-          "code": "603113",
-          "market": 1,
-          "secid": "1.603113",
-          "name": "金能科技",
-          "price": 4.26,
-          "changePercent": 10.077519416809082,
-          "boardHeight": 1,
-          "firstSealTime": 105935,
-          "lastSealTime": 130844,
-          "brokenCount": 1,
-          "sector": "化学原料",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 4.26,
-          "currentChangePercent": 0.47
-        },
-        {
-          "code": "002979",
-          "market": 0,
-          "secid": "0.002979",
-          "name": "雷赛智能",
-          "price": 62.47,
-          "changePercent": 10.001760482788086,
-          "boardHeight": 1,
-          "firstSealTime": 101233,
-          "lastSealTime": 131915,
-          "brokenCount": 5,
-          "sector": "自动化设",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 57.95,
-          "currentChangePercent": -6.53
-        },
-        {
-          "code": "000026",
-          "market": 0,
-          "secid": "0.000026",
-          "name": "飞亚达",
-          "price": 31.12,
-          "changePercent": 10.003534317016602,
-          "boardHeight": 1,
-          "firstSealTime": 93614,
-          "lastSealTime": 93614,
-          "brokenCount": 0,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 28.62,
-          "currentChangePercent": -10.0
-        },
-        {
-          "code": "600376",
-          "market": 1,
-          "secid": "1.600376",
-          "name": "首开股份",
-          "price": 3.22,
-          "changePercent": 9.897611618041992,
-          "boardHeight": 1,
-          "firstSealTime": 103045,
-          "lastSealTime": 103045,
-          "brokenCount": 0,
-          "sector": "房地产开",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 2.36,
-          "currentChangePercent": -7.45
-        },
-        {
-          "code": "002870",
-          "market": 0,
-          "secid": "0.002870",
-          "name": "香山股份",
-          "price": 37.66,
-          "changePercent": 9.988317489624023,
-          "boardHeight": 1,
-          "firstSealTime": 101303,
-          "lastSealTime": 101303,
-          "brokenCount": 0,
-          "sector": "汽车零部",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 31.74,
-          "currentChangePercent": -3.88
-        },
-        {
-          "code": "000628",
-          "market": 0,
-          "secid": "0.000628",
-          "name": "高新发展",
-          "price": 45.41,
-          "changePercent": 10.00484561920166,
-          "boardHeight": 1,
-          "firstSealTime": 132439,
-          "lastSealTime": 134500,
-          "brokenCount": 6,
-          "sector": "房屋建设",
-          "lastLimitUpDate": "2026-12-24",
-          "breakDate": "2026-12-25",
-          "currentPrice": 41.5,
-          "currentChangePercent": -1.75
+          "currentPrice": 21.49,
+          "currentChangePercent": -1.74
         }
       ]
     }
   ],
-  "brokenCount": 139,
+  "brokenCount": 111,
   "tenDayGainers": {
-    "asOf": "2026-12-30",
-    "startDate": "2026-12-16",
+    "asOf": "2026-12-31",
+    "startDate": "2026-12-17",
     "windowSessions": 10,
     "universe": "近 10 个交易日涨停池去重",
     "poolLookbackDates": [
-      "2026-12-16",
       "2026-12-17",
       "2026-12-18",
       "2026-12-21",
@@ -2411,112 +1936,113 @@ window.STOCK_POOL_DATA = {
       "2026-12-25",
       "2026-12-28",
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2026-12-31"
     ],
-    "poolCandidateStocks": 350,
+    "poolCandidateStocks": 365,
     "exclusions": [
       "ST",
       "北交所",
       "上市不足10个交易日"
     ],
-    "totalStocks": 350,
-    "eligibleStocks": 349,
+    "totalStocks": 365,
+    "eligibleStocks": 364,
     "failures": 1,
     "top": [
       {
-        "code": "000573",
-        "name": "粤宏远A",
-        "market": "sz000573",
-        "gain": 69.69,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 4.19,
-        "endClose": 7.11,
-        "changePercent": -10.0,
+        "code": "688435",
+        "name": "英方软件",
+        "market": "sh688435",
+        "gain": 85.37,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 24.6,
+        "endClose": 45.6,
+        "changePercent": 20.0,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 1
       },
       {
-        "code": "002368",
-        "name": "太极股份",
-        "market": "sz002368",
-        "gain": 53.89,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 11.84,
-        "endClose": 18.22,
-        "changePercent": 5.07,
+        "code": "000888",
+        "name": "峨眉山A",
+        "market": "sz000888",
+        "gain": 71.18,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 13.6,
+        "endClose": 23.28,
+        "changePercent": 8.13,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 2
       },
       {
-        "code": "000888",
-        "name": "峨眉山A",
-        "market": "sz000888",
-        "gain": 50.24,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 14.33,
-        "endClose": 21.53,
-        "changePercent": -7.91,
+        "code": "000573",
+        "name": "粤宏远A",
+        "market": "sz000573",
+        "gain": 69.63,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 4.61,
+        "endClose": 7.82,
+        "changePercent": 9.99,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 3
       },
       {
-        "code": "301053",
-        "name": "远信工业",
-        "market": "sz301053",
-        "gain": 50.05,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 18.94,
-        "endClose": 28.42,
-        "changePercent": 19.51,
+        "code": "002212",
+        "name": "天融信",
+        "market": "sz002212",
+        "gain": 61.78,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 7.09,
+        "endClose": 11.47,
+        "changePercent": 9.97,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 4
       },
       {
-        "code": "002212",
-        "name": "天融信",
-        "market": "sz002212",
-        "gain": 49.64,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 6.97,
-        "endClose": 10.43,
-        "changePercent": 1.76,
+        "code": "688489",
+        "name": "三未信安",
+        "market": "sh688489",
+        "gain": 60.59,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 45.88,
+        "endClose": 73.68,
+        "changePercent": 16.05,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 5
       },
       {
-        "code": "000837",
-        "name": "秦川机床",
-        "market": "sz000837",
-        "gain": 47.01,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 10.38,
-        "endClose": 15.26,
-        "changePercent": -5.1,
+        "code": "300768",
+        "name": "迪普科技",
+        "market": "sz300768",
+        "gain": 59.35,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 15.77,
+        "endClose": 25.13,
+        "changePercent": 20.01,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 6
       },
       {
-        "code": "688489",
-        "name": "三未信安",
-        "market": "sh688489",
-        "gain": 46.59,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 43.31,
-        "endClose": 63.49,
-        "changePercent": 7.98,
+        "code": "688561",
+        "name": "奇安信",
+        "market": "sh688561",
+        "gain": 58.17,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 30.0,
+        "endClose": 47.45,
+        "changePercent": 20.01,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 7
@@ -2525,50 +2051,50 @@ window.STOCK_POOL_DATA = {
         "code": "002439",
         "name": "启明星辰",
         "market": "sz002439",
-        "gain": 45.89,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 14.6,
-        "endClose": 21.3,
-        "changePercent": 10.02,
+        "gain": 50.43,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 15.17,
+        "endClose": 22.82,
+        "changePercent": 7.14,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 8
       },
       {
-        "code": "000795",
-        "name": "英洛华",
-        "market": "sz000795",
-        "gain": 44.92,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 7.97,
-        "endClose": 11.55,
-        "changePercent": -1.2,
+        "code": "300674",
+        "name": "宇信科技",
+        "market": "sz300674",
+        "gain": 48.69,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 16.41,
+        "endClose": 24.4,
+        "changePercent": 6.78,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 9
       },
       {
-        "code": "002474",
-        "name": "榕基软件",
-        "market": "sz002474",
-        "gain": 40.74,
-        "startDate": "2026-12-16",
-        "endDate": "2026-12-30",
-        "startClose": 5.4,
-        "endClose": 7.6,
-        "changePercent": 9.99,
+        "code": "688023",
+        "name": "安恒信息",
+        "market": "sh688023",
+        "gain": 48.16,
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-31",
+        "startClose": 49.0,
+        "endClose": 72.6,
+        "changePercent": 19.04,
         "totalMarketCapYi": null,
         "floatMarketCapYi": null,
         "rank": 10
       }
     ],
-    "fetchedAt": "2026-12-31T01:53:14+08:00"
+    "fetchedAt": "2026-12-31T17:29:49+08:00"
   },
   "sources": {
     "broken": "东方财富涨停/炸板池，按最后上板日分组；最新交易日未继续涨停视为断板",
     "quotes": "新浪历史日线（前复权）",
-    "quoteCoverage": 0.993
+    "quoteCoverage": 1.0
   }
 };
